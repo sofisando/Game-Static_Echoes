@@ -82,7 +82,6 @@
  <objectgroup id="10" name="Interactivos">
   <object id="16" name="Llave_auto" x="152" y="70.6667" width="4" height="8.33333">
    <properties>
-    <property name="dialogo" value="Me puede servir"/>
     <property name="effects_flags" value="Llave_auto"/>
     <property name="interactionId" value="Llave_auto"/>
     <property name="once" type="bool" value="true"/>

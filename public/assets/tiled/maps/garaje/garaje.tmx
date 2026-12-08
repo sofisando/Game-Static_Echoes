@@ -94,7 +94,7 @@
   </object>
   <object id="39" name="Cables_perros" x="11" y="46.5" width="23.75" height="4.5">
    <properties>
-    <property name="dialogo" value="Me puede servir"/>
+    <property name="dialogo" value="Cables de puente. Pueden servir..."/>
     <property name="effects_flags" value="agarro_cables_perros"/>
     <property name="interactionId" value="Cables_perros"/>
     <property name="once" type="bool" value="true"/>

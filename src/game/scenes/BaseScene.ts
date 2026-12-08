@@ -102,6 +102,10 @@ export abstract class BaseScene extends Scene {
 
     this.objetosDinamicos = objetosMapa.dinamicos;
 
+    // Aplicar el estado persistente (flags) al entrar a la escena,
+    // no solo al completar una interacción.
+    updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
+
     console.log("DINÁMICOS AL CREAR ESCENA:", this.objetosDinamicos);
 
     console.log("OBJETOS DE MUEBLES:", objetosMapa.sprites);

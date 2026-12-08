@@ -189,11 +189,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"dialogo",
-                         "type":"string",
-                         "value":"Me puede servir"
-                        }, 
-                        {
                          "name":"effects_flags",
                          "type":"string",
                          "value":"Llave_auto"
