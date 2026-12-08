@@ -1,5 +1,6 @@
 import { ObjetoTransicion } from "../types/transition";
 import { ObjetoInteractivo } from "../types/interactive";
+import { getInteractionPrompt } from "./interaction";
 
 export function createInteractionPrompt(scene: Phaser.Scene) {
   return scene.add
@@ -48,7 +49,7 @@ export function updateInteractivePrompt(
 
   texto.setColor("#00ffcc");
 
-  texto.setText(`[ E ] ${interactivo.interactivo.prompt ?? "ACCION"}`);
+  texto.setText(`[ E ] ${getInteractionPrompt(interactivo)}`);
 
   texto.setPosition(interactivo.x, interactivo.y - interactivo.height / 2 + 2);
 

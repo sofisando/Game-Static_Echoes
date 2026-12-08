@@ -74,10 +74,10 @@
  <objectgroup id="6" name="Interactivos">
   <object id="22" x="74" y="26.5" width="49.75" height="53.75">
    <properties>
-    <property name="dialogo" value="Hermoso auto"/>
     <property name="effects_toggle_flags" value="abrir_capo"/>
     <property name="interactionId" value="Capo_auto"/>
     <property name="prompt" value="Abrir capo"/>
+    <property name="promptActive" value="Cerrar capo"/>
     <property name="tipo" value="inspeccionar"/>
    </properties>
    <ellipse/>

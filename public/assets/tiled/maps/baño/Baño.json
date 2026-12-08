@@ -320,11 +320,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"dialogo",
-                         "type":"string",
-                         "value":"Agua caliente"
-                        }, 
-                        {
                          "name":"dialogoLocked",
                          "type":"string",
                          "value":"Solo sale agua fr\u00eda"

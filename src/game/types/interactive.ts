@@ -23,6 +23,7 @@ export interface DatosInteractivo {
   tipo: TipoInteractivo;
 
   prompt?: string;
+  promptActive?: string;
 
   dialogo?: string[];
   dialogoLocked?: string[];

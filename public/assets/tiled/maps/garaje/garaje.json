@@ -188,11 +188,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"dialogo",
-                         "type":"string",
-                         "value":"Hermoso auto"
-                        }, 
-                        {
                          "name":"effects_toggle_flags",
                          "type":"string",
                          "value":"abrir_capo"
@@ -206,6 +201,11 @@
                          "name":"prompt",
                          "type":"string",
                          "value":"Abrir capo"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Cerrar capo"
                         }, 
                         {
                          "name":"tipo",

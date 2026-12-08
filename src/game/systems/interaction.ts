@@ -132,6 +132,10 @@ export function createInteractionGroup(
         | string
         | undefined,
 
+      promptActive: obtenerPropiedad(objeto.properties, "promptActive") as
+        | string
+        | undefined,
+
       dialogo: obtenerArrayPropiedad(objeto.properties, "dialogo"),
 
       dialogoLocked: obtenerArrayPropiedad(objeto.properties, "dialogoLocked"),
@@ -221,6 +225,16 @@ export function canInteract(requirements?: RequisitosInteraccion): boolean {
   }
 
   return true;
+}
+
+export function getInteractionPrompt(interactivo: ObjetoInteractivo): string {
+  const datos = interactivo.interactivo;
+
+  const toggleFlags = datos.effects?.toggleFlags ?? [];
+
+  const activo = toggleFlags.some((flag) => hasFlag(flag));
+
+  return (activo && datos.promptActive) || datos.prompt || "ACCION";
 }
 
 export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
