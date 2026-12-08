@@ -84,9 +84,11 @@
   </object>
   <object id="37" name="Bateria" x="117.5" y="52.75" width="8.25" height="11.25">
    <properties>
+    <property name="dialogo" value="Tengo una llave inglesa... |Puedo sacar la batería del autoy usarla si la necesito."/>
     <property name="effects_flags" value="bateria_12v"/>
     <property name="interactionId" value="Bateria"/>
-    <property name="requirements_flags" value="llave_inglesa"/>
+    <property name="once" type="bool" value="true"/>
+    <property name="requirements_flags" value="Llave_auto"/>
     <property name="tipo" value="recoger"/>
    </properties>
   </object>

@@ -226,6 +226,11 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"dialogo",
+                         "type":"string",
+                         "value":"Tengo una llave inglesa... |Puedo sacar la bater\u00eda del autoy usarla si la necesito."
+                        }, 
+                        {
                          "name":"effects_flags",
                          "type":"string",
                          "value":"bateria_12v"
@@ -236,9 +241,14 @@
                          "value":"Bateria"
                         }, 
                         {
+                         "name":"once",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
                          "name":"requirements_flags",
                          "type":"string",
-                         "value":"llave_inglesa"
+                         "value":"Llave_auto"
                         }, 
                         {
                          "name":"tipo",

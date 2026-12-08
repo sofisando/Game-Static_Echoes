@@ -8,7 +8,7 @@ export interface DialogueState {
 }
 
 export interface DialogueManager {
-  start: (interactivo: ObjetoInteractivo, puedeInteractuar: boolean) => void;
+  start: (interactivo: ObjetoInteractivo, puedeInteractuar: boolean) => boolean;
 
   advance: () => void;
   close: () => void;
@@ -27,7 +27,10 @@ export function createDialogueManager(
     indice: 0,
   };
 
-  function start(interactivo: ObjetoInteractivo, puedeInteractuar: boolean) {
+  function start(
+    interactivo: ObjetoInteractivo,
+    puedeInteractuar: boolean,
+  ): boolean {
     const datos = interactivo.interactivo;
 
     const lineas = puedeInteractuar
@@ -35,7 +38,7 @@ export function createDialogueManager(
       : (datos.dialogoLocked ?? []);
 
     if (lineas.length === 0) {
-      return;
+      return false;
     }
 
     interactivoActual = interactivo;
@@ -48,6 +51,8 @@ export function createDialogueManager(
     box.nombre.setText(interactivo.name || "");
 
     mostrarLinea();
+
+    return true;
   }
 
   function advance() {

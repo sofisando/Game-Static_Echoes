@@ -81,7 +81,7 @@
                         {
                          "name":"stateFlag",
                          "type":"string",
-                         "value":"agarro_llave_auto"
+                         "value":"Llave_auto"
                         }],
                  "rotation":0,
                  "type":"",
@@ -196,12 +196,17 @@
                         {
                          "name":"effects_flags",
                          "type":"string",
-                         "value":"agarro_llave_auto"
+                         "value":"Llave_auto"
                         }, 
                         {
                          "name":"interactionId",
                          "type":"string",
                          "value":"Llave_auto"
+                        }, 
+                        {
+                         "name":"once",
+                         "type":"bool",
+                         "value":true
                         }, 
                         {
                          "name":"prompt",

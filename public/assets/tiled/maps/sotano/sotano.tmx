@@ -58,7 +58,7 @@
    <properties>
     <property name="desaparece" type="bool" value="true"/>
     <property name="dynamicId" value="llave_auto"/>
-    <property name="stateFlag" value="agarro_llave_auto"/>
+    <property name="stateFlag" value="Llave_auto"/>
    </properties>
   </object>
   <object id="9" gid="2" x="59.3333" y="78.6667" width="94" height="84"/>
@@ -83,8 +83,9 @@
   <object id="16" name="Llave_auto" x="152" y="70.6667" width="4" height="8.33333">
    <properties>
     <property name="dialogo" value="Me puede servir"/>
-    <property name="effects_flags" value="agarro_llave_auto"/>
+    <property name="effects_flags" value="Llave_auto"/>
     <property name="interactionId" value="Llave_auto"/>
+    <property name="once" type="bool" value="true"/>
     <property name="prompt" value="Agarrar"/>
     <property name="tipo" value="recoger"/>
    </properties>

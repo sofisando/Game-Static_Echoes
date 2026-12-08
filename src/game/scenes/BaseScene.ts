@@ -191,11 +191,13 @@ export abstract class BaseScene extends Scene {
 
     this.dialogo = createDialogueBox(this);
 
-    this.dialogue = createDialogueManager(this.dialogo, (interactivo) => {
+    const completarInteraccion = (interactivo: ObjetoInteractivo) => {
       applyInteractionEffects(interactivo);
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
-    });
+    };
+
+    this.dialogue = createDialogueManager(this.dialogo, completarInteraccion);
 
     this.teclaE.on("down", () => {
       if (this.dialogue.isActive()) {
@@ -207,11 +209,22 @@ export abstract class BaseScene extends Scene {
         return;
       }
 
+      const interactivo = this.interactivoActual;
+
       const puedeInteractuar = canInteract(
-        this.interactivoActual.interactivo.requirements,
+        interactivo.interactivo.requirements,
       );
 
-      this.dialogue.start(this.interactivoActual, puedeInteractuar);
+      const abrioDialogo = this.dialogue.start(
+        interactivo,
+        puedeInteractuar,
+      );
+
+      // Sin líneas de diálogo se completan directamente los efectos,
+      // pero solo si la interacción cumple sus requisitos.
+      if (!abrioDialogo && puedeInteractuar) {
+        completarInteraccion(interactivo);
+      }
     });
   }
 
