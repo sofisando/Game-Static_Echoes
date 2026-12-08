@@ -15,6 +15,7 @@ import {
   hasFlag,
   hasItem,
   hasInteracted,
+  toggleFlag,
 } from "../data/bucleState";
 
 function obtenerPropiedad(
@@ -75,7 +76,12 @@ function obtenerEfectos(
 
   const flags = obtenerArrayPropiedad(propiedades, "effects_flags");
 
-  if (!items && !clues && !flags) {
+  const toggleFlags = obtenerArrayPropiedad(
+    propiedades,
+    "effects_toggle_flags",
+  );
+
+  if (!items && !clues && !flags && !toggleFlags) {
     return undefined;
   }
 
@@ -83,6 +89,7 @@ function obtenerEfectos(
     items,
     clues,
     flags,
+    toggleFlags,
   };
 }
 
@@ -220,7 +227,7 @@ export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
   const datos = interaction.interactivo;
 
   if (datos.effects) {
-    const { items, clues, flags } = datos.effects;
+    const { items, clues, flags, toggleFlags } = datos.effects;
 
     items?.forEach((item) => {
       addItem(item);
@@ -232,6 +239,10 @@ export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
 
     flags?.forEach((flag) => {
       addFlag(flag);
+    });
+
+    toggleFlags?.forEach((flag) => {
+      toggleFlag(flag);
     });
   }
 

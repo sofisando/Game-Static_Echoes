@@ -14,6 +14,7 @@ export interface EfectosInteraccion {
   items?: string[];
   clues?: string[];
   flags?: string[];
+  toggleFlags?: string[];
 }
 
 export interface DatosInteractivo {

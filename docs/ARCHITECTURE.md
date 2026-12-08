@@ -52,7 +52,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 ### Interactivos
 - `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `dialogo`, `dialogoLocked`, `once`.
 - Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`.
-- Efectos: `effects_items`, `effects_clues`, `effects_flags`.
+- Efectos: `effects_items`, `effects_clues`, `effects_flags`, `effects_toggle_flags`.
 
 ### Muebles dinámicos
 - `dynamicId`, `stateFlag`, `falseGid`, `trueGid`, `falseX`, `trueX`, `desaparece`.
@@ -62,6 +62,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - **Requisitos:** se evalúan al presionar E, no al mostrar el prompt (permite alcanzar `dialogoLocked`).
 - **Diálogo opcional:** sin líneas y con requisitos cumplidos, los efectos se ejecutan directo; sin requisitos, no se ejecutan.
 - **`once`:** se registra en `bucleState`; el objeto permanece en escena y deja de ofrecerse.
+- **Toggles:** `effects_toggle_flags` alterna una flag (la agrega si no existe, la quita si existe); se usa para estados reversibles como el capó del auto.
 - **Detección de proximidad:** no filtra por requisitos, para no ocultar `dialogoLocked`.
 
 ## Limitaciones conocidas

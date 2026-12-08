@@ -193,7 +193,7 @@
                          "value":"Hermoso auto"
                         }, 
                         {
-                         "name":"effects_flags",
+                         "name":"effects_toggle_flags",
                          "type":"string",
                          "value":"abrir_capo"
                         }, 
