@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="15" height="7" tilewidth="16" tileheight="16" infinite="0" nextlayerid="11" nextobjectid="18">
+ <editorsettings>
+  <export target="sotano.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="llave_auto" tilewidth="6" tileheight="11" tilecount="1" columns="1">
+  <image source="../../tiles/car/llave_auto.png" width="6" height="11"/>
+ </tileset>
+ <tileset firstgid="2" name="caldera" tilewidth="94" tileheight="84" tilecount="1" columns="1">
+  <grid orientation="orthogonal" width="100" height="100"/>
+  <image source="../../tiles/laboratorio/caldera.png" width="94" height="84"/>
+ </tileset>
+ <tileset firstgid="3" name="laboratorio" tilewidth="16" tileheight="16" tilecount="924" columns="42">
+  <image source="../../tiles/laboratorio/laboratorio.png" width="672" height="352"/>
+ </tileset>
+ <tileset firstgid="927" name="puertas_lab" tilewidth="42" tileheight="46" spacing="6" tilecount="2" columns="2">
+  <grid orientation="orthogonal" width="90" height="46"/>
+  <image source="../../tiles/laboratorio/puertas_lab.png" width="90" height="46"/>
+ </tileset>
+ <tileset firstgid="929" name="presiometro" tilewidth="32" tileheight="16" tilecount="2" columns="1">
+  <image source="../../tiles/laboratorio/presiometro.png" width="32" height="32"/>
+ </tileset>
+ <layer id="1" name="Piso" width="15" height="7">
+  <data encoding="csv">
+0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,
+0,645,646,647,0,0,45,0,0,0,0,0,0,0,0,
+0,687,688,689,0,0,87,0,0,0,433,0,0,0,0,
+258,729,730,731,257,258,257,258,257,258,257,258,257,258,257,
+299,300,299,300,299,300,299,300,299,300,299,300,299,300,299,
+257,258,257,258,257,258,257,258,257,258,257,258,257,258,257,
+299,300,299,300,299,300,299,300,299,300,299,300,299,300,299
+</data>
+ </layer>
+ <layer id="3" name="Pared" width="15" height="7">
+  <data encoding="csv">
+93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,
+93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,
+93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,
+93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="9" name="Mesa" width="15" height="7">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,25,26,0,0,0,
+0,0,0,0,0,0,0,0,0,0,67,68,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="4" name="Muebles">
+  <object id="3" name="Llave_auto" gid="1" x="149.667" y="79.3333" width="6" height="11">
+   <properties>
+    <property name="desaparece" type="bool" value="true"/>
+    <property name="dynamicId" value="llave_auto"/>
+    <property name="stateFlag" value="agarro_llave_auto"/>
+   </properties>
+  </object>
+  <object id="9" gid="2" x="59.3333" y="78.6667" width="94" height="84"/>
+  <object id="10" name="Puerta_lab" gid="927" x="17.6667" y="64.6667" width="42" height="46">
+   <properties>
+    <property name="dynamicId" value="Puerta_lab"/>
+    <property name="falseGid" type="int" value="927"/>
+    <property name="stateFlag" value="abrir_puerta_lab"/>
+    <property name="trueGid" type="int" value="928"/>
+   </properties>
+  </object>
+  <object id="14" name="Presiometro" gid="929" x="97.3333" y="42.3333" width="24" height="12">
+   <properties>
+    <property name="dynamicId" value="Presiometro"/>
+    <property name="falseGid" type="int" value="929"/>
+    <property name="stateFlag" value="subio_presion_caldera"/>
+    <property name="trueGid" type="int" value="930"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="10" name="Interactivos">
+  <object id="16" name="Llave_auto" x="152" y="70.6667" width="4" height="8.33333">
+   <properties>
+    <property name="dialogo" value="Me puede servir"/>
+    <property name="effects_flags" value="agarro_llave_auto"/>
+    <property name="interactionId" value="Llave_auto"/>
+    <property name="prompt" value="Agarrar"/>
+    <property name="tipo" value="recoger"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="7" name="Colisiones">
+  <object id="7" x="1.33333" y="62.6667" width="238" height="1.33333"/>
+  <object id="8" x="66.3333" y="64.3333" width="87.3333" height="14.3333"/>
+  <object id="17" x="157.667" y="60" width="34" height="16"/>
+ </objectgroup>
+ <objectgroup id="5" name="Transiciones">
+  <object id="4" name="EscaleraAlLiving" x="236.667" y="77" width="3" height="28.6667">
+   <properties>
+    <property name="goTo" value="Living-Cocina"/>
+    <property name="prompt" value="SUBIR AL LIVING"/>
+    <property name="spawn" value="desdeSotano"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Spawn">
+  <object id="5" name="desdeLiving" x="228.667" y="95">
+   <point/>
+  </object>
+ </objectgroup>
+</map>

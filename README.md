@@ -6,6 +6,7 @@ This is a Phaser project template that uses Vite for bundling. It supports hot-r
 
 ### Resources
 Bitglow resources have been used.
+Thanks to @MinZiin_ for the resources provided.
 
 ### Versions
 

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="13" height="7" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="40">
+ <editorsettings>
+  <export target="garaje.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="PisosYParedes" tilewidth="16" tileheight="16" tilecount="224" columns="14">
+  <image source="../../tiles/interior/floorswalls.png" width="224" height="256"/>
+ </tileset>
+ <tileset firstgid="225" name="auto" tilewidth="150" tileheight="70" spacing="10" tilecount="2" columns="1">
+  <grid orientation="orthogonal" width="64" height="32"/>
+  <image source="../../tiles/car/auto.png" width="150" height="150"/>
+ </tileset>
+ <tileset firstgid="227" name="battery" tilewidth="13" tileheight="9" tilecount="1" columns="1">
+  <grid orientation="orthogonal" width="32" height="32"/>
+  <image source="../../tiles/car/battery.png" width="13" height="9"/>
+ </tileset>
+ <tileset firstgid="228" name="cables_perros" tilewidth="32" tileheight="9" tilecount="1" columns="1">
+  <grid orientation="orthogonal" width="32" height="32"/>
+  <image source="../../tiles/car/cables_perros.png" width="32" height="9"/>
+ </tileset>
+ <layer id="1" name="Piso" width="13" height="7">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+178,179,180,179,179,180,179,180,179,180,179,180,181,
+192,193,194,193,194,193,194,193,194,193,194,193,195,
+192,193,194,193,194,193,194,193,194,193,194,193,195,
+192,193,194,193,194,193,194,193,194,193,194,193,195,
+206,207,208,207,208,207,208,207,208,207,208,207,209
+</data>
+ </layer>
+ <layer id="3" name="Pared" width="13" height="7">
+  <data encoding="csv">
+161,161,161,161,161,161,161,161,161,161,161,161,161,
+161,161,161,161,161,161,161,161,161,161,161,161,161,
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="4" name="Transiciones">
+  <object id="11" x="17.75" y="108.5" width="26.5" height="2.25">
+   <properties>
+    <property name="goTo" value="Living-Cocina"/>
+    <property name="prompt" value="IR AL LIVING"/>
+    <property name="spawn" value="desdeGaraje"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="5" name="Spawn">
+  <object id="12" name="desdeLiving" x="31" y="104.75">
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="2" name="Muebles">
+  <object id="24" name="Auto" gid="226" x="65.25" y="83.5" width="150" height="70">
+   <properties>
+    <property name="dynamicId" value="auto"/>
+    <property name="falseGid" type="int" value="226"/>
+    <property name="stateFlag" value="abrir_capo"/>
+    <property name="trueGid" type="int" value="225"/>
+   </properties>
+  </object>
+  <object id="38" name="Cables_perros" gid="228" x="7.75" y="50.75" width="32" height="9">
+   <properties>
+    <property name="desaparece" type="bool" value="true"/>
+    <property name="dynamicId" value="cables_perros"/>
+    <property name="stateFlag" value="agarro_cables_perros"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Interactivos">
+  <object id="22" x="74" y="26.5" width="49.75" height="53.75">
+   <properties>
+    <property name="dialogo" value="Hermoso auto"/>
+    <property name="effects_flags" value="abrir_capo"/>
+    <property name="interactionId" value="Capo_auto"/>
+    <property name="prompt" value="Abrir capo"/>
+    <property name="tipo" value="inspeccionar"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="37" name="Bateria" x="117.5" y="52.75" width="8.25" height="11.25">
+   <properties>
+    <property name="effects_flags" value="bateria_12v"/>
+    <property name="interactionId" value="Bateria"/>
+    <property name="requirements_flags" value="llave_inglesa"/>
+    <property name="tipo" value="recoger"/>
+   </properties>
+  </object>
+  <object id="39" name="Cables_perros" x="11" y="46.5" width="23.75" height="4.5">
+   <properties>
+    <property name="dialogo" value="Me puede servir"/>
+    <property name="effects_flags" value="agarro_cables_perros"/>
+    <property name="interactionId" value="Cables_perros"/>
+    <property name="once" type="bool" value="true"/>
+    <property name="tipo" value="recoger"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="7" name="Colisiones">
+  <object id="25" x="0" y="31.5" width="207.75" height="4.5"/>
+  <object id="32" x="81.75" y="36.5" width="120.25" height="45.5"/>
+ </objectgroup>
+</map>

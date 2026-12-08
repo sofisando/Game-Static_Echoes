@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="38" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="11" nextobjectid="162">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="38" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="12" nextobjectid="168">
  <editorsettings>
   <export target="living-cocina.json" format="json"/>
  </editorsettings>
@@ -52,6 +52,9 @@
  <tileset firstgid="3986" name="alfombra" tilewidth="48" tileheight="34" tilecount="1" columns="1">
   <image source="../../tiles/interior/alfombra.png" width="48" height="34"/>
  </tileset>
+ <tileset firstgid="3987" name="baranda" tilewidth="52" tileheight="21" tilecount="1" columns="1">
+  <image source="../../tiles/interior/baranda.png" width="52" height="21"/>
+ </tileset>
  <layer id="1" name="Piso" width="38" height="10">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -64,6 +67,20 @@
 86,87,88,87,87,88,87,88,87,88,87,88,87,88,87,88,87,88,87,88,87,89,192,193,194,193,194,193,194,193,194,193,193,194,193,194,193,195,
 86,87,88,87,87,88,87,88,87,88,87,88,87,88,87,88,87,88,87,88,87,89,192,193,194,193,194,193,194,193,194,193,193,194,193,194,193,195,
 100,101,102,101,101,102,101,102,101,102,101,102,101,102,101,102,101,102,101,102,101,103,206,207,208,207,208,207,208,207,208,207,207,208,207,208,207,209
+</data>
+ </layer>
+ <layer id="11" name="EscaleraAbajo" width="38" height="10" offsetx="-5.66667" offsety="6">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,3221228609,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,2684357693,2684357647,2684357601,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,2684357694,2684357648,2684357602,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
  <layer id="3" name="Pared" width="38" height="10">
@@ -121,7 +138,13 @@
   <object id="72" gid="3982" x="373.333" y="80.3333" width="16" height="48"/>
   <object id="75" gid="3982" x="476" y="158" width="16" height="48"/>
   <object id="84" gid="3964" x="496" y="160" width="48" height="48"/>
-  <object id="115" gid="3973" x="392.152" y="145.848" width="25" height="32"/>
+  <object id="115" name="silla4" gid="3973" x="392.152" y="145.848" width="25" height="32">
+   <properties>
+    <property name="desaparece" type="bool" value="true"/>
+    <property name="dynamicId" value="silla4"/>
+    <property name="stateFlag" value="pasadizoEncontrado"/>
+   </properties>
+  </object>
   <object id="124" gid="3969" x="413.788" y="132.636" width="25" height="32"/>
   <object id="140" name="silla2" gid="3972" x="432.545" y="146.182" width="25" height="32">
    <properties>
@@ -137,6 +160,7 @@
   <object id="143" gid="3982" x="97.3333" y="77" width="16" height="48"/>
   <object id="147" gid="3979" x="79.6667" y="76.6667" width="16" height="48"/>
   <object id="149" gid="3984" x="323" y="79" width="16" height="48"/>
+  <object id="165" gid="3987" x="5" y="118.333" width="52" height="21"/>
  </objectgroup>
  <objectgroup id="10" name="Interactivos">
   <object id="160" x="417.333" y="137.333" width="6" height="5.66667">
@@ -180,9 +204,22 @@
   <object id="145" x="84.6667" y="71.6667" width="6.33333" height="3.33333"/>
   <object id="155" x="102.083" y="72.8333" width="6.33333" height="3.33333"/>
   <object id="156" x="47.5" y="63.5" width="99" height="3.75"/>
+  <object id="166" x="0.333333" y="116.667" width="56" height="24.6667">
+   <properties>
+    <property name="goTo" value="Sotano"/>
+    <property name="prompt" value="BAJAR AL SOTANO"/>
+    <property name="spawn" value="desdeLiving"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="2" name="Spawn">
   <object id="1" name="desdePasillo" x="65" y="150.167">
+   <point/>
+  </object>
+  <object id="162" name="desdeGaraje" x="60.6667" y="73">
+   <point/>
+  </object>
+  <object id="167" name="desdeSotano" x="64.6667" y="125.333">
    <point/>
   </object>
  </objectgroup>
@@ -194,10 +231,17 @@
     <property name="spawn" value="desdeLiving"/>
    </properties>
   </object>
-  <object id="157" name="PuertaAlGaraje" x="51.6667" y="55" width="24.6667" height="8.33333">
+  <object id="157" name="PuertaAlGaraje" x="50.6667" y="61" width="24.6667" height="8.33333">
    <properties>
     <property name="goTo" value="Garaje"/>
     <property name="prompt" value="[ F ] IR AL GARAJE"/>
+    <property name="spawn" value="desdeLiving"/>
+   </properties>
+  </object>
+  <object id="164" name="EscaleraAlSotano" x="1.66667" y="115.333" width="56.6667" height="23.3333">
+   <properties>
+    <property name="goTo" value="Sotano"/>
+    <property name="prompt" value="IR AL SOTANO"/>
     <property name="spawn" value="desdeLiving"/>
    </properties>
   </object>

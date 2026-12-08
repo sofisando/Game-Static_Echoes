@@ -86,6 +86,11 @@ export const livingCocinaConfig: MapConfig = {
       key: "alfombra",
       image: "assets/tiled/tiles/interior/alfombra.png",
     },
+    {
+      tiledName: "baranda",
+      key: "baranda",
+      image: "assets/tiled/tiles/interior/baranda.png",
+    },
   ],
 
   layers: [
@@ -104,6 +109,10 @@ export const livingCocinaConfig: MapConfig = {
     {
       name: "Decoraciones",
       tilesets: ["Decoraciones", "Living"],
+    },
+    {
+      name: "EscaleraAbajo",
+      tilesets: ["Puerta"],
     },
   ],
 };

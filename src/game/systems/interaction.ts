@@ -14,6 +14,7 @@ import {
   hasClue,
   hasFlag,
   hasItem,
+  hasInteracted,
 } from "../data/bucleState";
 
 function obtenerPropiedad(
@@ -162,6 +163,12 @@ export function updateInteractions(
 
   for (const objeto of interactivos.getChildren()) {
     const interactivo = objeto as ObjetoInteractivo;
+    const datos = interactivo.interactivo;
+
+    // Ignorar interactivos que ya cumplieron su única interacción.
+    if (datos.once && hasInteracted(datos.interactionId)) {
+      continue;
+    }
 
     const distancia = PhaserMath.Distance.Between(
       jugador.x,
@@ -212,27 +219,22 @@ export function canInteract(requirements?: RequisitosInteraccion): boolean {
 export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
   const datos = interaction.interactivo;
 
-  if (!datos.effects) {
-    return;
+  if (datos.effects) {
+    const { items, clues, flags } = datos.effects;
+
+    items?.forEach((item) => {
+      addItem(item);
+    });
+
+    clues?.forEach((clue) => {
+      addClue(clue);
+    });
+
+    flags?.forEach((flag) => {
+      addFlag(flag);
+    });
   }
 
-  const { items, clues, flags } = datos.effects;
-
-  items?.forEach((item) => {
-    addItem(item);
-  });
-
-  clues?.forEach((clue) => {
-    addClue(clue);
-  });
-
-  flags?.forEach((flag) => {
-    console.log("AGREGANDO FLAG:", flag);
-
-    addFlag(flag);
-
-    console.log("FLAG EXISTE:", hasFlag(flag));
-  });
-
+  // Registrar que la interacción fue completada.
   addInteraction(datos.interactionId);
 }
