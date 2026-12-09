@@ -284,10 +284,20 @@
                         {
                          "name":"dialogo",
                          "type":"string",
-                         "value":"Veremos si eso del ba\u00f1o caliente ayuda"
+                         "value":"Solo sale agua fr\u00eda."
                         }, 
                         {
-                         "name":"effects_flags",
+                         "name":"dialogoFlag",
+                         "type":"string",
+                         "value":"caldera_encendida"
+                        }, 
+                        {
+                         "name":"dialogoActive",
+                         "type":"string",
+                         "value":"El agua sale caliente. | Sale vapor."
+                        }, 
+                        {
+                         "name":"effects_toggle_flags",
                          "type":"string",
                          "value":"banera_abierta"
                         }, 
@@ -300,6 +310,11 @@
                          "name":"prompt",
                          "type":"string",
                          "value":"Abrir canilla"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Cerrar canilla"
                         }, 
                         {
                          "name":"tipo",
@@ -320,12 +335,22 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"dialogoLocked",
+                         "name":"dialogo",
                          "type":"string",
-                         "value":"Solo sale agua fr\u00eda"
+                         "value":"Solo sale agua fr\u00eda."
                         }, 
                         {
-                         "name":"effects_flags",
+                         "name":"dialogoFlag",
+                         "type":"string",
+                         "value":"caldera_encendida"
+                        }, 
+                        {
+                         "name":"dialogoActive",
+                         "type":"string",
+                         "value":"El agua sale caliente. | Sale vapor."
+                        }, 
+                        {
+                         "name":"effects_toggle_flags",
                          "type":"string",
                          "value":"lavatorio_abierto"
                         }, 
@@ -338,6 +363,11 @@
                          "name":"prompt",
                          "type":"string",
                          "value":"Abrir canilla"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Cerrar canilla"
                         }, 
                         {
                          "name":"tipo",

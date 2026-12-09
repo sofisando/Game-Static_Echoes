@@ -25,6 +25,10 @@ export function addFlag(id: string) {
     bucleState.flags.add(id);
 }
 
+export function removeFlag(id: string) {
+    bucleState.flags.delete(id);
+}
+
 export function toggleFlag(id: string) {
     if (bucleState.flags.has(id)) {
         bucleState.flags.delete(id);

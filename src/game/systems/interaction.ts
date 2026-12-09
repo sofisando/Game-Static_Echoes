@@ -138,7 +138,13 @@ export function createInteractionGroup(
 
       dialogo: obtenerArrayPropiedad(objeto.properties, "dialogo"),
 
+      dialogoActive: obtenerArrayPropiedad(objeto.properties, "dialogoActive"),
+
       dialogoLocked: obtenerArrayPropiedad(objeto.properties, "dialogoLocked"),
+
+      dialogoFlag: obtenerPropiedad(objeto.properties, "dialogoFlag") as
+        | string
+        | undefined,
 
       requirements: obtenerRequisitos(objeto.properties),
 
@@ -225,6 +231,27 @@ export function canInteract(requirements?: RequisitosInteraccion): boolean {
   }
 
   return true;
+}
+
+export function getInteractionDialogue(
+  interactivo: ObjetoInteractivo,
+  puedeInteractuar: boolean,
+): string[] {
+  const datos = interactivo.interactivo;
+
+  if (!puedeInteractuar) {
+    return datos.dialogoLocked ?? [];
+  }
+
+  if (
+    datos.dialogoFlag &&
+    hasFlag(datos.dialogoFlag) &&
+    datos.dialogoActive?.length
+  ) {
+    return datos.dialogoActive;
+  }
+
+  return datos.dialogo ?? [];
 }
 
 export function getInteractionPrompt(interactivo: ObjetoInteractivo): string {

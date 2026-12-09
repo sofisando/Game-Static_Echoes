@@ -26,7 +26,9 @@ export interface DatosInteractivo {
   promptActive?: string;
 
   dialogo?: string[];
+  dialogoActive?: string[];
   dialogoLocked?: string[];
+  dialogoFlag?: string;
 
   requirements?: RequisitosInteraccion;
 

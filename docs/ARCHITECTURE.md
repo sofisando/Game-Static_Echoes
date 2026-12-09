@@ -47,15 +47,20 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
   - `Spawn`: cada objeto se referencia por nombre desde `sceneData.spawn`.
   - `Interactivos`: ver propiedades abajo.
   - `Muebles`: objetos gráficos; puede incluir propiedades dinámicas.
+  - `Automaticos`: reglas de flags derivadas (ver abajo).
 - Listas de propiedades: valores separados por `|`.
 
 ### Interactivos
-- `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `promptActive`, `dialogo`, `dialogoLocked`, `once`.
+- `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `promptActive`, `dialogo`, `dialogoActive`, `dialogoFlag`, `dialogoLocked`, `once`.
 - Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`.
 - Efectos: `effects_items`, `effects_clues`, `effects_flags`, `effects_toggle_flags`.
 
 ### Muebles dinámicos
 - `dynamicId`, `stateFlag`, `falseGid`, `trueGid`, `falseX`, `trueX`, `desaparece`.
+
+### Automáticos
+- Object layer `Automaticos`; cada objeto usa `name` (flag a derivar) y `requirements_flags`.
+- Si se cumplen todos los `requirements_flags`, la flag se agrega; si no, se quita. Se reevalúa al crear la escena y al completar una interacción.
 
 ## Decisiones clave
 - **Profundidad:** capas en orden de config; la object layer `Muebles` se ubica respecto de la tile layer más cercana; y-sort con `getSortY`; el jugador comparte layer con `Muebles`.
@@ -64,6 +69,8 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - **`once`:** se registra en `bucleState`; el objeto permanece en escena y deja de ofrecerse.
 - **Toggles:** `effects_toggle_flags` alterna una flag (la agrega si no existe, la quita si existe); se usa para estados reversibles como el capó del auto.
 - **Prompt condicional:** si la interacción tiene `promptActive` y alguna de sus `effects_toggle_flags` está activa, se muestra `promptActive`; en caso contrario, `prompt`.
+- **Diálogo condicional:** si `dialogoFlag` está activa y existe `dialogoActive`, se usan esas líneas; si no, `dialogo`. No bloquea los efectos (a diferencia de `dialogoLocked`).
+- **Flags derivadas:** `Automaticos` permite expresar consecuencias en datos, sin hardcodear lógica por objeto (por ejemplo, `caldera_encendida` si ambas ventanas del living están abiertas).
 - **Detección de proximidad:** no filtra por requisitos, para no ocultar `dialogoLocked`.
 
 ## Limitaciones conocidas

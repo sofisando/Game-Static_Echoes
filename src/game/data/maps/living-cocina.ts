@@ -91,6 +91,11 @@ export const livingCocinaConfig: MapConfig = {
       key: "baranda",
       image: "assets/tiled/tiles/interior/baranda.png",
     },
+    {
+      tiledName: "Ventanas",
+      key: "Ventanas",
+      image: "assets/tiled/tiles/interior/ventana_tileset.png",
+    },
   ],
 
   layers: [

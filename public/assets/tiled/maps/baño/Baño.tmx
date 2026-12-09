@@ -108,19 +108,25 @@
  <objectgroup id="12" name="Interactivos">
   <object id="10" x="115.25" y="38.75" width="7.25" height="12.25">
    <properties>
-    <property name="dialogo" value="Veremos si eso del baño caliente ayuda"/>
-    <property name="effects_flags" value="banera_abierta"/>
+    <property name="dialogo" value="Solo sale agua fría."/>
+    <property name="dialogoFlag" value="caldera_encendida"/>
+    <property name="dialogoActive" value="El agua sale caliente. | Sale vapor."/>
+    <property name="effects_toggle_flags" value="banera_abierta"/>
     <property name="interactionId" value="Bañera"/>
     <property name="prompt" value="Abrir canilla"/>
+    <property name="promptActive" value="Cerrar canilla"/>
     <property name="tipo" value="activar"/>
    </properties>
   </object>
   <object id="16" x="35.0909" y="28" width="12.5455" height="3.63636">
    <properties>
-    <property name="dialogoLocked" value="Solo sale agua fría"/>
-    <property name="effects_flags" value="lavatorio_abierto"/>
+    <property name="dialogo" value="Solo sale agua fría."/>
+    <property name="dialogoFlag" value="caldera_encendida"/>
+    <property name="dialogoActive" value="El agua sale caliente. | Sale vapor."/>
+    <property name="effects_toggle_flags" value="lavatorio_abierto"/>
     <property name="interactionId" value="Lavatorio"/>
     <property name="prompt" value="Abrir canilla"/>
+    <property name="promptActive" value="Cerrar canilla"/>
     <property name="tipo" value="activar"/>
    </properties>
   </object>

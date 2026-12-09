@@ -37,7 +37,7 @@
          "height":10,
          "id":11,
          "name":"EscaleraAbajo",
-         "offsetx":-5.66666666666666,
+         "offsetx":-5.66667,
          "offsety":6,
          "opacity":1,
          "type":"tilelayer",
@@ -69,8 +69,8 @@
         }, 
         {
          "data":[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 291, 292, 0, 0, 2684356689, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 3041, 3042, 0, 3053, 3054, 3055, 0, 1144, 1145, 1146, 0, 3053, 3054, 3055, 291, 292, 2511, 0, 2684356689, 0, 0, 0, 0, 0, 0, 3053, 3054, 3055, 0, 0, 0, 0, 0, 0, 0,
-            2227, 2228, 2229, 3087, 3088, 0, 3099, 3100, 3101, 0, 1183, 1184, 1185, 0, 3099, 3100, 3101, 291, 292, 0, 0, 2684356689, 0, 0, 0, 0, 3578, 3579, 3099, 3100, 3101, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 3041, 3042, 0, 0, 0, 0, 0, 1144, 1145, 1146, 0, 0, 0, 0, 291, 292, 2511, 0, 2684356689, 0, 0, 0, 0, 0, 0, 3053, 3054, 3055, 0, 0, 0, 0, 0, 0, 0,
+            2227, 2228, 2229, 3087, 3088, 0, 0, 0, 0, 0, 1183, 1184, 1185, 0, 0, 0, 0, 291, 292, 0, 0, 2684356689, 0, 0, 0, 0, 3578, 3579, 3099, 3100, 3101, 0, 0, 0, 0, 0, 0, 0,
             2274, 2275, 2276, 3133, 3134, 0, 0, 0, 0, 1100, 2124, 2125, 2126, 1100, 0, 0, 0, 0, 0, 0, 0, 2684356689, 0, 0, 0, 0, 3604, 3605, 3819, 3820, 3821, 3822, 3828, 3829, 3715, 3716, 3721, 3722,
             2321, 2322, 2323, 0, 0, 0, 0, 273, 274, 1139, 2171, 2172, 2173, 1139, 276, 277, 0, 0, 0, 0, 0, 2684356689, 0, 0, 0, 0, 3630, 3631, 3845, 3846, 3847, 3848, 3854, 3855, 3741, 3742, 3747, 3748,
             0, 0, 0, 0, 0, 3023, 3024, 312, 313, 0, 767, 768, 769, 0, 315, 316, 0, 956, 957, 0, 0, 0, 0, 0, 0, 0, 3656, 3657, 3871, 3872, 3873, 3874, 3880, 3881, 3767, 3768, 3773, 3774,
@@ -419,7 +419,75 @@
                  "visible":true,
                  "width":52,
                  "x":5,
-                 "y":118.333333333333
+                 "y":118.333
+                }, 
+                {
+                 "gid":3988,
+                 "height":33,
+                 "id":172,
+                 "name":"Ventana_derecha",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"ventana_derecha"
+                        }, 
+                        {
+                         "name":"falseGid",
+                         "type":"int",
+                         "value":3988
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"ventana_derecha_abierta"
+                        }, 
+                        {
+                         "name":"trueGid",
+                         "type":"int",
+                         "value":3989
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":55,
+                 "x":208,
+                 "y":48
+                }, 
+                {
+                 "gid":3988,
+                 "height":33,
+                 "id":173,
+                 "name":"Ventana_izquierda",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"ventana_izquierda"
+                        }, 
+                        {
+                         "name":"falseGid",
+                         "type":"int",
+                         "value":3988
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"ventana_izquierda_abierta"
+                        }, 
+                        {
+                         "name":"trueGid",
+                         "type":"int",
+                         "value":3989
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":55,
+                 "x":106,
+                 "y":48.3333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -469,6 +537,82 @@
                  "width":6,
                  "x":417.333,
                  "y":137.333
+                }, 
+                {
+                 "height":14,
+                 "id":175,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"effects_toggle_flags",
+                         "type":"string",
+                         "value":"ventana_izquierda_abierta"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"Ventana_izquierda"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Abrir ventana"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Cerrar ventana"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"activar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":61.25,
+                 "x":95.75,
+                 "y":62.25
+                }, 
+                {
+                 "height":37.75,
+                 "id":176,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"effects_toggle_flags",
+                         "type":"string",
+                         "value":"ventana_derecha_abierta"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"Ventana_derecha"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Abrir ventana"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Cerrar ventana"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"activar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":75,
+                 "x":204,
+                 "y":43.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -554,7 +698,7 @@
                  "y":48
                 }, 
                 {
-                 "height":44.3333,
+                 "height":44.0833,
                  "id":12,
                  "name":"",
                  "opacity":1,
@@ -563,7 +707,7 @@
                  "visible":true,
                  "width":30,
                  "x":224.333,
-                 "y":66.6667
+                 "y":66.9167
                 }, 
                 {
                  "height":10.3333,
@@ -585,8 +729,8 @@
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":87.6667,
-                 "x":254,
+                 "width":87.1667,
+                 "x":254.5,
                  "y":64.6667
                 }, 
                 {
@@ -806,30 +950,6 @@
                  "y":151.333
                 }, 
                 {
-                 "height":3.33333,
-                 "id":145,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":6.33333,
-                 "x":84.6667,
-                 "y":71.6667
-                }, 
-                {
-                 "height":3.33333,
-                 "id":155,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":6.33333,
-                 "x":102.083,
-                 "y":72.8333
-                }, 
-                {
                  "height":3.75,
                  "id":156,
                  "name":"",
@@ -842,7 +962,7 @@
                  "y":63.5
                 }, 
                 {
-                 "height":24.6666666666667,
+                 "height":24.6667,
                  "id":166,
                  "name":"",
                  "opacity":1,
@@ -866,8 +986,8 @@
                  "type":"",
                  "visible":true,
                  "width":56,
-                 "x":0.333333333333331,
-                 "y":116.666666666667
+                 "x":0.333333,
+                 "y":116.667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -916,8 +1036,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":64.6666666666667,
-                 "y":125.333333333333
+                 "x":64.6667,
+                 "y":125.333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -987,7 +1107,7 @@
                  "y":61
                 }, 
                 {
-                 "height":23.3333333333333,
+                 "height":23.3333,
                  "id":164,
                  "name":"EscaleraAlSotano",
                  "opacity":1,
@@ -1010,9 +1130,38 @@
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":56.6666666666667,
-                 "x":1.66666666666666,
-                 "y":115.333333333333
+                 "width":56.6667,
+                 "x":1.66667,
+                 "y":115.333
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":12,
+         "name":"Automaticos",
+         "objects":[
+                {
+                 "height":0,
+                 "id":177,
+                 "name":"caldera_encendida",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"requirements_flags",
+                         "type":"string",
+                         "value":"ventana_izquierda_abierta|ventana_derecha_abierta"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":0,
+                 "y":0
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1020,8 +1169,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":12,
- "nextobjectid":168,
+ "nextlayerid":13,
+ "nextobjectid":178,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -1258,6 +1407,19 @@
          "tilecount":1,
          "tileheight":21,
          "tilewidth":52
+        }, 
+        {
+         "columns":2,
+         "firstgid":3988,
+         "image":"..\/..\/tiles\/interior\/ventana_tileset.png",
+         "imageheight":33,
+         "imagewidth":110,
+         "margin":0,
+         "name":"Ventanas",
+         "spacing":0,
+         "tilecount":2,
+         "tileheight":33,
+         "tilewidth":55
         }],
  "tilewidth":16,
  "type":"map",

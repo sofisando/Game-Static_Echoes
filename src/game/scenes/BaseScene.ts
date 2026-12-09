@@ -41,6 +41,7 @@ import {
 import { DialogueManager, createDialogueManager } from "../systems/dialogue";
 
 import { updateDynamicObjects } from "../systems/dynamicObjects";
+import { updateAutomaticFlags } from "../systems/automaticFlags";
 import { ObjetoDinamico } from "../types/dynamicObject";
 import { getSortY } from "../systems/depthSort";
 
@@ -101,6 +102,9 @@ export abstract class BaseScene extends Scene {
     );
 
     this.objetosDinamicos = objetosMapa.dinamicos;
+
+    // Resolver reglas automáticas (ej. caldera encendida si el living está frío).
+    updateAutomaticFlags(map);
 
     // Aplicar el estado persistente (flags) al entrar a la escena,
     // no solo al completar una interacción.
@@ -197,6 +201,8 @@ export abstract class BaseScene extends Scene {
 
     const completarInteraccion = (interactivo: ObjetoInteractivo) => {
       applyInteractionEffects(interactivo);
+
+      updateAutomaticFlags(map);
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
     };

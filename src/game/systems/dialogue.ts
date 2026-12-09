@@ -1,4 +1,5 @@
 import { DialogueBox } from "./ui";
+import { getInteractionDialogue } from "./interaction";
 import { ObjetoInteractivo } from "../types/interactive";
 
 export interface DialogueState {
@@ -31,11 +32,7 @@ export function createDialogueManager(
     interactivo: ObjetoInteractivo,
     puedeInteractuar: boolean,
   ): boolean {
-    const datos = interactivo.interactivo;
-
-    const lineas = puedeInteractuar
-      ? (datos.dialogo ?? [])
-      : (datos.dialogoLocked ?? []);
+    const lineas = getInteractionDialogue(interactivo, puedeInteractuar);
 
     if (lineas.length === 0) {
       return false;

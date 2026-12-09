@@ -74,7 +74,7 @@
    <properties>
     <property name="dynamicId" value="Presiometro"/>
     <property name="falseGid" type="int" value="929"/>
-    <property name="stateFlag" value="subio_presion_caldera"/>
+    <property name="stateFlag" value="caldera_encendida"/>
     <property name="trueGid" type="int" value="930"/>
    </properties>
   </object>

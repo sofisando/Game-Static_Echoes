@@ -157,7 +157,7 @@
                         {
                          "name":"stateFlag",
                          "type":"string",
-                         "value":"subio_presion_caldera"
+                         "value":"caldera_encendida"
                         }, 
                         {
                          "name":"trueGid",
