@@ -1,55 +1,61 @@
 # Tarea actual
 
 ## Estado
-- Ventanas del living (izquierda/derecha): apertura/cierre alternado **implementado**, pendiente de prueba manual.
-- Caldera automática por frío: **implementado** con reglas de flags derivadas; pendiente de prueba manual.
+- Puerta del laboratorio (Sótano): se desbloquea con la caldera encendida y **se mantiene abierta solo mientras haya presión**; implementado, pendiente de prueba manual.
+- Ventanas del living + caldera automática: implementado, pendiente de prueba manual.
 - Base estable: toggles, prompt/diálogo condicional, efectos sin diálogo y estado dinámico conservado entre escenas.
 
 ## Objetivo
-Que abrir ambas ventanas del living enfríe el ambiente y encienda automáticamente la caldera del Sótano, que a su vez habilita el agua caliente en las canillas del baño.
+Cerrar la cadena: abrir ambas ventanas del living → living frío → `caldera_encendida` → puerta del laboratorio desbloqueada → agua caliente en las canillas.
 
 ## Cambios realizados
-- Ventanas (`living-cocina`): pasaron a muebles dinámicos con `falseGid: 3988` (cerrada), `trueGid: 3989` (abierta) y posición fija.
-  - `Ventana_izquierda` → `stateFlag: ventana_izquierda_abierta`.
-  - `Ventana_derecha` → `stateFlag: ventana_derecha_abierta`.
-  - Se eliminó el objeto temporal `ventana abiertaAAAA` (solo servía para conocer el GID).
-- Interacciones nuevas para cada ventana: `effects_toggle_flags`, `prompt`/`promptActive` ("Abrir"/"Cerrar ventana").
-- Sistema nuevo `automaticFlags.ts`: lee la object layer `Automaticos` y deriva flags.
-  - Regla: `caldera_encendida` se activa si `ventana_izquierda_abierta|ventana_derecha_abierta`.
-- `bucleState.ts`: helper `removeFlag`.
-- `BaseScene`: evalúa reglas automáticas al crear la escena y al completar interacciones.
-- `living-cocina.ts`: se agregó el tileset `Ventanas` al `MapConfig` (faltaba y el sprite no se cargaba).
+- Puerta del laboratorio (`sotano`): interacción `Puerta_lab`.
+  - `requirements_flags: caldera_encendida`.
+  - `dialogoLocked: Está cerrada...|Parece estar conectada a la caldera` (sin caldera).
+  - Sin `dialogo`: con caldera encendida, el efecto se ejecuta directo.
+  - `effects_flags: puerta_desbloqueada` y `once: true`: desbloqueo permanente; no abre directamente.
+  - Regla automática nueva en Sótano: `abrir_puerta_lab` si `puerta_desbloqueada|caldera_encendida`.
+    - Sin presión, la puerta se cierra; cuando vuelve la presión, se reabre sola.
+  - El mueble ya era dinámico (`falseGid: 927`, `trueGid: 928`) y no se tocó.
+- Zona de interacción: `x=20`, `y=64`, `40x46`, `prompt: Abrir puerta`.
+- Ventanas (`living-cocina`): muebles dinámicos con `falseGid: 3988`/`trueGid: 3989` y flags independientes.
+- Regla automática en Tiled (`Automaticos`): `caldera_encendida` si `ventana_izquierda_abierta|ventana_derecha_abierta`.
+- `automaticFlags.ts` (nuevo), `removeFlag` en `bucleState.ts`, integración en `BaseScene`.
+- `living-cocina.ts`: tileset `Ventanas` agregado al `MapConfig`.
 
 ## Archivos modificados
 - `src/game/data/bucleState.ts`
 - `src/game/systems/automaticFlags.ts` (nuevo)
 - `src/game/scenes/BaseScene.ts`
 - `src/game/data/maps/living-cocina.ts`
+- `src/game/systems/dialogue.ts`, `interaction.ts`, `types/interactive.ts` (diálogo condicional previo)
 - `public/assets/tiled/maps/living-cocina/living-cocina.json` y `.tmx`
+- `public/assets/tiled/maps/sotano/sotano.json` y `.tmx`
+- `public/assets/tiled/maps/baño/Baño.json` y `.tmx`
 - `docs/ARCHITECTURE.md` y este documento
 
 ## Verificación
 - Tipos (`npx tsc --noEmit`): OK.
 - Compilación/build (`npm run build`): OK.
-- Datos: JSON válido; TMX XML válido; ids de mapa actualizados a `nextlayerid: 13`, `nextobjectid: 178`.
-- Auditoría: flags de ventanas coinciden entre interacción y mueble; `caldera_encendida` conecta ventanas con el `Presiometro` y las canillas.
+- Datos: `sotano.json` JSON válido; `sotano.tmx` XML válido; `nextlayerid: 12`, `nextobjectid: 20`.
+- Auditoría: `Puerta_lab` requiere `caldera_encendida` y desbloquea con `puerta_desbloqueada`; la regla `Automaticos` deriva `abrir_puerta_lab` a partir de `puerta_desbloqueada|caldera_encendida`.
 - Prueba funcional manual: **pendiente**.
-  - Abrir una sola ventana: no debe encender la caldera.
-  - Abrir la segunda: `caldera_encendida` se activa; el `Presiometro` cambia de tile.
-  - Cerrar una ventana: la caldera se apaga.
-  - Con caldera encendida, las canillas deben mostrar "El agua sale caliente. | Sale vapor.".
-  - Reentrar escenas: conserva ventanas, caldera y diálogos.
+  - Caldera apagada → puerta muestra "Está cerrada... | Parece estar conectada a la caldera".
+  - Caldera encendida → E desbloquea la puerta sin diálogo; la puerta se abre.
+  - Cerrar las ventanas (sin presión) → la puerta se cierra al volver al Sótano.
+  - Reabrir ambas ventanas → la puerta se reabre sola, sin repetir la interacción.
+  - Cadena completa ventanas → caldera → puerta → agua caliente.
 - No marcar como verificado hasta completar la prueba manual.
 
 ## Decisiones
-- Cada ventana tiene su propia flag; `stateFlag` controla el tile de esa ventana, no la caldera.
-- `caldera_encendida` es una flag derivada (consecuencia del frío), no el `stateFlag` de las ventanas.
-- Las reglas viven en Tiled (`Automaticos`), sin lógica hardcodeada por `interactionId`.
-- Se requieren **ambas** ventanas abiertas para considerar el living frío.
+- `dialogoLocked` solo para el bloqueo real; con la caldera encendida no hay diálogo y el efecto corre directo.
+- El desbloqueo (`puerta_desbloqueada`) es permanente; la apertura (`abrir_puerta_lab`) es derivada y depende de la presión.
+- `once` se aplica al desbloqueo; una vez desbloqueada, la puerta ya no vuelve a pedir interacción.
+- `caldera_encendida` es flag derivada; el `stateFlag` de las ventanas sigue siendo propio de cada ventana.
 
 ## Pendiente
-- Probar en runtime la cadena ventanas → caldera → agua caliente.
-- Ajustar en Tiled las zonas de interacción (x=140/196, y=66, 28x48 y 32x48) si el prompt no aparece a distancia cómoda.
+- Probar en runtime el flujo completo.
+- Ajustar zonas de interacción en Tiled si el prompt no aparece a distancia cómoda (ventanas y puerta).
 - Definir la interacción que otorga la pista del vapor (`requirements_flags: caldera_encendida|banera_abierta`).
 - No descartar los cambios locales existentes.
 

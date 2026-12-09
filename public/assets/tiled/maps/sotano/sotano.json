@@ -183,6 +183,54 @@
          "name":"Interactivos",
          "objects":[
                 {
+                 "height":46,
+                 "id":18,
+                 "name":"Puerta",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dialogoLocked",
+                         "type":"string",
+                         "value":"Está cerrada...|Parece estar conectada a la caldera"
+                        }, 
+                        {
+                         "name":"effects_flags",
+                         "type":"string",
+                         "value":"puerta_desbloqueada"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"Puerta_lab"
+                        }, 
+                        {
+                         "name":"once",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Abrir puerta"
+                        }, 
+                        {
+                         "name":"requirements_flags",
+                         "type":"string",
+                         "value":"caldera_encendida"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"activar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":40,
+                 "x":20,
+                 "y":64
+                }, 
+                {
                  "height":8.33333,
                  "id":16,
                  "name":"Llave_auto",
@@ -335,9 +383,38 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":11,
+         "name":"Automaticos",
+         "objects":[
+                {
+                 "height":0,
+                 "id":19,
+                 "name":"abrir_puerta_lab",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"requirements_flags",
+                         "type":"string",
+                         "value":"puerta_desbloqueada|caldera_encendida"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":0,
+                 "y":0
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":11,
- "nextobjectid":18,
+ "nextlayerid":12,
+ "nextobjectid":20,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
