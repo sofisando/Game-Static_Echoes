@@ -2,7 +2,7 @@ import { Boot } from "./scenes/Boot";
 import { GameOver } from "./scenes/GameOver";
 import { Oficina } from "./scenes/Oficina";
 import { MainMenu } from "./scenes/MainMenu";
-import { AUTO, Game } from "phaser";
+import { AUTO, Game, Scale } from "phaser";
 import { Preloader } from "./scenes/Preloader";
 import { Pasillo } from "./scenes/Pasillo";
 import { Baño } from "./scenes/Baño";
@@ -17,6 +17,13 @@ const config: Phaser.Types.Core.GameConfig = {
   width: 800,
   height: 600,
   pixelArt: true,
+  scale: {
+    mode: Scale.FIT,
+    autoCenter: Scale.CENTER_BOTH,
+  },
+  input: {
+    activePointers: 3,
+  },
   physics: {
     default: "arcade",
     arcade: {

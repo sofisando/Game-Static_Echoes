@@ -50,7 +50,8 @@ export function updateTransitions(
   jugador: Phaser.Physics.Arcade.Sprite,
   transicionActual: ObjetoTransicion | null,
   textoF: Phaser.GameObjects.Text,
-  teclaF: Phaser.Input.Keyboard.Key,
+  teclaF: Phaser.Input.Keyboard.Key | undefined,
+  mobilePressed = false,
 ) {
   // Si ya tenemos una transición activa,
   // comprobamos si el jugador sigue dentro.
@@ -70,9 +71,11 @@ export function updateTransitions(
     transicionActual,
   );
 
+  const teclaFDown = teclaF ? Input.Keyboard.JustDown(teclaF) : false;
+
   if (
     transicionActual &&
-    Input.Keyboard.JustDown(teclaF)
+    (teclaFDown || mobilePressed)
   ) {
     scene.scene.start(
       transicionActual.transicion.goTo,

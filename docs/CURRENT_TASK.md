@@ -61,3 +61,53 @@ Cerrar la cadena: abrir ambas ventanas del living → living frío → `caldera_
 
 ## Próxima actualización
 Reemplazar este documento al cerrar la validación o al iniciar otra tarea significativa.
+
+---
+
+## Sesión: jugabilidad movil
+
+### Estado
+- Implementado (pendiente de prueba manual en dispositivo móvil/táctil).
+
+### Objetivo
+- Permitir jugar en celular manteniendo la jugabilidad de escritorio (E/F) mediante botones táctiles en pantalla.
+
+### Cambios realizados
+- `src/game/systems/mobileControls.ts` (nuevo): controles táctiles en pantalla.
+  - D-pad (izquierda): ▲ ▼ ◀ ▶ para movimiento (mantener presionado).
+  - Botones de acción (derecha): `E` (interactuar/avanzar diálogo) y `F` (transición/cambiar escena).
+  - Se dibujan en UI fija (scrollFactor 0) y compensan el zoom de cámara.
+  - `E`/`F` táctiles se consumen como un solo pulso (equivalente a `JustDown`).
+- `src/game/entities/Player.ts`: `updatePlayer` acepta un `MovementInput` opcional (teclado + táctil combinados).
+- `src/game/systems/transitions.ts`: `updateTransitions` acepta `mobilePressed` y una tecla `F` opcional.
+- `src/game/scenes/BaseScene.ts`: integra controles móviles, enruta `E` táctil al mismo handler que la tecla E, y limpia controles en `shutdown`.
+- `src/game/main.ts`: `scale` FIT + `CENTER_BOTH` y `input.activePointers: 3` para multitouch.
+- Fix runtime: se reemplazaron usos runtime de `Phaser.*` no importado (`Phaser.Scale`, `Phaser.Geom`, `Phaser.Scenes`) por imports nombrados (`Scale`, `Geom`, `Scenes`) para evitar pantalla negra/`ReferenceError`.
+
+### Archivos modificados
+- `src/game/systems/mobileControls.ts` (nuevo)
+- `src/game/entities/Player.ts`
+- `src/game/systems/transitions.ts`
+- `src/game/scenes/BaseScene.ts`
+- `src/game/main.ts`
+- `docs/CURRENT_TASK.md`
+
+### Verificación
+- Tipos (`npx tsc --noEmit`): OK.
+- Build (`npm run build`): OK (completó “Done” en esta sesión).
+- Prueba funcional manual (desktop + móvil/táctil): **pendiente**.
+  - Mover con D-pad y con teclado.
+  - Pulsar `E` cerca de un interactivo: abre diálogo / ejecuta acción.
+  - Pulsar `E` durante diálogo: avanza líneas.
+  - Pulsar `F` en zona de transición: cambia de escena.
+  - Verificar que los botones no bloqueen el movimiento combinado y que se limpian al cambiar de escena.
+
+### Decisiones
+- Controles solo en escenas de juego (`BaseScene`), no en menú/boot/preloader.
+- Misma lógica de interacción para teclado y táctil (un único handler) para no duplicar reglas.
+- No se modificaron mapas, assets ni contenido de Tiled.
+
+### Pendiente
+- Probar en un celular real (o emulador táctil) y ajustar tamaño/posición de botones si tapan UI.
+- Considerar ocultar controles en desktop puro (`device.input.touch`) si molestan (hoy se muestran siempre).
+- Confirmar que el prompt `[E]`/`[F]` se entienda en móvil (los botones ya muestran E/F).

@@ -42,25 +42,38 @@ export function createPlayer(
   return jugador;
 }
 
+export interface MovementInput {
+  left: boolean;
+  right: boolean;
+  up: boolean;
+  down: boolean;
+}
+
 export function updatePlayer(
   jugador: Phaser.Physics.Arcade.Sprite,
   cursores: Phaser.Types.Input.Keyboard.CursorKeys,
+  mobile?: MovementInput,
 ) {
   const velocidad = 120;
 
   jugador.setVelocity(0);
 
-  if (cursores.left.isDown) {
+  const izquierda = cursores.left.isDown || !!mobile?.left;
+  const derecha = cursores.right.isDown || !!mobile?.right;
+  const arriba = cursores.up.isDown || !!mobile?.up;
+  const abajo = cursores.down.isDown || !!mobile?.down;
+
+  if (izquierda) {
     jugador.setVelocityX(-velocidad);
     jugador.setFlipX(true);
-  } else if (cursores.right.isDown) {
+  } else if (derecha) {
     jugador.setVelocityX(velocidad);
     jugador.setFlipX(false);
   }
 
-  if (cursores.up.isDown) {
+  if (arriba) {
     jugador.setVelocityY(-velocidad);
-  } else if (cursores.down.isDown) {
+  } else if (abajo) {
     jugador.setVelocityY(velocidad);
   }
 
