@@ -54,7 +54,7 @@ export function updatePlayer(
   cursores: Phaser.Types.Input.Keyboard.CursorKeys,
   mobile?: MovementInput,
 ) {
-  const velocidad = 120;
+  const velocidad = 100;
 
   jugador.setVelocity(0);
 

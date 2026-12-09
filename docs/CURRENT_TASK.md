@@ -73,16 +73,21 @@ Reemplazar este documento al cerrar la validación o al iniciar otra tarea signi
 - Permitir jugar en celular manteniendo la jugabilidad de escritorio (E/F) mediante botones táctiles en pantalla.
 
 ### Cambios realizados
-- `src/game/systems/mobileControls.ts` (nuevo): controles táctiles en pantalla.
-  - D-pad (izquierda): ▲ ▼ ◀ ▶ para movimiento (mantener presionado).
-  - Botones de acción (derecha): `E` (interactuar/avanzar diálogo) y `F` (transición/cambiar escena).
-  - Se dibujan en UI fija (scrollFactor 0) y compensan el zoom de cámara.
-  - `E`/`F` táctiles se consumen como un solo pulso (equivalente a `JustDown`).
-- `src/game/entities/Player.ts`: `updatePlayer` acepta un `MovementInput` opcional (teclado + táctil combinados).
-- `src/game/systems/transitions.ts`: `updateTransitions` acepta `mobilePressed` y una tecla `F` opcional.
+- `src/game/systems/mobileControls.ts` (nuevo): controles táctiles en pantalla (estilo joystick virtual).
+  - Joystick virtual izquierdo: base + thumb, arrastre con `pointerdown/pointermove/pointerup`, dead-zone y clamp al radio. Genera `MovementInput` (left/right/up/down) consumido por la misma lógica de movimiento.
+  - Botones de acción derechos: `E` (interactuar/avanzar diálogo) y `F` (transición/cambiar escena), pulso único (equivalente a `JustDown`).
+  - Multitouch: `scene.input.addPointer(2)` y tracking por `pointer.id` (mover + acción simultánea).
+  - UI fija en pantalla: `scrollFactor(0,0,true)` + escala/posición compensando zoom de cámara (patrón de `ui.ts`).
+- `src/game/entities/Player.ts`: `updatePlayer` acepta un `MovementInput` opcional (teclado + táctil combinados, sin duplicar lógica).
+- `src/game/systems/transitions.ts`: `updateTransitions` acepta `mobilePressed` y una tecla `F` opcional (misma lógica de transición).
 - `src/game/scenes/BaseScene.ts`: integra controles móviles, enruta `E` táctil al mismo handler que la tecla E, y limpia controles en `shutdown`.
 - `src/game/main.ts`: `scale` FIT + `CENTER_BOTH` y `input.activePointers: 3` para multitouch.
 - Fix runtime: se reemplazaron usos runtime de `Phaser.*` no importado (`Phaser.Scale`, `Phaser.Geom`, `Phaser.Scenes`) por imports nombrados (`Scale`, `Geom`, `Scenes`) para evitar pantalla negra/`ReferenceError`.
+- Fix móvil (intento 1): se creó el control después de `cameraConfig` y se corrigió el posicionamiento/`scrollFactor` de la UI táctil (causa probable de “no se ven/no responden” en móvil).
+- Fix móvil (intento 2): se reimplementó el joystick/botones con `setInteractive` + hit areas circulares (`Geom.Circle`) y listeners de puntero (por `pointer.id`) sobre objetos individuales (sin depender de hit area de Container), para que el toque realmente dispare movimiento/acciones en móvil.
+- Ajuste táctil: se agrandó la zona de toque (hit area mayor que lo visual) y se reposicionaron/agrandaron joystick y botones para facilitar el primer toque en celular.
+- Ajuste desfasaje táctil: la detección de toque se corre con `TOUCH_OFFSET_X/Y` (compensación empírica) porque en móvil el toque se registraba arriba/izquierda del control visual; también se amplió el radio de detección.
+- Controles ocultos en desktop: `createMobileControls` retorna no-op cuando `scene.sys.game.device.os.desktop` es true (en desktop se usa teclado).
 
 ### Archivos modificados
 - `src/game/systems/mobileControls.ts` (nuevo)

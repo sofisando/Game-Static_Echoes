@@ -142,13 +142,6 @@ export abstract class BaseScene extends Scene {
     this.textoF = createInteractionPrompt(this);
     this.textoE = createInteractionPrompt(this);
 
-    // Controles táctiles (móvil). Se crean sobre la UI fija de la cámara.
-    this.controlesMoviles = createMobileControls(this);
-    this.events.once(Scenes.Events.SHUTDOWN, () => {
-      this.controlesMoviles?.destroy();
-      this.controlesMoviles = undefined;
-    });
-
     // =========================
     // ANIMACIONES
     // =========================
@@ -186,6 +179,14 @@ export abstract class BaseScene extends Scene {
     // =========================
 
     cameraConfig(this, this.jugador, map);
+
+    // Controles táctiles (móvil). Se crean después de configurar la cámara
+    // (zoom) para calcular bien tamaño/posición en pantalla.
+    this.controlesMoviles = createMobileControls(this);
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.controlesMoviles?.destroy();
+      this.controlesMoviles = undefined;
+    });
 
     // =========================
     // INPUT

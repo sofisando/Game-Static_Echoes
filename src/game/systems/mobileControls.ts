@@ -1,4 +1,4 @@
-import { Geom, Scene } from "phaser";
+import { Scene, Scenes } from "phaser";
 
 export interface MovementInput {
   left: boolean;
@@ -16,102 +16,20 @@ export interface MobileControls {
   destroy(): void;
 }
 
-interface ButtonState {
-  pressed: boolean;
-  pointers: Set<number>;
-}
-
-function createHoldButton(
-  scene: Scene,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  label: string,
-): { state: ButtonState; container: Phaser.GameObjects.Container } {
-  const state: ButtonState = { pressed: false, pointers: new Set() };
-
-  const bg = scene.add.rectangle(0, 0, width, height, 0x000000, 0.35);
-  bg.setStrokeStyle(2, 0x00ffcc, 0.8);
-  bg.setInteractive();
-
-  const text = scene.add
-    .text(0, 0, label, {
-      fontFamily: "Courier",
-      fontSize: "18px",
-      color: "#00ffcc",
-    })
-    .setOrigin(0.5);
-
-  const container = scene.add.container(x, y, [bg, text]);
-  container.setDepth(5000);
-  container.setScrollFactor(0);
-
-  const press = (pointer: Phaser.Input.Pointer) => {
-    state.pointers.add(pointer.id);
-    state.pressed = true;
-    bg.setFillStyle(0x00ffcc, 0.25);
-  };
-
-  const release = (pointer: Phaser.Input.Pointer) => {
-    state.pointers.delete(pointer.id);
-    if (state.pointers.size === 0) {
-      state.pressed = false;
-      bg.setFillStyle(0x000000, 0.35);
-    }
-  };
-
-  bg.on("pointerdown", press);
-  bg.on("pointerup", release);
-  bg.on("pointerout", release);
-  bg.on("pointerupoutside", release);
-  bg.on("pointercancel", release);
-
-  return { state, container };
-}
-
-function createActionButton(
-  scene: Scene,
-  x: number,
-  y: number,
-  radius: number,
-  label: string,
-  color: number,
-  onPress: () => void,
-): Phaser.GameObjects.Container {
-  const bg = scene.add.circle(0, 0, radius, 0x000000, 0.35);
-  bg.setStrokeStyle(2, color, 0.9);
-  bg.setInteractive(new Geom.Circle(0, 0, radius), Geom.Circle.Contains);
-
-  const text = scene.add
-    .text(0, 0, label, {
-      fontFamily: "Courier",
-      fontSize: "20px",
-      fontStyle: "bold",
-      color: "#ffffff",
-    })
-    .setOrigin(0.5);
-
-  const container = scene.add.container(x, y, [bg, text]);
-  container.setDepth(5000);
-  container.setScrollFactor(0);
-
-  const press = () => {
-    bg.setFillStyle(color, 0.35);
-    onPress();
-  };
-
-  const release = () => {
-    bg.setFillStyle(0x000000, 0.35);
-  };
-
-  bg.on("pointerdown", press);
-  bg.on("pointerup", release);
-  bg.on("pointerout", release);
-  bg.on("pointerupoutside", release);
-  bg.on("pointercancel", release);
-
-  return container;
+function placeFixedUI(
+  cam: Phaser.Cameras.Scene2D.Camera,
+  obj: Phaser.GameObjects.Shape | Phaser.GameObjects.Text,
+  screenX: number,
+  screenY: number,
+) {
+  const zoom = cam.zoom || 1;
+  obj.setScale(1 / zoom);
+  obj.setScrollFactor(0, 0);
+  // Misma convención usada en ui.ts (createDialogueBox): compensar zoom y centro de cámara.
+  obj.setPosition(
+    cam.centerX + (screenX - cam.centerX) / zoom,
+    cam.centerY + (screenY - cam.centerY) / zoom,
+  );
 }
 
 export function createMobileControls(scene: Scene): MobileControls {
@@ -125,74 +43,215 @@ export function createMobileControls(scene: Scene): MobileControls {
   let interactQueued = false;
   let transitionQueued = false;
 
+  // En desktop no mostrar controles táctiles (se usa teclado).
+  const isDesktop = !!scene.sys?.game?.device?.os?.desktop;
+  if (isDesktop) {
+    return {
+      movement,
+      consumeInteract() {
+        return false;
+      },
+      consumeTransition() {
+        return false;
+      },
+      destroy() {},
+    };
+  }
+
+  // Asegura punteros extra para multitouch (mover + acción simultánea).
+  if (scene.input.addPointer) {
+    scene.input.addPointer(2);
+  }
+
   const cam = scene.cameras.main;
-  const zoom = cam.zoom || 1;
   const viewW = cam.width;
   const viewH = cam.height;
 
-  // D-pad (lado izquierdo)
-  const padX = 110;
-  const padY = viewH - 120;
-  const btnSize = 52;
-  const gap = 54;
+  // =========================
+  // JOYSTICK VIRTUAL (izquierda)
+  // =========================
+  const joyScreenX = 130;
+  const joyScreenY = viewH - 135;
+  const baseRadius = 62;
+  const thumbRadius = 26;
+  const deadZone = 10;
+  const maxDistance = baseRadius - thumbRadius + 4;
+  // Zona táctil amplia (más grande que lo visual) para facilitar el toque.
+  const joyHitRadius = baseRadius + 35;
 
-  const up = createHoldButton(scene, padX, padY - gap, btnSize, btnSize, "▲");
-  const down = createHoldButton(scene, padX, padY + gap, btnSize, btnSize, "▼");
-  const left = createHoldButton(scene, padX - gap, padY, btnSize, btnSize, "◀");
-  const right = createHoldButton(scene, padX + gap, padY, btnSize, btnSize, "▶");
+  const base = scene.add.circle(0, 0, baseRadius, 0x000000, 0.28);
+  base.setStrokeStyle(2, 0x00ffcc, 0.75);
+  base.setDepth(5000);
+  placeFixedUI(cam, base, joyScreenX, joyScreenY);
 
-  // Botones de acción (lado derecho)
-  const actionX = viewW - 90;
-  const actionY = viewH - 130;
+  const thumb = scene.add.circle(0, 0, thumbRadius, 0x00ffcc, 0.25);
+  thumb.setStrokeStyle(2, 0x00ffcc, 0.95);
+  thumb.setDepth(5001);
+  placeFixedUI(cam, thumb, joyScreenX, joyScreenY);
 
-  const btnF = createActionButton(scene, actionX, actionY + 55, 32, "F", 0xffff00, () => {
-    transitionQueued = true;
-  });
+  let activePointerId: number | null = null;
 
-  const btnE = createActionButton(scene, actionX, actionY - 10, 36, "E", 0x00ffcc, () => {
+  const resetMovement = () => {
+    movement.left = false;
+    movement.right = false;
+    movement.up = false;
+    movement.down = false;
+  };
+
+  const resetJoystick = () => {
+    activePointerId = null;
+    placeFixedUI(cam, thumb, joyScreenX, joyScreenY);
+    base.setFillStyle(0x000000, 0.28);
+    resetMovement();
+  };
+
+  const updateJoystick = (pointer: Phaser.Input.Pointer) => {
+    // Delta en coordenadas de pantalla (pointer.x/y están en coords de juego/canvas).
+    const dx = pointer.x - joyScreenX;
+    const dy = pointer.y - joyScreenY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    let clampedX = dx;
+    let clampedY = dy;
+
+    if (distance > maxDistance && distance > 0) {
+      const ratio = maxDistance / distance;
+      clampedX = dx * ratio;
+      clampedY = dy * ratio;
+    }
+
+    placeFixedUI(cam, thumb, joyScreenX + clampedX, joyScreenY + clampedY);
+
+    resetMovement();
+    if (clampedX < -deadZone) movement.left = true;
+    if (clampedX > deadZone) movement.right = true;
+    if (clampedY < -deadZone) movement.up = true;
+    if (clampedY > deadZone) movement.down = true;
+  };
+
+  // =========================
+  // BOTONES DE ACCIÓN (derecha)
+  // =========================
+  const actionX = viewW - 100;
+  const actionY = viewH - 150;
+
+  const makeActionButton = (
+    screenX: number,
+    screenY: number,
+    radius: number,
+    label: string,
+    color: number,
+    onPress: () => void,
+  ) => {
+    // Hit area más grande que lo visual para facilitar el toque.
+    const hitRadius = radius + 20;
+
+    const bg = scene.add.circle(0, 0, radius, 0x000000, 0.35);
+    bg.setStrokeStyle(2, color, 0.9);
+    bg.setDepth(5000);
+    placeFixedUI(cam, bg, screenX, screenY);
+
+    const text = scene.add
+      .text(0, 0, label, {
+        fontFamily: "Courier",
+        fontSize: "20px",
+        fontStyle: "bold",
+        color: "#ffffff",
+      })
+      .setOrigin(0.5);
+    text.setDepth(5001);
+    placeFixedUI(cam, text, screenX, screenY);
+
+    const reset = () => {
+      bg.setFillStyle(0x000000, 0.35);
+    };
+
+    const press = () => {
+      bg.setFillStyle(color, 0.35);
+      onPress();
+    };
+
+    return { bg, text, screenX, screenY, hitRadius, press, reset };
+  };
+
+  const btnE = makeActionButton(actionX, actionY - 10, 46, "E", 0x00ffcc, () => {
     interactQueued = true;
   });
 
-  const containers = [up.container, down.container, left.container, right.container, btnE, btnF];
+  const btnF = makeActionButton(actionX, actionY + 72, 42, "F", 0xffff00, () => {
+    transitionQueued = true;
+  });
 
-  // Compensar el zoom de la cámara (la UI se dibuja en espacio de pantalla).
-  for (const c of containers) {
-    c.setScale(1 / zoom);
-    c.setScrollFactor(0, 0, true);
-
-    const screenX = c.x;
-    const screenY = c.y;
-    c.setPosition(
-      cam.centerX + (screenX - cam.centerX) / zoom,
-      cam.centerY + (screenY - cam.centerY) / zoom,
-    );
-  }
-
-  // Sincroniza el estado de movimiento antes de cada update de escena.
-  const sync = () => {
-    movement.up = up.state.pressed;
-    movement.down = down.state.pressed;
-    movement.left = left.state.pressed;
-    movement.right = right.state.pressed;
+  const isInside = (pointer: Phaser.Input.Pointer, x: number, y: number, radius: number) => {
+    const dx = pointer.x - x;
+    const dy = pointer.y - y;
+    return dx * dx + dy * dy <= radius * radius;
   };
 
-  scene.events.on("preupdate", sync);
-
-  // Limpiar estado de punteros si la escena se pausa o pierde foco.
-  const resetPointers = () => {
-    for (const btn of [up, down, left, right]) {
-      btn.state.pointers.clear();
-      btn.state.pressed = false;
+  const onPointerDown = (pointer: Phaser.Input.Pointer) => {
+    // Usar coords de pantalla del puntero para evitar desfasajes por zoom/cámara.
+    if (isInside(pointer, btnE.screenX, btnE.screenY, btnE.hitRadius)) {
+      btnE.press();
+      return;
     }
-    movement.up = movement.down = movement.left = movement.right = false;
-  };
-  scene.events.on("shutdown", resetPointers);
 
-  const destroy = () => {
-    scene.events.off("preupdate", sync);
-    scene.events.off("shutdown", resetPointers);
-    containers.forEach((c) => c.destroy());
+    if (isInside(pointer, btnF.screenX, btnF.screenY, btnF.hitRadius)) {
+      btnF.press();
+      return;
+    }
+
+    // Joystick (solo si no hay un puntero activo ya).
+    if (activePointerId === null && isInside(pointer, joyScreenX, joyScreenY, joyHitRadius)) {
+      activePointerId = pointer.id;
+      base.setFillStyle(0x00ffcc, 0.12);
+      updateJoystick(pointer);
+    }
   };
+
+  const onPointerMove = (pointer: Phaser.Input.Pointer) => {
+    if (activePointerId !== pointer.id) return;
+    if (!pointer.isDown) {
+      resetJoystick();
+      return;
+    }
+    updateJoystick(pointer);
+  };
+
+  const onPointerUp = (pointer: Phaser.Input.Pointer) => {
+    // Reset visual de botones al soltar cualquier puntero.
+    btnE.reset();
+    btnF.reset();
+
+    if (activePointerId !== pointer.id) return;
+    resetJoystick();
+  };
+
+  scene.input.on("pointerdown", onPointerDown);
+  scene.input.on("pointermove", onPointerMove);
+  scene.input.on("pointerup", onPointerUp);
+  scene.input.on("pointerupoutside", onPointerUp);
+  scene.input.on("pointercancel", onPointerUp);
+
+  let destroyed = false;
+  const destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    scene.input.off("pointerdown", onPointerDown);
+    scene.input.off("pointermove", onPointerMove);
+    scene.input.off("pointerup", onPointerUp);
+    scene.input.off("pointerupoutside", onPointerUp);
+    scene.input.off("pointercancel", onPointerUp);
+    scene.events.off(Scenes.Events.SHUTDOWN, destroy);
+    base.destroy();
+    thumb.destroy();
+    btnE.bg.destroy();
+    btnE.text.destroy();
+    btnF.bg.destroy();
+    btnF.text.destroy();
+  };
+
+  // Limpieza de seguridad si se apaga la escena.
+  scene.events.once(Scenes.Events.SHUTDOWN, destroy);
 
   return {
     movement,
