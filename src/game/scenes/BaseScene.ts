@@ -1,4 +1,4 @@
-import { Scene, Input } from "phaser";
+import { Scene, Input, Scenes } from "phaser";
 
 import {
   addTilesets,
@@ -44,6 +44,7 @@ import { updateDynamicObjects } from "../systems/dynamicObjects";
 import { updateAutomaticFlags } from "../systems/automaticFlags";
 import { ObjetoDinamico } from "../types/dynamicObject";
 import { getSortY } from "../systems/depthSort";
+import { createMobileControls, MobileControls } from "../systems/mobileControls";
 
 export abstract class BaseScene extends Scene {
   protected jugador!: Phaser.Physics.Arcade.Sprite;
@@ -67,6 +68,9 @@ export abstract class BaseScene extends Scene {
 
   protected teclaE!: Phaser.Input.Keyboard.Key;
   protected textoE!: Phaser.GameObjects.Text;
+
+  protected controlesMoviles?: MobileControls;
+  private manejarInteraccion!: () => void;
 
   private mapConfig: MapConfig;
 
@@ -138,9 +142,6 @@ export abstract class BaseScene extends Scene {
     this.textoF = createInteractionPrompt(this);
     this.textoE = createInteractionPrompt(this);
 
-    this.teclaF = this.input.keyboard!.addKey(Input.Keyboard.KeyCodes.F);
-    this.teclaE = this.input.keyboard!.addKey(Input.Keyboard.KeyCodes.E);
-
     // =========================
     // ANIMACIONES
     // =========================
@@ -179,11 +180,26 @@ export abstract class BaseScene extends Scene {
 
     cameraConfig(this, this.jugador, map);
 
+    // Controles táctiles (móvil). Se crean después de configurar la cámara
+    // (zoom) para calcular bien tamaño/posición en pantalla.
+    this.controlesMoviles = createMobileControls(this);
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.controlesMoviles?.destroy();
+      this.controlesMoviles = undefined;
+    });
+
     // =========================
     // INPUT
     // =========================
 
-    this.cursores = this.input.keyboard!.createCursorKeys();
+    this.cursores = this.input.keyboard
+      ? this.input.keyboard.createCursorKeys()
+      : ({
+          left: { isDown: false },
+          right: { isDown: false },
+          up: { isDown: false },
+          down: { isDown: false },
+        } as Phaser.Types.Input.Keyboard.CursorKeys);
 
     // =========================
     // TRANSICIONES
@@ -209,7 +225,7 @@ export abstract class BaseScene extends Scene {
 
     this.dialogue = createDialogueManager(this.dialogo, completarInteraccion);
 
-    this.teclaE.on("down", () => {
+    this.manejarInteraccion = () => {
       if (this.dialogue.isActive()) {
         this.dialogue.advance();
         return;
@@ -235,12 +251,22 @@ export abstract class BaseScene extends Scene {
       if (!abrioDialogo && puedeInteractuar) {
         completarInteraccion(interactivo);
       }
-    });
+    };
+
+    if (this.input.keyboard) {
+      this.teclaF = this.input.keyboard.addKey(Input.Keyboard.KeyCodes.F);
+      this.teclaE = this.input.keyboard.addKey(Input.Keyboard.KeyCodes.E);
+      this.teclaE.on("down", this.manejarInteraccion);
+    }
   }
 
   update() {
+    if (this.controlesMoviles?.consumeInteract()) {
+      this.manejarInteraccion();
+    }
+
     if (!this.dialogue.isActive()) {
-      updatePlayer(this.jugador, this.cursores);
+      updatePlayer(this.jugador, this.cursores, this.controlesMoviles?.movement);
     }
 
     this.jugador.setDepth(getSortY(this.jugador));
@@ -251,6 +277,7 @@ export abstract class BaseScene extends Scene {
       this.transicionActual,
       this.textoF,
       this.teclaF,
+      this.controlesMoviles?.consumeTransition() ?? false,
     );
 
     if (this.dialogue.isActive()) {

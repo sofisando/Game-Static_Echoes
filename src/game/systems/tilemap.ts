@@ -1,4 +1,4 @@
-import { Scene } from "phaser";
+import { Math as PhaserMath, Scene } from "phaser";
 import { MapConfig } from "../types/map";
 import { hasFlag } from "../data/bucleState";
 import { ObjetoDinamico } from "../types/dynamicObject";
@@ -364,7 +364,7 @@ export function createMapObjects(
     sprite.setDepth(getSortY(sprite));
 
     if (obj.rotation) {
-      sprite.setRotation(Phaser.Math.DegToRad(obj.rotation));
+      sprite.setRotation(PhaserMath.DegToRad(obj.rotation));
     }
 
     /*

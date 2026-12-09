@@ -61,3 +61,58 @@ Cerrar la cadena: abrir ambas ventanas del living → living frío → `caldera_
 
 ## Próxima actualización
 Reemplazar este documento al cerrar la validación o al iniciar otra tarea significativa.
+
+---
+
+## Sesión: jugabilidad movil
+
+### Estado
+- Implementado (pendiente de prueba manual en dispositivo móvil/táctil).
+
+### Objetivo
+- Permitir jugar en celular manteniendo la jugabilidad de escritorio (E/F) mediante botones táctiles en pantalla.
+
+### Cambios realizados
+- `src/game/systems/mobileControls.ts` (nuevo): controles táctiles en pantalla (estilo joystick virtual).
+  - Joystick virtual izquierdo: base + thumb, arrastre con `pointerdown/pointermove/pointerup`, dead-zone y clamp al radio. Genera `MovementInput` (left/right/up/down) consumido por la misma lógica de movimiento.
+  - Botones de acción derechos: `E` (interactuar/avanzar diálogo) y `F` (transición/cambiar escena), pulso único (equivalente a `JustDown`).
+  - Multitouch: `scene.input.addPointer(2)` y tracking por `pointer.id` (mover + acción simultánea).
+  - UI fija en pantalla: `scrollFactor(0,0,true)` + escala/posición compensando zoom de cámara (patrón de `ui.ts`).
+- `src/game/entities/Player.ts`: `updatePlayer` acepta un `MovementInput` opcional (teclado + táctil combinados, sin duplicar lógica).
+- `src/game/systems/transitions.ts`: `updateTransitions` acepta `mobilePressed` y una tecla `F` opcional (misma lógica de transición).
+- `src/game/scenes/BaseScene.ts`: integra controles móviles, enruta `E` táctil al mismo handler que la tecla E, y limpia controles en `shutdown`.
+- `src/game/main.ts`: `scale` FIT + `CENTER_BOTH` y `input.activePointers: 3` para multitouch.
+- Fix runtime: se reemplazaron usos runtime de `Phaser.*` no importado (`Phaser.Scale`, `Phaser.Geom`, `Phaser.Scenes`) por imports nombrados (`Scale`, `Geom`, `Scenes`) para evitar pantalla negra/`ReferenceError`.
+- Fix móvil (intento 1): se creó el control después de `cameraConfig` y se corrigió el posicionamiento/`scrollFactor` de la UI táctil (causa probable de “no se ven/no responden” en móvil).
+- Fix móvil (intento 2): se reimplementó el joystick/botones con `setInteractive` + hit areas circulares (`Geom.Circle`) y listeners de puntero (por `pointer.id`) sobre objetos individuales (sin depender de hit area de Container), para que el toque realmente dispare movimiento/acciones en móvil.
+- Ajuste táctil: se agrandó la zona de toque (hit area mayor que lo visual) y se reposicionaron/agrandaron joystick y botones para facilitar el primer toque en celular.
+- Ajuste desfasaje táctil: la detección de toque se corre con `TOUCH_OFFSET_X/Y` (compensación empírica) porque en móvil el toque se registraba arriba/izquierda del control visual; también se amplió el radio de detección.
+- Controles ocultos en desktop: `createMobileControls` retorna no-op cuando `scene.sys.game.device.os.desktop` es true (en desktop se usa teclado).
+
+### Archivos modificados
+- `src/game/systems/mobileControls.ts` (nuevo)
+- `src/game/entities/Player.ts`
+- `src/game/systems/transitions.ts`
+- `src/game/scenes/BaseScene.ts`
+- `src/game/main.ts`
+- `docs/CURRENT_TASK.md`
+
+### Verificación
+- Tipos (`npx tsc --noEmit`): OK.
+- Build (`npm run build`): OK (completó “Done” en esta sesión).
+- Prueba funcional manual (desktop + móvil/táctil): **pendiente**.
+  - Mover con D-pad y con teclado.
+  - Pulsar `E` cerca de un interactivo: abre diálogo / ejecuta acción.
+  - Pulsar `E` durante diálogo: avanza líneas.
+  - Pulsar `F` en zona de transición: cambia de escena.
+  - Verificar que los botones no bloqueen el movimiento combinado y que se limpian al cambiar de escena.
+
+### Decisiones
+- Controles solo en escenas de juego (`BaseScene`), no en menú/boot/preloader.
+- Misma lógica de interacción para teclado y táctil (un único handler) para no duplicar reglas.
+- No se modificaron mapas, assets ni contenido de Tiled.
+
+### Pendiente
+- Probar en un celular real (o emulador táctil) y ajustar tamaño/posición de botones si tapan UI.
+- Considerar ocultar controles en desktop puro (`device.input.touch`) si molestan (hoy se muestran siempre).
+- Confirmar que el prompt `[E]`/`[F]` se entienda en móvil (los botones ya muestran E/F).
