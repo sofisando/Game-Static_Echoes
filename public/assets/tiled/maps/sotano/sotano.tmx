@@ -89,7 +89,7 @@
     <property name="tipo" value="recoger"/>
    </properties>
   </object>
-  <object id="18" name="Puerta" x="20" y="64" width="40" height="46">
+  <object id="18" name="Puerta" x="18.6667" y="58" width="40" height="12">
    <properties>
     <property name="dialogoLocked" value="Está cerrada...|Parece estar conectada a la caldera"/>
     <property name="effects_flags" value="puerta_desbloqueada"/>
@@ -121,7 +121,7 @@
   </object>
  </objectgroup>
  <objectgroup id="11" name="Automaticos">
-  <object id="19" name="abrir_puerta_lab" x="0" y="0" width="0" height="0">
+  <object id="19" name="abrir_puerta_lab" x="0" y="0">
    <properties>
     <property name="requirements_flags" value="puerta_desbloqueada|caldera_encendida"/>
    </properties>

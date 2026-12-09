@@ -187,6 +187,11 @@ export function updateInteractions(
       continue;
     }
 
+    // Si no cumple requisitos y no tiene diálogo de bloqueo, no mostrarlo.
+    if (!canInteract(datos.requirements) && !datos.dialogoLocked?.length) {
+      continue;
+    }
+
     const distancia = PhaserMath.Distance.Between(
       jugador.x,
       jugador.y,

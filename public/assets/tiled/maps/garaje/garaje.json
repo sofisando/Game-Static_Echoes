@@ -248,7 +248,7 @@
                         {
                          "name":"requirements_flags",
                          "type":"string",
-                         "value":"Llave_auto"
+                         "value":"Llave_auto|abrir_capo"
                         }, 
                         {
                          "name":"tipo",

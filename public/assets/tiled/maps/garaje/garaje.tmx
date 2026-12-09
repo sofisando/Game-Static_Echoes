@@ -88,7 +88,7 @@
     <property name="effects_flags" value="bateria_12v"/>
     <property name="interactionId" value="Bateria"/>
     <property name="once" type="bool" value="true"/>
-    <property name="requirements_flags" value="Llave_auto"/>
+    <property name="requirements_flags" value="Llave_auto|abrir_capo"/>
     <property name="tipo" value="recoger"/>
    </properties>
   </object>
