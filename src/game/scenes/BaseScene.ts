@@ -45,6 +45,22 @@ import { updateAutomaticFlags } from "../systems/automaticFlags";
 import { ObjetoDinamico } from "../types/dynamicObject";
 import { getSortY } from "../systems/depthSort";
 import { createMobileControls, MobileControls } from "../systems/mobileControls";
+import {
+  actualizarReloj,
+  getTiempoAgotado,
+  getTiempoRestanteMs,
+  getTiempoTranscurridoMs,
+  iniciarReloj,
+  isPartidaIniciada,
+} from "../systems/gameClock";
+import { actualizarEventosTemporales } from "../systems/timedEvents";
+import { iniciarPartida } from "../systems/gameSession";
+import {
+  createTimerHud,
+  createTimeUpOverlay,
+  TimerHud,
+  TimeUpOverlay,
+} from "../systems/timerHud";
 
 export abstract class BaseScene extends Scene {
   protected jugador!: Phaser.Physics.Arcade.Sprite;
@@ -74,10 +90,23 @@ export abstract class BaseScene extends Scene {
 
   private mapConfig: MapConfig;
 
+  private mapa!: Phaser.Tilemaps.Tilemap;
+  private hudTiempo!: TimerHud;
+  private overlayTiempo!: TimeUpOverlay;
+  private tiempoAgotado = false;
+
   constructor(sceneKey: string, mapConfig: MapConfig) {
     super(sceneKey);
 
     this.mapConfig = mapConfig;
+  }
+
+  // Phaser reutiliza la instancia de la escena al reiniciarla, así que el
+  // estado por corrida debe volver a cero en cada arranque.
+  init() {
+    this.tiempoAgotado = false;
+    this.transicionActual = null;
+    this.interactivoActual = null;
   }
 
   preload() {
@@ -86,12 +115,18 @@ export abstract class BaseScene extends Scene {
   }
 
   create() {
+    if (!isPartidaIniciada()) {
+      iniciarReloj();
+    }
+
     // =========================
     // =========================
     // MAPA
     // =========================
 
     const map = createMap(this, this.mapConfig);
+
+    this.mapa = map;
 
     const tilesets = addTilesets(map, this.mapConfig);
 
@@ -107,7 +142,7 @@ export abstract class BaseScene extends Scene {
 
     this.objetosDinamicos = objetosMapa.dinamicos;
 
-    // Resolver reglas automáticas (ej. caldera encendida si el living está frío).
+    // Resolver reglas automáticas instantáneas definidas en Tiled.
     updateAutomaticFlags(map);
 
     // Aplicar el estado persistente (flags) al entrar a la escena,
@@ -180,6 +215,18 @@ export abstract class BaseScene extends Scene {
 
     cameraConfig(this, this.jugador, map);
 
+    this.hudTiempo = createTimerHud(this);
+    this.hudTiempo.actualizar(getTiempoRestanteMs());
+
+    this.overlayTiempo = createTimeUpOverlay(this, () =>
+      this.reiniciarPartida(),
+    );
+
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.hudTiempo.destruir();
+      this.overlayTiempo.destruir();
+    });
+
     // Controles táctiles (móvil). Se crean después de configurar la cámara
     // (zoom) para calcular bien tamaño/posición en pantalla.
     this.controlesMoviles = createMobileControls(this);
@@ -226,6 +273,10 @@ export abstract class BaseScene extends Scene {
     this.dialogue = createDialogueManager(this.dialogo, completarInteraccion);
 
     this.manejarInteraccion = () => {
+      if (this.tiempoAgotado) {
+        return;
+      }
+
       if (this.dialogue.isActive()) {
         this.dialogue.advance();
         return;
@@ -260,7 +311,57 @@ export abstract class BaseScene extends Scene {
     }
   }
 
-  update() {
+  private detenerPorTiempo(): void {
+    if (this.tiempoAgotado) {
+      return;
+    }
+
+    this.tiempoAgotado = true;
+
+    this.jugador.setVelocity(0, 0);
+    this.jugador.play("detective_idle", true);
+    this.textoE.setVisible(false);
+    this.textoF.setVisible(false);
+    this.dialogo.container.setVisible(false);
+
+    this.controlesMoviles?.destroy();
+    this.controlesMoviles = undefined;
+
+    this.overlayTiempo.mostrar();
+  }
+
+  private reiniciarPartida(): void {
+    iniciarPartida();
+    this.scene.start("Living-Cocina", { spawn: "Spawn" });
+  }
+
+  update(_time: number, delta: number) {
+    if (this.tiempoAgotado) {
+      return;
+    }
+
+    actualizarReloj(delta);
+    this.hudTiempo.actualizar(getTiempoRestanteMs());
+
+    if (getTiempoAgotado()) {
+      this.detenerPorTiempo();
+      return;
+    }
+
+    const cambiaronFlags = actualizarEventosTemporales(
+      getTiempoTranscurridoMs(),
+    );
+
+    if (cambiaronFlags) {
+      updateAutomaticFlags(this.mapa);
+      updateDynamicObjects(
+        this,
+        this.mapa,
+        this.mapConfig,
+        this.objetosDinamicos,
+      );
+    }
+
     if (this.controlesMoviles?.consumeInteract()) {
       this.manejarInteraccion();
     }

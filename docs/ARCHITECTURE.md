@@ -32,9 +32,14 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/depthSort.ts` | Cálculo de profundidad por Y (y-sort). |
 | `systems/sceneData.ts` | Datos pasados entre escenas (spawn). |
 | `systems/tiled.ts` | Lectura de propiedades de Tiled. |
+| `systems/gameClock.ts` | Reloj global de 5 minutos; avanza entre escenas. |
+| `systems/gameSession.ts` | Inicio/reinicio de partida: estado, reloj y reglas temporales. |
+| `systems/timedEvents.ts` | Reglas temporales globales (absolutas y con delay). |
+| `systems/timerHud.ts` | Contador en pantalla y overlay de fin de tiempo. |
 
 ## Estado y datos
 - `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.
+- `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera).
 - No hay persistencia: el estado se pierde al recargar.
 - Mapas en `data/maps/*.ts` (key, json, tilesets, layers).
 - Jugador: assets en `data/personajes/player.ts`; animaciones en `animations/playerAnimations.ts`.
@@ -52,7 +57,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 
 ### Interactivos
 - `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `promptActive`, `dialogo`, `dialogoActive`, `dialogoFlag`, `dialogoLocked`, `once`.
-- Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`.
+- Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`, `requirements_absent_flags`.
 - Efectos: `effects_items`, `effects_clues`, `effects_flags`, `effects_toggle_flags`.
 
 ### Muebles dinámicos
@@ -61,6 +66,19 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 ### Automáticos
 - Object layer `Automaticos`; cada objeto usa `name` (flag a derivar) y `requirements_flags`.
 - Si se cumplen todos los `requirements_flags`, la flag se agrega; si no, se quita. Se reevalúa al crear la escena y al completar una interacción.
+- Es para flags derivadas **instantáneas**. Las reglas con tiempo (absolutas o con delay) van en `data/timedEvents.ts`.
+
+## Reloj y eventos temporales
+- Duración de partida: 5 minutos.
+- El reloj vive en `systems/gameClock.ts` y avanza desde `BaseScene.update` con el `delta` del frame (limitado para evitar saltos por pestañas inactivas).
+- No se reinicia al cambiar de escena y sigue corriendo durante los diálogos.
+- Al llegar a 0: se congela movimiento/interacciones/transiciones y se muestra un overlay; al tocar se reinicia la partida desde `Living-Cocina`.
+- `systems/gameSession.ts` -> `iniciarPartida()` limpia `bucleState`, reinicia las reglas temporales y prepara el reloj en 5:00; el reloj arranca al crear la primera escena jugable.
+- Reglas en `data/timedEvents.ts`:
+  - `atSeconds`: tiempo absoluto desde el inicio de la partida.
+  - `requirementsFlags` + `delaySeconds`: espera desde que se cumplen los requisitos.
+  - Si los requisitos dejan de cumplirse antes o después del delay, se cancela la cuenta y se quita la flag derivada.
+- Cuando una regla temporal cambia una flag, la escena actual reevalúa `Automaticos` y actualiza sus objetos dinámicos.
 
 ## Decisiones clave
 - **Profundidad:** capas en orden de config; la object layer `Muebles` se ubica respecto de la tile layer más cercana; y-sort con `getSortY`; el jugador comparte layer con `Muebles`.
@@ -70,8 +88,10 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - **Toggles:** `effects_toggle_flags` alterna una flag (la agrega si no existe, la quita si existe); se usa para estados reversibles como el capó del auto.
 - **Prompt condicional:** si la interacción tiene `promptActive` y alguna de sus `effects_toggle_flags` está activa, se muestra `promptActive`; en caso contrario, `prompt`.
 - **Diálogo condicional:** si `dialogoFlag` está activa y existe `dialogoActive`, se usan esas líneas; si no, `dialogo`. No bloquea los efectos (a diferencia de `dialogoLocked`).
-- **Flags derivadas:** `Automaticos` permite expresar consecuencias en datos, sin hardcodear lógica por objeto (por ejemplo, `caldera_encendida` si ambas ventanas del living están abiertas).
+- **Flags derivadas:** `Automaticos` permite expresar consecuencias instantáneas en datos, sin hardcodear lógica por objeto (por ejemplo, `abrir_puerta_lab` si hay presión). Las consecuencias con tiempo van en `data/timedEvents.ts`.
 - **Detección de proximidad:** no filtra por requisitos, para no ocultar `dialogoLocked`.
+- **Reloj:** global, no por escena; se inicia desde `MainMenu` y se reinicia junto con el estado de la partida.
+- **Requisitos negativos:** `requirements_absent_flags` oculta la interacción si alguna de esas flags está presente.
 
 ## Limitaciones conocidas
 - Sin tests automatizados ni persistencia.

@@ -1,118 +1,85 @@
 # Tarea actual
 
 ## Estado
-- Puerta del laboratorio (Sótano): se desbloquea con la caldera encendida y **se mantiene abierta solo mientras haya presión**; implementado, pendiente de prueba manual.
-- Ventanas del living + caldera automática: implementado, pendiente de prueba manual.
-- Base estable: toggles, prompt/diálogo condicional, efectos sin diálogo y estado dinámico conservado entre escenas.
+- Reloj global de 5 minutos, contador HUD y fin de partida: implementado y probado en smoke test headless.
+- Eventos temporales globales: chimenea encendida al minuto 1 y caldera a los 30s de tener ambas ventanas abiertas: implementado y probado en smoke test headless.
 
 ## Objetivo
-Cerrar la cadena: abrir ambas ventanas del living → living frío → `caldera_encendida` → puerta del laboratorio desbloqueada → agua caliente en las canillas.
+Cerrar la partida contra reloj:
+- contador visible arriba a la derecha;
+- al llegar a 0, congelar el juego y mostrar un cartel;
+- eventos automáticos por tiempo absoluto y por tiempo relativo a un disparador.
 
 ## Cambios realizados
-- Puerta del laboratorio (`sotano`): interacción `Puerta_lab`.
-  - `requirements_flags: caldera_encendida`.
-  - `dialogoLocked: Está cerrada...|Parece estar conectada a la caldera` (sin caldera).
-  - Sin `dialogo`: con caldera encendida, el efecto se ejecuta directo.
-  - `effects_flags: puerta_desbloqueada` y `once: true`: desbloqueo permanente; no abre directamente.
-  - Regla automática nueva en Sótano: `abrir_puerta_lab` si `puerta_desbloqueada|caldera_encendida`.
-    - Sin presión, la puerta se cierra; cuando vuelve la presión, se reabre sola.
-  - El mueble ya era dinámico (`falseGid: 927`, `trueGid: 928`) y no se tocó.
-- Zona de interacción: `x=20`, `y=64`, `40x46`, `prompt: Abrir puerta`.
-- Ventanas (`living-cocina`): muebles dinámicos con `falseGid: 3988`/`trueGid: 3989` y flags independientes.
-- Regla automática en Tiled (`Automaticos`): `caldera_encendida` si `ventana_izquierda_abierta|ventana_derecha_abierta`.
-- `automaticFlags.ts` (nuevo), `removeFlag` en `bucleState.ts`, integración en `BaseScene`.
-- `living-cocina.ts`: tileset `Ventanas` agregado al `MapConfig`.
+- `systems/gameClock.ts` (nuevo): reloj global de 300s en memoria, avance por `delta`, formato `MM:SS`.
+- `systems/gameSession.ts` (nuevo): `iniciarPartida()` resetea `bucleState`, reglas temporales y prepara el reloj; el reloj arranca al crear la primera escena jugable.
+- `systems/timedEvents.ts` (nuevo): motor de reglas temporales.
+  - `atSeconds`: tiempo absoluto.
+  - `requirementsFlags` + `delaySeconds`: cuenta relativa.
+  - Si los requisitos se dejan de cumplir, se cancela y se quita la flag derivada.
+- `data/timedEvents.ts` (nuevo):
+  - `chimenea_encendida` a los 60s.
+  - `caldera_encendida` con ambas ventanas abiertas + 30s.
+- `systems/timerHud.ts` (nuevo): contador fijo arriba a la derecha y overlay de fin de tiempo.
+- `data/bucleState.ts`: `resetBucleState()`.
+- `systems/interaction.ts` + `types/interactive.ts`: nuevo `requirements_absent_flags`.
+- `scenes/BaseScene.ts`:
+  - `init()` resetea el estado por corrida (`tiempoAgotado`, transición e interacción actuales), porque Phaser reutiliza la instancia al reiniciar la escena;
+  - avance del reloj y actualización del HUD;
+  - evaluación de reglas temporales y refresco de `Automaticos`/dinámicos cuando cambia una flag;
+  - overlay de fin de tiempo, bloqueo de movimiento/interacciones/transiciones;
+  - reinicio de partida desde el overlay.
+- `scenes/MainMenu.ts`: `iniciarPartida()` al entrar a `Living-Cocina`.
+- `living-cocina.json` / `.tmx`:
+  - `Chimenea _apagada` pasó a objeto dinámico (`chimenea_encendida`, `falseGid: 3966`, `trueGid: 3967`);
+  - se eliminó el placeholder `chimenea_prendida_despues_borrar`;
+  - `Llave_escondida_chimenea` usa `requirements_absent_flags: chimenea_encendida`;
+  - se quitó la regla automática inmediata `caldera_encendida`.
 
 ## Archivos modificados
+- `src/game/systems/gameClock.ts` (nuevo)
+- `src/game/systems/gameSession.ts` (nuevo)
+- `src/game/systems/timedEvents.ts` (nuevo)
+- `src/game/systems/timerHud.ts` (nuevo)
+- `src/game/data/timedEvents.ts` (nuevo)
 - `src/game/data/bucleState.ts`
-- `src/game/systems/automaticFlags.ts` (nuevo)
 - `src/game/scenes/BaseScene.ts`
-- `src/game/data/maps/living-cocina.ts`
-- `src/game/systems/dialogue.ts`, `interaction.ts`, `types/interactive.ts` (diálogo condicional previo)
-- `public/assets/tiled/maps/living-cocina/living-cocina.json` y `.tmx`
-- `public/assets/tiled/maps/sotano/sotano.json` y `.tmx`
-- `public/assets/tiled/maps/baño/Baño.json` y `.tmx`
+- `src/game/scenes/MainMenu.ts`
+- `src/game/systems/interaction.ts`
+- `src/game/types/interactive.ts`
+- `public/assets/tiled/maps/living-cocina/living-cocina.json`
+- `public/assets/tiled/maps/living-cocina/living-cocina.tmx`
 - `docs/ARCHITECTURE.md` y este documento
 
 ## Verificación
 - Tipos (`npx tsc --noEmit`): OK.
-- Compilación/build (`npm run build`): OK.
-- Datos: `sotano.json` JSON válido; `sotano.tmx` XML válido; `nextlayerid: 12`, `nextobjectid: 20`.
-- Auditoría: `Puerta_lab` requiere `caldera_encendida` y desbloquea con `puerta_desbloqueada`; la regla `Automaticos` deriva `abrir_puerta_lab` a partir de `puerta_desbloqueada|caldera_encendida`.
-- Prueba funcional manual: **pendiente**.
-  - Caldera apagada → puerta muestra "Está cerrada... | Parece estar conectada a la caldera".
-  - Caldera encendida → E desbloquea la puerta sin diálogo; la puerta se abre.
-  - Cerrar las ventanas (sin presión) → la puerta se cierra al volver al Sótano.
-  - Reabrir ambas ventanas → la puerta se reabre sola, sin repetir la interacción.
-  - Cadena completa ventanas → caldera → puerta → agua caliente.
-- No marcar como verificado hasta completar la prueba manual.
+- Build (`npm run build`): OK.
+- JSON del mapa: válido.
+- TMX: XML válido.
+- Smoke test headless con Chrome + CDP sobre `npm run dev`: OK.
+  - El menú inicia la partida y el HUD muestra `05:00` arriba a la derecha.
+  - Al avanzar el reloj a 61s: `chimenea_encendida` se activa, el log de dinámicos confirma el cambio de frame y `canInteract` con `absentFlags` pasa a `false` para la llave.
+  - Con ambas ventanas abiertas: la caldera sigue apagada a los 5s y se enciende a los ~31s de juego.
+  - Al cerrar una ventana: `caldera_encendida` se quita.
+  - Al agotar el tiempo: aparece el overlay, el juego queda congelado y al hacer clic reinicia en `Living-Cocina` con `05:00` y flags limpias.
+  - Reinicio repetible (dos ciclos): tras cada reinicio el reloj vuelve a avanzar y el personaje se mueve.
+  - Sin excepciones ni errores de consola.
+
+## Prueba manual pendiente
+- Jugar el recorrido completo: cambiar de escena con el reloj corriendo y confirmar que el HUD conserva el tiempo.
+- Confirmar que el reloj sigue avanzando durante un diálogo.
+- Encadenar ventanas → caldera → presiómetro/puerta del Sótano.
+- Revisar visualmente en Tiled la posición del frame encendido de la chimenea.
+- Probar la cancelación de la caldera cerrando una ventana **antes** de los 30s (el caso posterior ya se probó).
 
 ## Decisiones
-- `dialogoLocked` solo para el bloqueo real; con la caldera encendida no hay diálogo y el efecto corre directo.
-- El desbloqueo (`puerta_desbloqueada`) es permanente; la apertura (`abrir_puerta_lab`) es derivada y depende de la presión.
-- `once` se aplica al desbloqueo; una vez desbloqueada, la puerta ya no vuelve a pedir interacción.
-- `caldera_encendida` es flag derivada; el `stateFlag` de las ventanas sigue siendo propio de cada ventana.
+- Reloj global en módulo, no por escena.
+- Reinicio de partida limpia flags, items, pistas e interacciones.
+- Los diálogos no pausan el reloj.
+- La cuenta de 30s de la caldera se cancela si se cierra una ventana.
+- La llave de la chimenea se oculta después del minuto 1 (sin diálogo bloqueado).
+- Las reglas temporales globales viven en `data/timedEvents.ts`; `Automaticos` queda para flags instantáneas.
 
 ## Pendiente
-- Probar en runtime el flujo completo.
-- Ajustar zonas de interacción en Tiled si el prompt no aparece a distancia cómoda (ventanas y puerta).
-- Definir la interacción que otorga la pista del vapor (`requirements_flags: caldera_encendida|banera_abierta`).
-- No descartar los cambios locales existentes.
-
-## Próxima actualización
-Reemplazar este documento al cerrar la validación o al iniciar otra tarea significativa.
-
----
-
-## Sesión: jugabilidad movil
-
-### Estado
-- Implementado (pendiente de prueba manual en dispositivo móvil/táctil).
-
-### Objetivo
-- Permitir jugar en celular manteniendo la jugabilidad de escritorio (E/F) mediante botones táctiles en pantalla.
-
-### Cambios realizados
-- `src/game/systems/mobileControls.ts` (nuevo): controles táctiles en pantalla (estilo joystick virtual).
-  - Joystick virtual izquierdo: base + thumb, arrastre con `pointerdown/pointermove/pointerup`, dead-zone y clamp al radio. Genera `MovementInput` (left/right/up/down) consumido por la misma lógica de movimiento.
-  - Botones de acción derechos: `E` (interactuar/avanzar diálogo) y `F` (transición/cambiar escena), pulso único (equivalente a `JustDown`).
-  - Multitouch: `scene.input.addPointer(2)` y tracking por `pointer.id` (mover + acción simultánea).
-  - UI fija en pantalla: `scrollFactor(0,0,true)` + escala/posición compensando zoom de cámara (patrón de `ui.ts`).
-- `src/game/entities/Player.ts`: `updatePlayer` acepta un `MovementInput` opcional (teclado + táctil combinados, sin duplicar lógica).
-- `src/game/systems/transitions.ts`: `updateTransitions` acepta `mobilePressed` y una tecla `F` opcional (misma lógica de transición).
-- `src/game/scenes/BaseScene.ts`: integra controles móviles, enruta `E` táctil al mismo handler que la tecla E, y limpia controles en `shutdown`.
-- `src/game/main.ts`: `scale` FIT + `CENTER_BOTH` y `input.activePointers: 3` para multitouch.
-- Fix runtime: se reemplazaron usos runtime de `Phaser.*` no importado (`Phaser.Scale`, `Phaser.Geom`, `Phaser.Scenes`) por imports nombrados (`Scale`, `Geom`, `Scenes`) para evitar pantalla negra/`ReferenceError`.
-- Fix móvil (intento 1): se creó el control después de `cameraConfig` y se corrigió el posicionamiento/`scrollFactor` de la UI táctil (causa probable de “no se ven/no responden” en móvil).
-- Fix móvil (intento 2): se reimplementó el joystick/botones con `setInteractive` + hit areas circulares (`Geom.Circle`) y listeners de puntero (por `pointer.id`) sobre objetos individuales (sin depender de hit area de Container), para que el toque realmente dispare movimiento/acciones en móvil.
-- Ajuste táctil: se agrandó la zona de toque (hit area mayor que lo visual) y se reposicionaron/agrandaron joystick y botones para facilitar el primer toque en celular.
-- Ajuste desfasaje táctil: la detección de toque se corre con `TOUCH_OFFSET_X/Y` (compensación empírica) porque en móvil el toque se registraba arriba/izquierda del control visual; también se amplió el radio de detección.
-- Controles ocultos en desktop: `createMobileControls` retorna no-op cuando `scene.sys.game.device.os.desktop` es true (en desktop se usa teclado).
-
-### Archivos modificados
-- `src/game/systems/mobileControls.ts` (nuevo)
-- `src/game/entities/Player.ts`
-- `src/game/systems/transitions.ts`
-- `src/game/scenes/BaseScene.ts`
-- `src/game/main.ts`
-- `docs/CURRENT_TASK.md`
-
-### Verificación
-- Tipos (`npx tsc --noEmit`): OK.
-- Build (`npm run build`): OK (completó “Done” en esta sesión).
-- Prueba funcional manual (desktop + móvil/táctil): **pendiente**.
-  - Mover con D-pad y con teclado.
-  - Pulsar `E` cerca de un interactivo: abre diálogo / ejecuta acción.
-  - Pulsar `E` durante diálogo: avanza líneas.
-  - Pulsar `F` en zona de transición: cambia de escena.
-  - Verificar que los botones no bloqueen el movimiento combinado y que se limpian al cambiar de escena.
-
-### Decisiones
-- Controles solo en escenas de juego (`BaseScene`), no en menú/boot/preloader.
-- Misma lógica de interacción para teclado y táctil (un único handler) para no duplicar reglas.
-- No se modificaron mapas, assets ni contenido de Tiled.
-
-### Pendiente
-- Probar en un celular real (o emulador táctil) y ajustar tamaño/posición de botones si tapan UI.
-- Considerar ocultar controles en desktop puro (`device.input.touch`) si molestan (hoy se muestran siempre).
-- Confirmar que el prompt `[E]`/`[F]` se entienda en móvil (los botones ya muestran E/F).
+- Probar el recorrido completo en navegador (transiciones, diálogos y cadena de la caldera).
+- Revisar en Tiled la posición visual del frame encendido de la chimenea.

@@ -1,4 +1,5 @@
 import { Scene, GameObjects } from 'phaser';
+import { iniciarPartida } from '../systems/gameSession';
 
 export class MainMenu extends Scene
 {
@@ -25,6 +26,7 @@ export class MainMenu extends Scene
 
         this.input.once('pointerdown', () => {
 
+            iniciarPartida();
             this.scene.start('Living-Cocina'); //inicio del juego
 
         });

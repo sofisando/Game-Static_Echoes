@@ -5,6 +5,13 @@ export const bucleState = {
     interactions: new Set<string>(),
 };
 
+export function resetBucleState() {
+    bucleState.clues.clear();
+    bucleState.flags.clear();
+    bucleState.items.clear();
+    bucleState.interactions.clear();
+}
+
 export function addClue(id: string) {
     bucleState.clues.add(id);
 }

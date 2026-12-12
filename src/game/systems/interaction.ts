@@ -57,7 +57,12 @@ function obtenerRequisitos(
 
   const flags = obtenerArrayPropiedad(propiedades, "requirements_flags");
 
-  if (!items && !clues && !flags) {
+  const absentFlags = obtenerArrayPropiedad(
+    propiedades,
+    "requirements_absent_flags",
+  );
+
+  if (!items && !clues && !flags && !absentFlags) {
     return undefined;
   }
 
@@ -65,6 +70,7 @@ function obtenerRequisitos(
     items,
     clues,
     flags,
+    absentFlags,
   };
 }
 function obtenerEfectos(
@@ -232,6 +238,12 @@ export function canInteract(requirements?: RequisitosInteraccion): boolean {
   if (requirements.flags) {
     for (const flag of requirements.flags) {
       if (!hasFlag(flag)) return false;
+    }
+  }
+
+  if (requirements.absentFlags) {
+    for (const flag of requirements.absentFlags) {
+      if (hasFlag(flag)) return false;
     }
   }
 

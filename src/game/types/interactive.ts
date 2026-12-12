@@ -8,6 +8,7 @@ export interface RequisitosInteraccion {
   items?: string[];
   clues?: string[];
   flags?: string[];
+  absentFlags?: string[];
 }
 
 export interface EfectosInteraccion {
