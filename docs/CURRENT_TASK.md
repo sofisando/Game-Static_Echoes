@@ -16,9 +16,10 @@ Cerrar la partida contra reloj:
 - `systems/timedEvents.ts` (nuevo): motor de reglas temporales.
   - `atSeconds`: tiempo absoluto.
   - `requirementsFlags` + `delaySeconds`: cuenta relativa.
+  - `aplicarSoloSiOculto`: posterga la regla hasta que ese objeto dinámico no esté en cámara.
   - Si los requisitos se dejan de cumplir, se cancela y se quita la flag derivada.
 - `data/timedEvents.ts` (nuevo):
-  - `chimenea_encendida` a los 60s.
+  - `chimenea_encendida` a los 60s, solo cuando la chimenea no está en cámara.
   - `caldera_encendida` con ambas ventanas abiertas + 30s.
 - `systems/timerHud.ts` (nuevo): contador fijo arriba a la derecha y overlay de fin de tiempo.
 - `data/bucleState.ts`: `resetBucleState()`.
@@ -27,6 +28,7 @@ Cerrar la partida contra reloj:
   - `init()` resetea el estado por corrida (`tiempoAgotado`, transición e interacción actuales), porque Phaser reutiliza la instancia al reiniciar la escena;
   - avance del reloj y actualización del HUD;
   - evaluación de reglas temporales y refresco de `Automaticos`/dinámicos cuando cambia una flag;
+  - `esDinamicoVisible()` compara la vista de la cámara con el sprite para postergar los cambios silenciosos;
   - overlay de fin de tiempo, bloqueo de movimiento/interacciones/transiciones;
   - reinicio de partida desde el overlay.
 - `scenes/MainMenu.ts`: `iniciarPartida()` al entrar a `Living-Cocina`.
@@ -58,7 +60,9 @@ Cerrar la partida contra reloj:
 - TMX: XML válido.
 - Smoke test headless con Chrome + CDP sobre `npm run dev`: OK.
   - El menú inicia la partida y el HUD muestra `05:00` arriba a la derecha.
-  - Al avanzar el reloj a 61s: `chimenea_encendida` se activa, el log de dinámicos confirma el cambio de frame y `canInteract` con `absentFlags` pasa a `false` para la llave.
+  - Al minuto 1 con la chimenea dentro de cámara: el evento queda pendiente y la chimenea sigue apagada.
+  - Al salir de cámara: `chimenea_encendida` se activa, el frame cambia y la llave deja de estar disponible (`canInteract` con `absentFlags` pasa a `false`).
+  - Motor de eventos con visibilidad simulada: visible → posterga; oculto → aplica.
   - Con ambas ventanas abiertas: la caldera sigue apagada a los 5s y se enciende a los ~31s de juego.
   - Al cerrar una ventana: `caldera_encendida` se quita.
   - Al agotar el tiempo: aparece el overlay, el juego queda congelado y al hacer clic reinicia en `Living-Cocina` con `05:00` y flags limpias.
@@ -77,7 +81,7 @@ Cerrar la partida contra reloj:
 - Reinicio de partida limpia flags, items, pistas e interacciones.
 - Los diálogos no pausan el reloj.
 - La cuenta de 30s de la caldera se cancela si se cierra una ventana.
-- La llave de la chimenea se oculta después del minuto 1 (sin diálogo bloqueado).
+- La chimenea se enciende recién cuando no está en cámara (o el jugador está en otra escena). Mientras el evento está pendiente, la llave sigue accesible.
 - Las reglas temporales globales viven en `data/timedEvents.ts`; `Automaticos` queda para flags instantáneas.
 
 ## Pendiente

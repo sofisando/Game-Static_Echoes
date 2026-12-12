@@ -26,6 +26,14 @@ export function resetEventosTemporales(): void {
   estados.clear();
 }
 
+interface OpcionesEventosTemporales {
+  /**
+   * Indica si un objeto dinámico está visible en la cámara de la escena
+   * actual. Si no se pasa, se asume que nada está visible.
+   */
+  estaObjetoVisible?: (dynamicId: string) => boolean;
+}
+
 /**
  * Evalúa las reglas temporales globales.
  *
@@ -34,6 +42,7 @@ export function resetEventosTemporales(): void {
  */
 export function actualizarEventosTemporales(
   tiempoTranscurridoMs: number,
+  opciones: OpcionesEventosTemporales = {},
 ): boolean {
   let cambiaronFlags = false;
 
@@ -41,10 +50,21 @@ export function actualizarEventosTemporales(
     if (regla.atSeconds !== undefined) {
       const umbralMs = regla.atSeconds * 1000;
 
-      if (tiempoTranscurridoMs >= umbralMs && !hasFlag(regla.flag)) {
-        addFlag(regla.flag);
-        cambiaronFlags = true;
+      if (tiempoTranscurridoMs < umbralMs || hasFlag(regla.flag)) {
+        continue;
       }
+
+      // Las reglas "silenciosas" esperan a que el jugador no vea
+      // el objeto, para que el cambio no ocurra en pantalla.
+      if (
+        regla.aplicarSoloSiOculto &&
+        opciones.estaObjetoVisible?.(regla.aplicarSoloSiOculto)
+      ) {
+        continue;
+      }
+
+      addFlag(regla.flag);
+      cambiaronFlags = true;
 
       continue;
     }

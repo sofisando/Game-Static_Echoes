@@ -10,12 +10,20 @@ export interface EventoTemporal {
 
   /** Espera desde que se cumplen los requisitos. */
   delaySeconds?: number;
+
+  /**
+   * Si se indica, la flag se aplica recién cuando ese objeto dinámico
+   * no está visible en la cámara (o el jugador está en otra escena).
+   */
+  aplicarSoloSiOculto?: string;
 }
 
 export const eventosTemporales: EventoTemporal[] = [
   {
     flag: "chimenea_encendida",
     atSeconds: 60,
+    // Alguien enciende la chimenea sin que el jugador lo vea.
+    aplicarSoloSiOculto: "chimenea",
   },
   {
     flag: "caldera_encendida",

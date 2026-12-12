@@ -1,4 +1,4 @@
-import { Scene, Input, Scenes } from "phaser";
+import { Scene, Input, Scenes, Geom } from "phaser";
 
 import {
   addTilesets,
@@ -311,6 +311,25 @@ export abstract class BaseScene extends Scene {
     }
   }
 
+  /**
+   * Indica si un objeto dinámico está dentro de la vista de la cámara.
+   * Un objeto que no pertenece a esta escena nunca está visible.
+   */
+  private esDinamicoVisible(dynamicId: string): boolean {
+    const objeto = this.objetosDinamicos.find(
+      (dinamico) => dinamico.dynamicId === dynamicId,
+    );
+
+    if (!objeto || !objeto.sprite.visible) {
+      return false;
+    }
+
+    return Geom.Intersects.RectangleToRectangle(
+      this.cameras.main.worldView,
+      objeto.sprite.getBounds(),
+    );
+  }
+
   private detenerPorTiempo(): void {
     if (this.tiempoAgotado) {
       return;
@@ -350,6 +369,7 @@ export abstract class BaseScene extends Scene {
 
     const cambiaronFlags = actualizarEventosTemporales(
       getTiempoTranscurridoMs(),
+      { estaObjetoVisible: (id) => this.esDinamicoVisible(id) },
     );
 
     if (cambiaronFlags) {
