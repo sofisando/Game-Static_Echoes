@@ -4,6 +4,7 @@
 - Sistema reutilizable de inspección de imágenes mediante una escena superpuesta: implementado y verificado en smoke test headless.
 - Las interacciones existentes no cambiaron: la inspección solo se abre si el interactivo declara `inspectionImage`.
 - Los dos documentos del Sótano añadidos en Tiled ya están configurados y abren su imagen con el prompt `Ver`.
+- Durante la inspección el canvas usa interpolación suave para que el texto de las imágenes no se vea pixelado; al cerrar se restaura el modo pixel art.
 
 ## Objetivo
 Permitir que cualquier objeto interactivo abra una imagen ampliada (por ejemplo, un documento) sin duplicar lógica por objeto:
@@ -23,7 +24,8 @@ Permitir que cualquier objeto interactivo abra una imagen ampliada (por ejemplo,
   - fondo interactivo y documento interactivo separados; `input.topOnly = true` para que tocar el documento no cierre;
   - cierre por clic/tap fuera del documento o ESC;
   - al cerrar, reanuda la escena de origen y se detiene a sí misma;
-  - avanza el reloj global mientras la escena jugable está pausada y se cierra si el tiempo se agota.
+  - avanza el reloj global mientras la escena jugable está pausada y se cierra si el tiempo se agota;
+  - mientras está abierta, cambia la interpolación del canvas a suave (`CanvasInterpolation.setBicubic`) y al cerrar restaura el pixel art (`setCrisp`).
 - `systems/inspection.ts` (nuevo): helper `abrirInspeccion(scene, imageKey)` que pausa la escena actual y lanza `InspectionScene` con la clave de imagen y la escena a la que debe volver.
 - `types/inspection.ts` (nuevo): datos de la escena de inspección y key de la escena.
 - `data/inspections.ts` (nuevo): registro clave → ruta de imagen. Incluye las dos imágenes ya presentes en el proyecto:
@@ -48,6 +50,7 @@ Permitir que cualquier objeto interactivo abra una imagen ampliada (por ejemplo,
 - `src/game/main.ts`
 - `public/assets/tiled/maps/sotano/sotano.json`
 - `public/assets/tiled/maps/sotano/sotano.tmx`
+- `docs/idea_animacion_arma.md` (nuevo; diseño futuro de la caja fuerte interactiva)
 - `docs/ARCHITECTURE.md` y este documento
 
 ## Verificación
@@ -76,12 +79,17 @@ Permitir que cualquier objeto interactivo abra una imagen ampliada (por ejemplo,
   - Al pulsar E se abre `InspectionScene` con la textura correcta en cada caso; el Sótano queda pausado.
   - Al cerrar, el Sótano se reanuda y el jugador conserva la posición.
   - `npx tsc --noEmit` y `npm run build`: OK tras los cambios en los mapas.
+- Cambio de interpolación del canvas:
+  - `npx tsc --noEmit`: OK.
+  - `npm run build`: OK.
+  - Verificación visual pendiente: el documento debería verse más suave al abrir la inspección y el juego debe volver al pixel art al cerrar.
 
 ## Observaciones
 - En `sotano.tmx`/`sotano.json` quedó un rectángulo vacío en la capa `Interactivos` (id 20, x=170, y=59, sin propiedades). No participa en el juego y genera el aviso `Objeto interactivo "" sin interactionId o tipo`. Se conserva porque fue añadido manualmente en Tiled.
 
 ## Prueba manual pendiente
 - Probar la transición y la legibilidad en un navegador de escritorio y en un dispositivo táctil real.
+- Comprobar visualmente que las letras de los documentos se ven más suaves durante la inspección y que el mapa vuelve al pixel art al cerrar.
 - Confirmar con el usuario que las posiciones de los dos documentos del Sótano son las definitivas.
 - Decidir si se elimina el rectángulo vacío id 20 de la capa `Interactivos`.
 
@@ -93,3 +101,4 @@ Permitir que cualquier objeto interactivo abra una imagen ampliada (por ejemplo,
 - El reloj global se actualiza desde `InspectionScene` mientras la escena jugable está pausada.
 - Si el tiempo se agota durante la inspección, se cierra automáticamente para que la escena muestre el fin de partida.
 - Las imágenes de documentos son de alta resolución; se les aplica filtro lineal para que no se vean pixeladas al reducirlas.
+- Para la inspección se suaviza temporalmente la ampliación del canvas; el pixel art se restaura al cerrar para no alterar el resto del juego.

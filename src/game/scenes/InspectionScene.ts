@@ -1,4 +1,4 @@
-import { Geom, Scene, Scenes, Textures } from "phaser";
+import { Display, Geom, Scene, Scenes, Textures } from "phaser";
 
 import { getRutaImagenInspeccion } from "../data/inspections";
 import { actualizarReloj, getTiempoAgotado } from "../systems/gameClock";
@@ -118,7 +118,16 @@ export class InspectionScene extends Scene {
 
     this.events.once(Scenes.Events.SHUTDOWN, () => {
       this.scale.off("resize", this.ajustarLayout, this);
+
+      // El juego vuelve a su modo pixel art al cerrar la inspección.
+      Display.Canvas.CanvasInterpolation.setCrisp(this.game.canvas);
     });
+
+    // Las imágenes de documentos son de alta resolución, pero el canvas del
+    // juego es de 800x600 y se amplía a la ventana. Mientras la inspección
+    // está abierta usamos interpolación suave para que el texto no se vea
+    // con bordes de bloque. Al cerrar se restaura el modo pixel art.
+    Display.Canvas.CanvasInterpolation.setBicubic(this.game.canvas);
 
     // Primero se oscurece el escenario y después aparece el documento.
     this.tweens.add({
