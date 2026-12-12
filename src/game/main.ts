@@ -9,6 +9,7 @@ import { Baño } from "./scenes/Baño";
 import { LivingCocina } from "./scenes/Living-Cocina";
 import { Garaje } from "./scenes/Garaje";
 import { Sotano } from "./scenes/Sotano";
+import { InspectionScene } from "./scenes/InspectionScene";
 
 //  Find out more information about the Game Config at:
 //  https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -32,7 +33,20 @@ const config: Phaser.Types.Core.GameConfig = {
   },
   parent: "game-container",
   backgroundColor: "#474747ff",
-  scene: [Boot, Preloader, MainMenu, Oficina, GameOver, Pasillo, Baño, LivingCocina, Garaje, Sotano],
+  scene: [
+    Boot,
+    Preloader,
+    MainMenu,
+    Oficina,
+    GameOver,
+    Pasillo,
+    Baño,
+    LivingCocina,
+    Garaje,
+    Sotano,
+    // Debe quedar al final para renderizarse por encima de las escenas jugables.
+    InspectionScene,
+  ],
 };
 
 const StartGame = (parent: string) => {

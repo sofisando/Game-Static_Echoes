@@ -152,6 +152,10 @@ export function createInteractionGroup(
         | string
         | undefined,
 
+      inspectionImage: obtenerPropiedad(objeto.properties, "inspectionImage") as
+        | string
+        | undefined,
+
       requirements: obtenerRequisitos(objeto.properties),
 
       effects: obtenerEfectos(objeto.properties),

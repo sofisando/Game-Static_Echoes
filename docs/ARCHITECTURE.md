@@ -11,13 +11,14 @@
 ## Escenas
 - Jugables (heredan `BaseScene`): Oficina, Pasillo, Baño, LivingCocina, Garaje, Sotano.
 - Flujo: Boot, Preloader, MainMenu, GameOver.
+- `InspectionScene`: superposición para inspeccionar imágenes; se lanza por encima de una escena jugable pausada.
 - Cada escena jugable solo asocia una key con su `MapConfig`.
 - `cueva` existe como mapa/assets pero no está registrada como escena.
 
 ## BaseScene
 Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, interactivos, jugador, cámara, UI, input y loop de update.
 - F: transición. E: interacción / avanzar diálogo. El jugador se congela mientras hay diálogo.
-- Al completar una interacción: se aplican efectos y se actualizan los objetos dinámicos.
+- Al completar una interacción: se aplican efectos y se actualizan los objetos dinámicos. Si la interacción declara `inspectionImage`, también se abre `InspectionScene`.
 
 ## Sistemas
 | Archivo | Responsabilidad |
@@ -25,6 +26,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/tilemap.ts` | Carga de mapa/tilesets, capas, objetos de Tiled y colisiones. |
 | `systems/interaction.ts` | Construye interactivos desde Tiled, detecta el más cercano, valida requisitos y aplica efectos. |
 | `systems/dialogue.ts` | Máquina de estados del diálogo; opcional por interacción. |
+| `systems/inspection.ts` | Abre la escena de inspección sobre la escena actual y la pausa; al cerrar se reanuda sin reiniciar. |
 | `systems/dynamicObjects.ts` | Actualiza frame, posición y visibilidad de objetos según flags. |
 | `systems/transitions.ts` | Zonas de cambio de escena. |
 | `systems/ui.ts` | Prompts de interacción/transición y caja de diálogo. |
@@ -40,6 +42,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 ## Estado y datos
 - `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.
 - `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera).
+- `data/inspections.ts`: registro de imágenes inspeccionables (clave → ruta del asset).
 - No hay persistencia: el estado se pierde al recargar.
 - Mapas en `data/maps/*.ts` (key, json, tilesets, layers).
 - Jugador: assets en `data/personajes/player.ts`; animaciones en `animations/playerAnimations.ts`.
@@ -57,6 +60,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 
 ### Interactivos
 - `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `promptActive`, `dialogo`, `dialogoActive`, `dialogoFlag`, `dialogoLocked`, `once`.
+- `inspectionImage` (opcional): clave registrada en `data/inspections.ts`. Al completar la interacción se abre esa imagen en `InspectionScene`.
 - Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`, `requirements_absent_flags`.
 - Efectos: `effects_items`, `effects_clues`, `effects_flags`, `effects_toggle_flags`.
 
@@ -72,6 +76,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - Duración de partida: 5 minutos.
 - El reloj vive en `systems/gameClock.ts` y avanza desde `BaseScene.update` con el `delta` del frame (limitado para evitar saltos por pestañas inactivas).
 - No se reinicia al cambiar de escena y sigue corriendo durante los diálogos.
+- Mientras `InspectionScene` está abierta, la escena jugable está pausada y la inspección avanza el reloj con su propio `delta`.
 - Al llegar a 0: se congela movimiento/interacciones/transiciones y se muestra un overlay; al tocar se reinicia la partida desde `Living-Cocina`.
 - `systems/gameSession.ts` -> `iniciarPartida()` limpia `bucleState`, reinicia las reglas temporales y prepara el reloj en 5:00; el reloj arranca al crear la primera escena jugable.
 - Reglas en `data/timedEvents.ts`:
@@ -93,6 +98,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - **Detección de proximidad:** no filtra por requisitos, para no ocultar `dialogoLocked`.
 - **Reloj:** global, no por escena; se inicia desde `MainMenu` y se reinicia junto con el estado de la partida.
 - **Requisitos negativos:** `requirements_absent_flags` oculta la interacción si alguna de esas flags está presente.
+- **Inspección de imágenes:** `InspectionScene` se renderiza por encima de la escena jugable, que queda pausada. El fondo oscuro y el documento aparecen con tweens; la imagen se centra, conserva proporción y se recalcula al redimensionar. Clic/tap sobre el documento no cierra; fuera del documento o ESC sí. La escena de origen se reanuda sin reiniciar, conservando jugador, cámara y estado. El reloj global avanza desde `InspectionScene` mientras la escena jugable está pausada.
 
 ## Limitaciones conocidas
 - Sin tests automatizados ni persistencia.

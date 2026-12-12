@@ -39,6 +39,7 @@ import {
   updateInteractions,
 } from "../systems/interaction";
 import { DialogueManager, createDialogueManager } from "../systems/dialogue";
+import { abrirInspeccion } from "../systems/inspection";
 
 import { updateDynamicObjects } from "../systems/dynamicObjects";
 import { updateAutomaticFlags } from "../systems/automaticFlags";
@@ -268,6 +269,12 @@ export abstract class BaseScene extends Scene {
       updateAutomaticFlags(map);
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
+
+      const imagenInspeccion = interactivo.interactivo.inspectionImage;
+
+      if (imagenInspeccion) {
+        abrirInspeccion(this, imagenInspeccion);
+      }
     };
 
     this.dialogue = createDialogueManager(this.dialogo, completarInteraccion);

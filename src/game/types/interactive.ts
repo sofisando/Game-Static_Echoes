@@ -31,6 +31,8 @@ export interface DatosInteractivo {
   dialogoLocked?: string[];
   dialogoFlag?: string;
 
+  inspectionImage?: string;
+
   requirements?: RequisitosInteraccion;
 
   effects?: EfectosInteraccion;

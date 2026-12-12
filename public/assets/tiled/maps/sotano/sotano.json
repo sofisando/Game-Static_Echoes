@@ -265,8 +265,86 @@
                  "type":"",
                  "visible":true,
                  "width":40,
-                 "x":18.6666666666667,
+                 "x":18.6667,
                  "y":58
+                }, 
+                {
+                 "height":6.66666666666666,
+                 "id":20,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":10,
+                 "x":170,
+                 "y":59
+                }, 
+                {
+                 "height":0,
+                 "id":21,
+                 "name":"documento_registro_tecnico",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"inspectionImage",
+                         "type":"string",
+                         "value":"documento_registro_tecnico"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"documento_registro_tecnico"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Ver"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"inspeccionar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":180,
+                 "y":66
+                }, 
+                {
+                 "height":7.66666666666667,
+                 "id":22,
+                 "name":"documento_cronograma_personal",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"inspectionImage",
+                         "type":"string",
+                         "value":"documento_cronograma_personal"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"documento_cronograma_personal"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Ver"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"inspeccionar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":9.33333333333334,
+                 "x":77,
+                 "y":41.3333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -414,7 +492,7 @@
          "y":0
         }],
  "nextlayerid":12,
- "nextobjectid":20,
+ "nextobjectid":23,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
