@@ -6,6 +6,7 @@
 - Batería del garaje: requiere `Llave_auto|abrir_capo`; oculta si no se cumplen. Implementado, pendiente de prueba manual.
 - Cadena ventanas → caldera → puerta del laboratorio (abierta solo con presión) → agua caliente: implementada, pendiente de prueba manual.
 - Termómetro del living: pasa de caliente a frío cuando la caldera se enciende, pero el cambio visual se aplica solo fuera de cámara. Implementado, pendiente de prueba manual.
+- Reloj de partida: pasó a tiempo real de pared (`Date.now()`), así sigue contando con la pestaña en segundo plano. Implementado, pendiente de prueba manual.
 
 ## Objetivo
 Mantener la lógica data-driven en Tiled y cerrar la cadena de pistas del living, sótano, garaje y baño.
@@ -35,6 +36,7 @@ Mantener la lógica data-driven en Tiled y cerrar la cadena de pistas del living
 ## Verificación
 - `npx tsc --noEmit`: OK.
 - `npm run build`: OK.
+- Reloj por tiempo real (headless): con la página congelada 5 s, el tiempo transcurrido avanzó ~6 s; al simular +61 s y +301 s respondieron los eventos temporales, apareció el overlay y el reinicio volvió a `05:00`.
 - JSON y TMX de living/garaje/sótano: válidos y sincronizados.
 - Prueba funcional manual: **pendiente**.
   - Abrir/cerrar canillas: abrir muestra diálogo; cerrar no muestra nada.
@@ -46,5 +48,6 @@ Mantener la lógica data-driven en Tiled y cerrar la cadena de pistas del living
 ## Pendiente
 - Definir dónde se obtiene `Planos_confidenciales`.
 - Probar en navegador los flujos anteriores.
+- Confirmar en navegador que el contador sigue avanzando al cambiar de pestaña o dejar la ventana en segundo plano.
 - Ajustar zonas de interacción en Tiled si hace falta.
 - No descartar cambios locales existentes.

@@ -74,9 +74,10 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 
 ## Reloj y eventos temporales
 - Duración de partida: 5 minutos.
-- El reloj vive en `systems/gameClock.ts` y avanza desde `BaseScene.update` con el `delta` del frame (limitado para evitar saltos por pestañas inactivas).
+- El reloj vive en `systems/gameClock.ts` y se basa en tiempo real de pared (`Date.now()`), no en la acumulación de `delta` de frames. Guarda el instante de inicio y calcula el transcurrido al consultarlo, por lo que sigue avanzando aunque la pestaña quede en segundo plano y el navegador pause el juego.
 - No se reinicia al cambiar de escena y sigue corriendo durante los diálogos.
-- Mientras `InspectionScene` está abierta, la escena jugable está pausada y la inspección avanza el reloj con su propio `delta`.
+- Mientras `InspectionScene` está abierta, la escena jugable está pausada y la inspección consulta el mismo reloj desde su propio `update`.
+- Al volver de segundo plano, el primer `update()` pone el reloj al día y dispara los eventos vencidos y/o el fin de partida.
 - Al llegar a 0: se congela movimiento/interacciones/transiciones y se muestra un overlay; al tocar se reinicia la partida desde `Living-Cocina`.
 - `systems/gameSession.ts` -> `iniciarPartida()` limpia `bucleState`, reinicia las reglas temporales y prepara el reloj en 5:00; el reloj arranca al crear la primera escena jugable.
 - Reglas en `data/timedEvents.ts`:

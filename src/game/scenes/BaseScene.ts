@@ -361,12 +361,12 @@ export abstract class BaseScene extends Scene {
     this.scene.start("Living-Cocina", { spawn: "Spawn" });
   }
 
-  update(_time: number, delta: number) {
+  update() {
     if (this.tiempoAgotado) {
       return;
     }
 
-    actualizarReloj(delta);
+    actualizarReloj();
     this.hudTiempo.actualizar(getTiempoRestanteMs());
 
     if (getTiempoAgotado()) {

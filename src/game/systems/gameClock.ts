@@ -1,45 +1,58 @@
 const DURACION_PARTIDA_MS = 5 * 60 * 1000;
 
-// Evita que un frame muy largo (pestaña inactiva, lag) consuma
-// varios segundos de partida de golpe.
-const DELTA_MAXIMO_MS = 1000;
-
-let tiempoRestanteMs = DURACION_PARTIDA_MS;
-let iniciada = false;
+/*
+ * El reloj se basa en tiempo real de pared (`Date.now()`), no en la
+ * acumulación de deltas de frame.
+ *
+ * El navegador deja de ejecutar `update()` cuando la pestaña queda en
+ * segundo plano, así que un reloj por frames se detendría. Guardando el
+ * instante de inicio, el tiempo transcurrido se calcula al consultarlo y
+ * sigue avanzando aunque el juego esté pausado o fuera de pantalla.
+ */
+let iniciadaEnMs: number | null = null;
 let agotada = false;
 
 export function reiniciarReloj(): void {
-  tiempoRestanteMs = DURACION_PARTIDA_MS;
-  iniciada = false;
+  iniciadaEnMs = null;
   agotada = false;
 }
 
 export function iniciarReloj(): void {
-  tiempoRestanteMs = DURACION_PARTIDA_MS;
-  iniciada = true;
+  iniciadaEnMs = Date.now();
   agotada = false;
 }
 
-export function actualizarReloj(deltaMs: number): void {
-  if (!iniciada || agotada) {
+/**
+ * Marca la partida como agotada si ya pasó la duración.
+ * No acumula tiempo: solo consulta el reloj real.
+ */
+export function actualizarReloj(): void {
+  if (iniciadaEnMs === null || agotada) {
     return;
   }
 
-  const delta = Math.min(Math.max(deltaMs, 0), DELTA_MAXIMO_MS);
-
-  tiempoRestanteMs = Math.max(0, tiempoRestanteMs - delta);
-
-  if (tiempoRestanteMs === 0) {
+  if (getTiempoRestanteMs() === 0) {
     agotada = true;
   }
 }
 
 export function getTiempoRestanteMs(): number {
-  return tiempoRestanteMs;
+  if (iniciadaEnMs === null) {
+    return DURACION_PARTIDA_MS;
+  }
+
+  return Math.max(0, DURACION_PARTIDA_MS - (Date.now() - iniciadaEnMs));
 }
 
 export function getTiempoTranscurridoMs(): number {
-  return DURACION_PARTIDA_MS - tiempoRestanteMs;
+  if (iniciadaEnMs === null) {
+    return 0;
+  }
+
+  return Math.min(
+    DURACION_PARTIDA_MS,
+    Math.max(0, Date.now() - iniciadaEnMs),
+  );
 }
 
 export function getTiempoAgotado(): boolean {
@@ -47,7 +60,7 @@ export function getTiempoAgotado(): boolean {
 }
 
 export function isPartidaIniciada(): boolean {
-  return iniciada;
+  return iniciadaEnMs !== null;
 }
 
 export function formatearTiempo(tiempoMs: number): string {

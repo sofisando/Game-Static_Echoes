@@ -154,14 +154,14 @@ export class InspectionScene extends Scene {
     });
   }
 
-  update(_time: number, delta: number) {
+  update() {
     if (this.cerrando) {
       return;
     }
 
     // La escena jugable está pausada, así que el reloj debe avanzar desde acá
     // para que el tiempo siga corriendo durante la inspección.
-    actualizarReloj(delta);
+    actualizarReloj();
 
     if (getTiempoAgotado()) {
       this.cerrar();
