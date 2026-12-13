@@ -31,6 +31,11 @@ export const sotanoConfig: MapConfig = {
       key: "presiometro",
       image: "assets/tiled/tiles/laboratorio/presiometro.png",
     },
+    {
+      tiledName: "Papeles",
+      key: "Papeles",
+      image: "assets/tiled/tiles/interior/papeles_tileset_16.png",
+    },
   ],
 
   layers: [

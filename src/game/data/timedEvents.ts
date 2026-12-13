@@ -33,4 +33,11 @@ export const eventosTemporales: EventoTemporal[] = [
     ],
     delaySeconds: 30,
   },
+  {
+    flag: "termometro_frio",
+    requirementsFlags: ["caldera_encendida"],
+    delaySeconds: 0,
+    // El termómetro cambia recién cuando el jugador no lo está viendo.
+    aplicarSoloSiOculto: "termometro",
+  },
 ];

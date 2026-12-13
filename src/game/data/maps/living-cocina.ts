@@ -96,6 +96,11 @@ export const livingCocinaConfig: MapConfig = {
       key: "Ventanas",
       image: "assets/tiled/tiles/interior/ventana_tileset.png",
     },
+    {
+      tiledName: "termometro",
+      key: "termometro",
+      image: "assets/tiled/tiles/interior/termometros.png",
+    },
   ],
 
   layers: [

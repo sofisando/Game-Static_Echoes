@@ -264,6 +264,13 @@ export function getInteractionDialogue(
     return datos.dialogoLocked ?? [];
   }
 
+  const toggleFlags = datos.effects?.toggleFlags ?? [];
+
+  // Al cerrar (la flag ya está activa) no se muestra diálogo.
+  if (toggleFlags.some((flag) => hasFlag(flag))) {
+    return [];
+  }
+
   if (
     datos.dialogoFlag &&
     hasFlag(datos.dialogoFlag) &&

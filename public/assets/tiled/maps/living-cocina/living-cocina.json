@@ -509,6 +509,40 @@
                  "width":55,
                  "x":106,
                  "y":48.3333
+                }, 
+                {
+                 "gid":3991,
+                 "height":20,
+                 "id":186,
+                 "name":"termometro",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"termometro"
+                        }, 
+                        {
+                         "name":"falseGid",
+                         "type":"int",
+                         "value":3991
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"termometro_frio"
+                        }, 
+                        {
+                         "name":"trueGid",
+                         "type":"int",
+                         "value":3990
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":93.75,
+                 "y":46.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -685,8 +719,8 @@
                  "type":"",
                  "visible":true,
                  "width":5.75,
-                 "x":285.25,
-                 "y":73
+                 "x":284.75,
+                 "y":46.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1226,7 +1260,7 @@
          "y":0
         }],
  "nextlayerid":13,
- "nextobjectid":181,
+ "nextobjectid":188,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -1476,6 +1510,25 @@
          "tilecount":2,
          "tileheight":33,
          "tilewidth":55
+        }, 
+        {
+         "columns":2,
+         "firstgid":3990,
+         "grid":
+            {
+             "height":16,
+             "orientation":"orthogonal",
+             "width":16
+            },
+         "image":"..\/..\/tiles\/interior\/termometros.png",
+         "imageheight":32,
+         "imagewidth":32,
+         "margin":0,
+         "name":"termometro",
+         "spacing":0,
+         "tilecount":16,
+         "tileheight":20,
+         "tilewidth":16
         }],
  "tilewidth":16,
  "type":"map",

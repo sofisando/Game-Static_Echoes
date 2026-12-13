@@ -96,6 +96,15 @@ export function actualizarEventosTemporales(
       !estado.aplicada &&
       tiempoTranscurridoMs - estado.iniciadaEnMs >= delayMs
     ) {
+      // Las reglas "silenciosas" esperan a que el jugador no vea
+      // el objeto, para que el cambio no ocurra en pantalla.
+      if (
+        regla.aplicarSoloSiOculto &&
+        opciones.estaObjetoVisible?.(regla.aplicarSoloSiOculto)
+      ) {
+        continue;
+      }
+
       if (!hasFlag(regla.flag)) {
         addFlag(regla.flag);
         cambiaronFlags = true;

@@ -41,7 +41,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 
 ## Estado y datos
 - `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.
-- `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera).
+- `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera, termómetro).
 - `data/inspections.ts`: registro de imágenes inspeccionables (clave → ruta del asset).
 - No hay persistencia: el estado se pierde al recargar.
 - Mapas en `data/maps/*.ts` (key, json, tilesets, layers).
@@ -82,7 +82,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - Reglas en `data/timedEvents.ts`:
   - `atSeconds`: tiempo absoluto desde el inicio de la partida.
   - `requirementsFlags` + `delaySeconds`: espera desde que se cumplen los requisitos.
-  - `aplicarSoloSiOculto`: la regla espera a que ese objeto dinámico no esté en la cámara actual (o a que el jugador esté en otra escena) para aplicar la flag, de modo que el cambio no se vea. Se usa para que la chimenea se encienda “sin testigos”.
+  - `aplicarSoloSiOculto`: la regla espera a que ese objeto dinámico no esté en la cámara actual (o a que el jugador esté en otra escena) para aplicar la flag, de modo que el cambio no se vea. Se usa para que la chimenea se encienda “sin testigos” y para que el termómetro cambie de calor a frío fuera de cámara.
   - Si los requisitos dejan de cumplirse antes o después del delay, se cancela la cuenta y se quita la flag derivada.
 - Cuando una regla temporal cambia una flag, la escena actual reevalúa `Automaticos` y actualiza sus objetos dinámicos.
 
