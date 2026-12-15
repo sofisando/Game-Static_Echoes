@@ -136,28 +136,47 @@
          "name":"Interactivos",
          "objects":[
                 {
-                 "height":9.5,
+                 "height":60,
                  "id":22,
                  "name":"InteractivoComputadora",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"computadora_lab"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"usar"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"USAR COMPUTADORA"
+                        }, 
+                        {
+                         "name":"computerId",
+                         "type":"string",
+                         "value":"laboratorio"
+                        }, 
+                        {
+                         "name":"requirements_absent_flags",
+                         "type":"string",
+                         "value":"corte_luz"
+                        }, 
+                        {
+                         "name":"dialogoLocked",
+                         "type":"string",
+                         "value":"La computadora no enciende. No hay energ\u00eda."
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":21.5,
-                 "x":180,
-                 "y":51
-                }, 
-                {
-                 "height":0,
-                 "id":23,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0.5,
-                 "x":69.5,
-                 "y":188
+                 "width":82,
+                 "x":150,
+                 "y":36
                 }],
          "opacity":1,
          "type":"objectgroup",

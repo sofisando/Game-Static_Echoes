@@ -156,6 +156,10 @@ export function createInteractionGroup(
         | string
         | undefined,
 
+      computerId: obtenerPropiedad(objeto.properties, "computerId") as
+        | string
+        | undefined,
+
       requirements: obtenerRequisitos(objeto.properties),
 
       effects: obtenerEfectos(objeto.properties),

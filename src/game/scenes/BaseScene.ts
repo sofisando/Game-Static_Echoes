@@ -40,6 +40,7 @@ import {
 } from "../systems/interaction";
 import { DialogueManager, createDialogueManager } from "../systems/dialogue";
 import { abrirInspeccion } from "../systems/inspection";
+import { abrirComputadora } from "../systems/computer";
 
 import { updateDynamicObjects } from "../systems/dynamicObjects";
 import { updateAutomaticFlags } from "../systems/automaticFlags";
@@ -270,10 +271,15 @@ export abstract class BaseScene extends Scene {
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
 
-      const imagenInspeccion = interactivo.interactivo.inspectionImage;
+      const { inspectionImage, computerId } = interactivo.interactivo;
 
-      if (imagenInspeccion) {
-        abrirInspeccion(this, imagenInspeccion);
+      if (computerId) {
+        abrirComputadora(this, computerId);
+        return;
+      }
+
+      if (inspectionImage) {
+        abrirInspeccion(this, inspectionImage);
       }
     };
 

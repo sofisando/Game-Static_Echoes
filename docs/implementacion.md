@@ -198,7 +198,7 @@ Se mantienen las existentes: `libro_oficina`, `espejo_empatado`, `caldera_encend
 
 ## Interacciones y transiciones para Tiled
 
-Estas definiciones quedan guardadas para cuando se carguen los tiles desde Tiled. **No están implementadas.**
+La computadora del laboratorio ya está implementada en Tiled y en `ComputerScene`. El resto de las definiciones queda guardado para cuando se carguen los tiles desde Tiled.
 
 ### Laboratorio
 
@@ -207,7 +207,7 @@ Estas definiciones quedan guardadas para cuando se carguen los tiles desde Tiled
 - Objeto: `InteractivoComputadora`
 - `interactionId`: `computadora_lab`
 - `tipo`: `usar`
-- `prompt`: `Usar computadora`
+- `prompt`: `USAR COMPUTADORA`
 - `computerId`: `laboratorio`
 - `requirements_absent_flags`: `corte_luz`
 - `dialogoLocked`: `La computadora no enciende. No hay energía.`

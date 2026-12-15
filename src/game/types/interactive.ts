@@ -33,6 +33,8 @@ export interface DatosInteractivo {
 
   inspectionImage?: string;
 
+  computerId?: string;
+
   requirements?: RequisitosInteraccion;
 
   effects?: EfectosInteraccion;

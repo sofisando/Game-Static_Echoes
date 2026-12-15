@@ -10,6 +10,7 @@ import { LivingCocina } from "./scenes/Living-Cocina";
 import { Garaje } from "./scenes/Garaje";
 import { Sotano } from "./scenes/Sotano";
 import { InspectionScene } from "./scenes/InspectionScene";
+import { ComputerScene } from "./scenes/ComputerScene";
 import { Laboratorio } from "./scenes/Laboratorio";
 
 //  Find out more information about the Game Config at:
@@ -25,6 +26,9 @@ const config: Phaser.Types.Core.GameConfig = {
   },
   input: {
     activePointers: 3,
+  },
+  dom: {
+    createContainer: true,
   },
   physics: {
     default: "arcade",
@@ -48,6 +52,7 @@ const config: Phaser.Types.Core.GameConfig = {
     Laboratorio,
     // Debe quedar al final para renderizarse por encima de las escenas jugables.
     InspectionScene,
+    ComputerScene,
   ],
 };
 

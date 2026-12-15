@@ -13,3 +13,27 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+.computer-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #33ff66 #050805;
+}
+
+.computer-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.computer-scroll::-webkit-scrollbar-track {
+    background: #050805;
+    border-left: 1px solid #1a5c2a;
+}
+
+.computer-scroll::-webkit-scrollbar-thumb {
+    background: #33ff66;
+    border: 2px solid #050805;
+}
+
+.computer-scroll::-webkit-scrollbar-thumb:hover {
+    background: #b8ffb8;
+}

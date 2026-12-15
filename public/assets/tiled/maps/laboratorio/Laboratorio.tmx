@@ -71,8 +71,16 @@
   </object>
  </objectgroup>
  <objectgroup id="10" name="Interactivos">
-  <object id="22" name="InteractivoComputadora" x="180" y="51" width="21.5" height="9.5"/>
-  <object id="23" x="69.5" y="188" width="0.5"/>
+  <object id="22" name="InteractivoComputadora" x="150" y="36" width="82" height="60">
+   <properties>
+    <property name="computerId" value="laboratorio"/>
+    <property name="dialogoLocked" value="La computadora no enciende. No hay energía."/>
+    <property name="interactionId" value="computadora_lab"/>
+    <property name="prompt" value="USAR COMPUTADORA"/>
+    <property name="requirements_absent_flags" value="corte_luz"/>
+    <property name="tipo" value="usar"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="8" name="Transiciones">
   <object id="3" name="PuertaAlSotano" x="7" y="60.5" width="48.5" height="7">
