@@ -34,7 +34,7 @@ export const bañoConfig: MapConfig = {
     {
       tiledName: "espejo",
       key: "espejo",
-      image: "assets/tiled/tiles/interior/espejo.png",
+      image: "assets/tiled/tiles/interior/espejo_empanado.png",
     },
     {
       tiledName: "floresObj",

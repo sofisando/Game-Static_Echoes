@@ -74,6 +74,12 @@ export function actualizarEventosTemporales(
 
     const estado = obtenerEstado(regla.flag);
 
+    // Las reglas sticky, una vez aplicadas, no se revierten ni se vuelven a evaluar.
+    if (regla.sticky && (estado.aplicada || hasFlag(regla.flag))) {
+      estado.aplicada = true;
+      continue;
+    }
+
     if (!cumple) {
       estado.iniciadaEnMs = undefined;
 

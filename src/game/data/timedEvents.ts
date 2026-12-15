@@ -16,6 +16,12 @@ export interface EventoTemporal {
    * no está visible en la cámara (o el jugador está en otra escena).
    */
   aplicarSoloSiOculto?: string;
+
+  /**
+   * Si es true, una vez aplicada la flag no se quita aunque los requisitos
+   * dejen de cumplirse.
+   */
+  sticky?: boolean;
 }
 
 export const eventosTemporales: EventoTemporal[] = [
@@ -39,5 +45,16 @@ export const eventosTemporales: EventoTemporal[] = [
     delaySeconds: 0,
     // El termómetro cambia recién cuando el jugador no lo está viendo.
     aplicarSoloSiOculto: "termometro",
+  },
+  {
+    flag: "espejo_empatado",
+    requirementsFlags: [
+      "banera_abierta",
+      "lavatorio_abierto",
+      "caldera_encendida",
+    ],
+    delaySeconds: 30,
+    // Una vez empañado queda así, aunque se cierren canillas o se apague la caldera.
+    sticky: true,
   },
 ];

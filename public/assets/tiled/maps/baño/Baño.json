@@ -254,15 +254,36 @@
                 {
                  "gid":722,
                  "height":18,
-                 "id":45,
-                 "name":"",
+                 "id":46,
+                 "name":"Espejo",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"espejo"
+                        }, 
+                        {
+                         "name":"falseGid",
+                         "type":"int",
+                         "value":722
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"espejo_empatado"
+                        }, 
+                        {
+                         "name":"trueGid",
+                         "type":"int",
+                         "value":723
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":48,
-                 "x":18,
-                 "y":24.5
+                 "x":17.8409090909091,
+                 "y":24.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -287,14 +308,14 @@
                          "value":"Solo sale agua fr\u00eda."
                         }, 
                         {
-                         "name":"dialogoFlag",
-                         "type":"string",
-                         "value":"caldera_encendida"
-                        }, 
-                        {
                          "name":"dialogoActive",
                          "type":"string",
                          "value":"El agua sale caliente. | Sale vapor."
+                        }, 
+                        {
+                         "name":"dialogoFlag",
+                         "type":"string",
+                         "value":"caldera_encendida"
                         }, 
                         {
                          "name":"effects_toggle_flags",
@@ -340,14 +361,14 @@
                          "value":"Solo sale agua fr\u00eda."
                         }, 
                         {
-                         "name":"dialogoFlag",
-                         "type":"string",
-                         "value":"caldera_encendida"
-                        }, 
-                        {
                          "name":"dialogoActive",
                          "type":"string",
                          "value":"El agua sale caliente. | Sale vapor."
+                        }, 
+                        {
+                         "name":"dialogoFlag",
+                         "type":"string",
+                         "value":"caldera_encendida"
                         }, 
                         {
                          "name":"effects_toggle_flags",
@@ -451,7 +472,7 @@
          "y":0
         }],
  "nextlayerid":13,
- "nextobjectid":46,
+ "nextobjectid":47,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -555,15 +576,15 @@
          "tilewidth":18
         }, 
         {
-         "columns":1,
+         "columns":2,
          "firstgid":722,
-         "image":"..\/..\/tiles\/interior\/espejo.png",
+         "image":"..\/..\/tiles\/interior\/espejo_empanado.png",
          "imageheight":18,
-         "imagewidth":48,
+         "imagewidth":96,
          "margin":0,
          "name":"espejo",
          "spacing":0,
-         "tilecount":1,
+         "tilecount":2,
          "tileheight":18,
          "tilewidth":48
         }],
