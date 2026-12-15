@@ -41,7 +41,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 
 ## Estado y datos
 - `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.
-- `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera, termómetro).
+- `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera, termómetro, espejo del baño).
 - `data/inspections.ts`: registro de imágenes inspeccionables (clave → ruta del asset).
 - No hay persistencia: el estado se pierde al recargar.
 - Mapas en `data/maps/*.ts` (key, json, tilesets, layers).
@@ -51,7 +51,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 - Capas de tiles: definidas en `MapConfig.layers`; su orden es el orden de dibujo.
 - Object layers:
   - `Colisiones`: rectángulos de colisión.
-  - `Transiciones`: propiedades `goTo`, `spawn`, `prompt`.
+  - `Transiciones`: propiedades `goTo`, `spawn`, `prompt` y `requirements_flags` (opcional; si falta alguna flag, la transición no muestra prompt ni se activa).
   - `Spawn`: cada objeto se referencia por nombre desde `sceneData.spawn`.
   - `Interactivos`: ver propiedades abajo.
   - `Muebles`: objetos gráficos; puede incluir propiedades dinámicas.
@@ -84,7 +84,8 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
   - `atSeconds`: tiempo absoluto desde el inicio de la partida.
   - `requirementsFlags` + `delaySeconds`: espera desde que se cumplen los requisitos.
   - `aplicarSoloSiOculto`: la regla espera a que ese objeto dinámico no esté en la cámara actual (o a que el jugador esté en otra escena) para aplicar la flag, de modo que el cambio no se vea. Se usa para que la chimenea se encienda “sin testigos” y para que el termómetro cambie de calor a frío fuera de cámara.
-  - Si los requisitos dejan de cumplirse antes o después del delay, se cancela la cuenta y se quita la flag derivada.
+  - `sticky`: una vez aplicada, la flag no se quita aunque los requisitos dejen de cumplirse (se usa para el espejo empañado).
+  - Si los requisitos dejan de cumplirse antes o después del delay, se cancela la cuenta y se quita la flag derivada (salvo reglas `sticky` ya aplicadas).
 - Cuando una regla temporal cambia una flag, la escena actual reevalúa `Automaticos` y actualiza sus objetos dinámicos.
 
 ## Decisiones clave
