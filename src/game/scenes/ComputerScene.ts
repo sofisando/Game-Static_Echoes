@@ -6,6 +6,8 @@ import { actualizarReloj, getTiempoAgotado } from "../systems/gameClock";
 import { buscarComando, normalizarComando } from "../systems/terminal";
 import {
   COMPUTER_SCENE_KEY,
+  ArchivoComputadora,
+  CarpetaComputadora,
   ComputadoraConfig,
   DatosEscenaComputadora,
 } from "../types/computer";
@@ -28,6 +30,7 @@ type EstadoComputadora =
   | "login"
   | "escritorio"
   | "carpeta"
+  | "archivo"
   | "notas"
   | "terminal";
 
@@ -45,6 +48,7 @@ export class ComputerScene extends Scene {
   private domTerminalSalida?: Phaser.GameObjects.DOMElement;
   private domNotas?: Phaser.GameObjects.DOMElement;
   private domArchivo?: Phaser.GameObjects.DOMElement;
+  private domImagen?: Phaser.GameObjects.DOMElement;
 
   private errorLogin?: Phaser.GameObjects.Text;
   private textoAviso?: Phaser.GameObjects.Text;
@@ -80,6 +84,7 @@ export class ComputerScene extends Scene {
     this.domTerminalSalida = undefined;
     this.domNotas = undefined;
     this.domArchivo = undefined;
+    this.domImagen = undefined;
     this.errorLogin = undefined;
     this.textoAviso = undefined;
     this.preTerminal = undefined;
@@ -94,7 +99,7 @@ export class ComputerScene extends Scene {
 
       this.config = {
         id: data.computerId,
-        usuario: "detective",
+        usuario: "admin",
         password: "",
         carpetas: [],
         comandos: [],
@@ -330,7 +335,8 @@ export class ComputerScene extends Scene {
     }> = [
       { id: "confidencial", etiqueta: "CONFIDENCIAL", x: 150, y: 180 },
       { id: "reactor", etiqueta: "REACTOR", x: 290, y: 180 },
-      { id: "personal", etiqueta: "PERSONAL", x: 150, y: 280 },
+      { id: "personal", etiqueta: "PERSONAL", x: 430, y: 180 },
+      { id: "incapacitados", etiqueta: "PERSONAL INCAPACITADO", x: 150, y: 280 },
     ];
 
     for (const icono of iconos) {
@@ -373,11 +379,13 @@ export class ComputerScene extends Scene {
     this.estado = "carpeta";
     this.limpiarContenido();
 
-    this.add
+    const panel = this.add
       .rectangle(400, 320, 540, 340, HEX_PANTALLA)
       .setStrokeStyle(2, HEX_VERDE);
 
-    this.add.rectangle(400, 165, 540, 30, 0x0b1a0b);
+    const barra = this.add.rectangle(400, 165, 540, 30, 0x0b1a0b);
+
+    this.capaContenido.add([panel, barra]);
 
     this.crearTexto(400, 165, carpeta.nombre, {
       fontSize: 17,
@@ -413,6 +421,13 @@ export class ComputerScene extends Scene {
 
       texto.on("pointerdown", () => {
         this.input.stopPropagation();
+
+        if (archivo.imagen) {
+          this.mostrarArchivo(carpeta, archivo);
+          return;
+        }
+
+        this.aplicarFlagsArchivo(archivo);
         this.actualizarArchivo(archivo.contenido);
       });
     });
@@ -441,6 +456,73 @@ export class ComputerScene extends Scene {
     this.textareaArchivo.scrollTop = 0;
   }
 
+  private aplicarFlagsArchivo(archivo: ArchivoComputadora): void {
+    for (const flag of archivo.effectsFlags ?? []) {
+      addFlag(flag);
+    }
+  }
+
+  // ======================================================
+  // ARCHIVOS CON IMAGEN
+  // ======================================================
+
+  private mostrarArchivo(
+    carpeta: CarpetaComputadora,
+    archivo: ArchivoComputadora,
+  ): void {
+    if (!archivo.imagen) {
+      return;
+    }
+
+    this.aplicarFlagsArchivo(archivo);
+
+    this.estado = "archivo";
+    this.limpiarContenido();
+
+    const panel = this.add
+      .rectangle(400, 315, 620, 420, HEX_FONDO)
+      .setStrokeStyle(2, HEX_VERDE);
+
+    const barra = this.add.rectangle(400, 120, 620, 30, 0x0b1a0b);
+
+    this.capaContenido.add([panel, barra]);
+
+    this.crearTexto(400, 120, archivo.nombre, {
+      fontSize: 16,
+      color: COLOR_VERDE,
+    }).setOrigin(0.5);
+
+    this.crearBoton(690, 120, 26, 26, "X", () => {
+      this.mostrarCarpeta(carpeta.id);
+    }, 12);
+
+    const tieneTexto = archivo.contenido.trim().length > 0;
+
+    this.domImagen = this.crearImagen(
+      tieneTexto ? 110 : 130,
+      145,
+      tieneTexto ? 250 : 540,
+      350,
+      archivo.imagen,
+    );
+
+    if (tieneTexto) {
+      this.domArchivo = this.crearTextarea(
+        375,
+        145,
+        315,
+        350,
+        archivo.contenido,
+      );
+
+      this.textareaArchivo = this.domArchivo.node as HTMLTextAreaElement;
+    }
+
+    this.crearBoton(160, 505, 88, 22, "VOLVER", () => {
+      this.mostrarCarpeta(carpeta.id);
+    }, 13);
+  }
+
   // ======================================================
   // NOTAS DEL PENDRIve
   // ======================================================
@@ -455,11 +537,13 @@ export class ComputerScene extends Scene {
     this.estado = "notas";
     this.limpiarContenido();
 
-    this.add
+    const panel = this.add
       .rectangle(400, 320, 560, 380, HEX_PANTALLA)
       .setStrokeStyle(2, HEX_VERDE);
 
-    this.add.rectangle(400, 145, 560, 28, 0x0b1a0b);
+    const barra = this.add.rectangle(400, 145, 560, 28, 0x0b1a0b);
+
+    this.capaContenido.add([panel, barra]);
 
     this.crearTexto(400, 145, archivo.nombre, {
       fontSize: 16,
@@ -533,11 +617,13 @@ export class ComputerScene extends Scene {
     this.estado = "terminal";
     this.limpiarContenido();
 
-    this.add
+    const panel = this.add
       .rectangle(400, 320, 560, 380, HEX_FONDO)
       .setStrokeStyle(2, HEX_VERDE);
 
-    this.add.rectangle(400, 145, 560, 28, 0x0b1a0b);
+    const barra = this.add.rectangle(400, 145, 560, 28, 0x0b1a0b);
+
+    this.capaContenido.add([panel, barra]);
 
     this.crearTexto(400, 145, "TERMINAL / REACTOR", {
       fontSize: 16,
@@ -613,7 +699,7 @@ export class ComputerScene extends Scene {
     }
 
     this.lineasTerminal.push(
-      `detective@reactor:${this.directorioActual}$ ${texto.trim()}`,
+      `${this.config.usuario}@reactor:${this.directorioActual}$ ${texto.trim()}`,
     );
 
     const comando = buscarComando(this.config, texto);
@@ -954,6 +1040,43 @@ export class ComputerScene extends Scene {
       .setDepth(10000);
   }
 
+  private crearImagen(
+    x: number,
+    y: number,
+    ancho: number,
+    alto: number,
+    ruta: string,
+  ): Phaser.GameObjects.DOMElement {
+    const contenedor = document.createElement("div");
+
+    contenedor.style.width = `${ancho}px`;
+    contenedor.style.height = `${alto}px`;
+    contenedor.style.boxSizing = "border-box";
+    contenedor.style.background = "#050805";
+    contenedor.style.border = "1px solid #33ff66";
+    contenedor.style.padding = "6px";
+    contenedor.style.display = "flex";
+    contenedor.style.alignItems = "center";
+    contenedor.style.justifyContent = "center";
+    contenedor.style.overflow = "hidden";
+
+    const imagen = document.createElement("img");
+
+    imagen.src = encodeURI(ruta);
+    imagen.alt = "";
+    imagen.style.maxWidth = "100%";
+    imagen.style.maxHeight = "100%";
+    imagen.style.objectFit = "contain";
+    imagen.style.imageRendering = "pixelated";
+
+    contenedor.appendChild(imagen);
+
+    return this.add
+      .dom(x, y, contenedor)
+      .setOrigin(0, 0)
+      .setDepth(10000);
+  }
+
   private limpiarContenido(): void {
     this.capaContenido.removeAll(true);
     this.destruirDom();
@@ -970,12 +1093,14 @@ export class ComputerScene extends Scene {
     this.domTerminalSalida?.destroy();
     this.domNotas?.destroy();
     this.domArchivo?.destroy();
+    this.domImagen?.destroy();
 
     this.domLogin = undefined;
     this.domTerminal = undefined;
     this.domTerminalSalida = undefined;
     this.domNotas = undefined;
     this.domArchivo = undefined;
+    this.domImagen = undefined;
     this.preTerminal = undefined;
     this.textareaArchivo = undefined;
   }

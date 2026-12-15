@@ -9,7 +9,9 @@ export interface ArchivoComputadora {
   id: string;
   nombre: string;
   contenido: string;
+  imagen?: string;
   comandos?: string[];
+  effectsFlags?: string[];
 }
 
 export interface CarpetaComputadora {

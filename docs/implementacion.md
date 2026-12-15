@@ -71,7 +71,9 @@ export interface ArchivoComputadora {
   id: string;
   nombre: string;
   contenido: string;
+  imagen?: string;
   comandos?: string[];
+  effectsFlags?: string[];
 }
 
 export interface CarpetaComputadora {
@@ -82,10 +84,9 @@ export interface CarpetaComputadora {
 
 export interface ComandoTerminal {
   comando: string;
-  descripcion?: string;
+  salida: string[];
   requiereFlags?: string[];
   effectsFlags?: string[];
-  salida: string;
 }
 
 export interface ComputadoraConfig {
@@ -98,7 +99,7 @@ export interface ComputadoraConfig {
 }
 ```
 
-La configuración del laboratorio vive en `data/computers/laboratorio.ts`. La escena no contiene textos ni comandos hardcodeados.
+La configuración del laboratorio vive en `data/computers/laboratorio.ts`. La escena no contiene textos ni comandos hardcodeados. El usuario visible es `admin` y los archivos con `imagen` se abren en el visor con texto opcional.
 
 ## Terminal simulada
 
@@ -189,6 +190,8 @@ El login y la terminal usan inputs DOM. El resto puede dibujarse con Phaser.
 | `caja_fuerte_abierta` | Caja fuerte abierta con 12V. |
 | `arma_descargada` | El arma del topo no tiene balas. |
 | `computadora_desbloqueada` | Contraseña aceptada. |
+| `caja_chimenea_conocida` | El jugador leyó `CONFIDENCIAL/emergencia.txt`. |
+| `caja_chimenea_abierta` | El jugador abrió el candado de la chimenea. |
 | `topo_enfrentado` | Evita repetir la confrontación. |
 | `topo_acorralado` | El arma falló y el topo quedó acorralado. |
 | `pendrive_topo` | El jugador tiene el pendrive con las notas. |
@@ -211,6 +214,14 @@ La computadora del laboratorio ya está implementada en Tiled y en `ComputerScen
 - `computerId`: `laboratorio`
 - `requirements_absent_flags`: `corte_luz`
 - `dialogoLocked`: `La computadora no enciende. No hay energía.`
+
+### Living-Cocina — Chimenea (pendiente)
+
+La especificación completa de la caja metálica, el candado `1930` y el
+diálogo bloqueado cuando la chimenea está encendida está en
+`docs/pendientes.md`. El objeto actual del mapa es
+`Llave_escondida_chimenea`, con `requirements_absent_flags:
+chimenea_encendida`; se reemplaza al implementar la nueva interacción.
 
 **Topo en el laboratorio — VER**
 

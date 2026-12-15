@@ -2,7 +2,7 @@ import { ComputadoraConfig } from "../../types/computer";
 
 export const computadoraLaboratorio: ComputadoraConfig = {
   id: "laboratorio",
-  usuario: "detective",
+  usuario: "admin",
   password: "4729",
 
   carpetas: [
@@ -11,34 +11,35 @@ export const computadoraLaboratorio: ComputadoraConfig = {
       nombre: "CONFIDENCIAL",
       archivos: [
         {
-          id: "registro_reactor",
-          nombre: "registro_reactor.txt",
-          contenido: `REGISTRO DEL REACTOR
--------------------
+          id: "planos",
+          nombre: "planos.png",
+          imagen: "assets/tiled/tiles/mapa/planos confidencial - TheOnlyOne.png",
+          contenido: `PLANOS DEL ESTABLECIMIENTO
+--------------------------
 
-Última revisión: 03:12
-Responsable: turno nocturno
+Planta baja, primer piso y subsuelo.
+Incluye el tendido del reactor y la chimenea.
 
-La presión subió por encima del límite seguro.
-El sistema de enfriamiento no responde.
-
-No es una falla normal.
-Alguien manipuló la válvula principal.`,
+Uso interno. Prohibida su copia.`,
         },
         {
-          id: "informe_sabotaje",
-          nombre: "informe_sabotaje.txt",
-          contenido: `INFORME INTERNO
----------------
+          id: "emergencia",
+          nombre: "emergencia.txt",
+          effectsFlags: ["caja_chimenea_conocida"],
+          contenido: `PROTOCOLO DE EMERGENCIA
+-----------------------
 
-El acceso a la sala del reactor fue registrado
-fuera del horario permitido.
+Elementos de emergencia ocultos.
 
-No hay cámaras en el pasillo inferior.
-La puerta no fue forzada.
+Caja metálica con candado en la cara interna
+de la chimenea de la sala principal.
 
-El responsable conocía el mantenimiento
-y sabía qué cables cortar.`,
+Combinación del candado: 1 9 3 0
+
+Contiene la llave del pasadizo y una copia
+de los planos.
+
+Última revisión: técnico de mantenimiento.`,
         },
       ],
     },
@@ -87,16 +88,85 @@ cat estado.log
       nombre: "PERSONAL",
       archivos: [
         {
-          id: "correo",
-          nombre: "correo.txt",
-          contenido: `DE: jefe.seguridad
-PARA: turno.noche
+          id: "legajo_valls",
+          nombre: "legajo_valls.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_inspeccion.png",
+          contenido: `EXPEDIENTE 01 — ERNESTO VALLS
+Propietario del establecimiento
 
-Necesito que nadie entre al laboratorio
-hasta que termine la revisión.
+Foto: retrato del despacho.
 
-El técnico dejó sus notas en un pendrive.
-No las pierdas.`,
+Resumen
+Fundó la casa en 1930. Vive en el ala este.
+Diagnóstico reservado: deterioro cognitivo leve.
+Requiere supervisión durante la noche.
+
+Otras personas
+El técnico Elías Molina controla su medicación.
+Darío Kessler figura como su cuidador nocturno.`,
+        },
+        {
+          id: "legajo_tecnico",
+          nombre: "legajo_tecnico.txt",
+          contenido: `EXPEDIENTE 02 — ELÍAS MOLINA
+Técnico de mantenimiento
+
+Foto: no disponible.
+
+Resumen
+Responsable del reactor y del tendido eléctrico.
+Se ausentó sin aviso hace dos semanas.
+Dejó sus notas y scripts en un pendrive.
+
+Observaciones
+La computadora conserva su cuenta y su contraseña.
+Nadie firmó su salida.`,
+        },
+      ],
+    },
+    {
+      id: "incapacitados",
+      nombre: "PERSONAL INCAPACITADO",
+      archivos: [
+        {
+          id: "legajo_dario",
+          nombre: "legajo_dario.txt",
+          imagen: "assets/computer/dario.png",
+          contenido: `EXPEDIENTE 03 — DARÍO KESSLER
+Operador del reactor / cuidador nocturno
+
+Foto: archivo interno.
+
+Resumen
+Ingresó hace tres años. Sin antecedentes.
+Baja médica declarada: estrés y agotamiento.
+Fue apartado del área técnica tras el incidente del 12/03.
+Conserva el acceso al laboratorio por su rol de cuidador.
+
+Otras personas
+Ernesto Valls depende de él en el turno noche.
+El técnico Elías Molina nunca firmó la baja.`,
+        },
+        {
+          id: "incidente_reactor",
+          nombre: "incidente_12-03.txt",
+          contenido: `INCIDENTE DEL 12/03
+-------------------
+
+Acceso registrado: 02:47 — Darío Kessler.
+Sin autorización para operar el reactor.
+
+Se encontraron manipuladas la válvula principal
+y la secuencia de enfriamiento.
+El registro del panel fue borrado en parte.
+
+Pruebas
+- Firma de acceso en la puerta del reactor.
+- Herramienta con su identificación junto a la válvula.
+- Mensaje en el panel: "no dejes rastro".
+
+Conclusión: responsable del sabotaje.
+Expulsado del área técnica.`,
         },
       ],
     },
@@ -134,7 +204,7 @@ el resultado de ./monitorear.sh.`,
   comandos: [
     {
       comando: "ls",
-      salida: ["confidencial/  reactor/  personal/"],
+      salida: ["confidencial/  reactor/  personal/  incapacitados/"],
     },
     {
       comando: "cd reactor",
