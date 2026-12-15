@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="89">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="112">
  <editorsettings>
   <export target="Oficina.json" format="json"/>
  </editorsettings>
@@ -27,6 +27,19 @@
  <tileset firstgid="3322" name="sillaVieja" tilewidth="20" tileheight="34" tilecount="1" columns="1">
   <grid orientation="orthogonal" width="16" height="32"/>
   <image source="../../tiles/interior/sillaVieja.png" width="20" height="34"/>
+ </tileset>
+ <tileset firstgid="3323" name="cajafuerte" tilewidth="20" tileheight="7" tilecount="2" columns="2">
+  <grid orientation="orthogonal" width="16" height="16"/>
+  <image source="../../tiles/interior/caja_fuerte.png" width="40" height="7"/>
+ </tileset>
+ <tileset firstgid="3325" name="cueva" tilewidth="16" tileheight="16" tilecount="2560" columns="64">
+  <image source="../../tiles/cueva/mainlevbuild.png" width="1024" height="640"/>
+ </tileset>
+ <tileset firstgid="5885" name="retrato" tilewidth="8" tileheight="8" tilecount="96" columns="6">
+  <image source="../../tiles/interior/portaretratos_tileset.png" width="48" height="8"/>
+ </tileset>
+ <tileset firstgid="5981" name="retrato" tilewidth="8" tileheight="8" tilecount="6" columns="6">
+  <image source="../../tiles/interior/portaretratos_tileset.png" width="48" height="8"/>
  </tileset>
  <layer id="1" name="Piso" width="16" height="10">
   <data encoding="csv">
@@ -59,8 +72,8 @@
  <layer id="3" name="Puerta" width="16" height="10" offsetx="0" offsety="5.12">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,281,282,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,327,328,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,373,374,0,0,
+0,0,4197,4198,0,0,0,0,0,0,0,0,327,328,0,0,
+0,0,4261,4262,0,0,0,0,0,0,0,0,373,374,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,419,420,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -73,9 +86,9 @@
  <layer id="4" name="Muebles" width="16" height="10">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,1013,1014,1015,0,0,0,0,0,0,0,0,0,
+0,0,0,0,1060,1061,1062,1076,1077,1078,0,0,0,0,0,0,
+0,0,0,0,1107,1108,1109,1123,1124,1125,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,2509,2510,0,0,0,0,0,0,2595,2596,0,0,
 0,0,0,0,2548,2549,0,0,0,0,0,0,2634,2635,0,0,
@@ -85,9 +98,7 @@
 </data>
  </layer>
  <objectgroup id="12" name="Muebles">
-  <object id="49" gid="3270" x="16" y="64" width="48" height="48"/>
-  <object id="50" gid="3271" x="64" y="64" width="48" height="48"/>
-  <object id="51" gid="3275" x="112" y="64" width="48" height="48"/>
+  <object id="49" name="mueble_normal" gid="3270" x="16" y="64" width="48" height="48"/>
   <object id="53" gid="3279" x="208" y="160" width="48" height="48"/>
   <object id="54" gid="3281" x="160" y="160" width="48" height="48"/>
   <object id="55" gid="3272" x="0" y="144" width="48" height="48"/>
@@ -97,6 +108,10 @@
   <object id="60" gid="3317" x="144" y="160" width="16" height="48"/>
   <object id="61" gid="3321" x="160" y="64" width="16" height="48"/>
   <object id="81" gid="3322" x="47.3333" y="113.667" width="20" height="34"/>
+  <object id="96" name="mueble_corrido_borrar_solo sacar el Gid" gid="3272" x="20.25" y="111.583" width="48" height="48"/>
+  <object id="109" name="retrato" gid="5982" x="79" y="88.5" width="8" height="8"/>
+  <object id="110" name="Caja_fuerte_cerrada" gid="3323" x="88.4783" y="55.6522" width="20" height="7"/>
+  <object id="111" name="Caja_fuerte_abierta_borrar y dejar la otra, sacar de aca el gid" gid="3324" x="146.5" y="81.5" width="20" height="7"/>
  </objectgroup>
  <objectgroup id="6" name="Colisiones">
   <object id="1" x="0.808421" y="0.538947" width="256" height="51.4695"/>
@@ -120,15 +135,15 @@
   </object>
  </objectgroup>
  <objectgroup id="9" name="Interactivos">
-  <object id="41" name="Escritorio" x="70.75" y="84.5" width="9.75" height="9.75">
+  <object id="41" name="Retrato" x="72.25" y="82.25" width="6.25" height="6.5">
    <properties>
-    <property name="dialogo" value="Que buena mesa che | me la llevo pa casa"/>
-    <property name="interactionId" value="escritorio_oficina"/>
-    <property name="prompt" value="Inspeccionar"/>
+    <property name="inspectionImage" value="retrato_inspeccion"/>
+    <property name="interactionId" value="retrato_oficina"/>
+    <property name="prompt" value="Ver"/>
     <property name="tipo" value="inspeccionar"/>
    </properties>
   </object>
-  <object id="42" name="Libro" x="33.5" y="31.25" width="2" height="6.75">
+  <object id="42" name="Libro" x="138.472" y="45.835" width="2" height="6.75">
    <properties>
     <property name="dialogo" value="Un libro muy pesado | Un momento... | ...una nota entre las páginas |Parece importante."/>
     <property name="effects_clues" value="libro_oficina"/>

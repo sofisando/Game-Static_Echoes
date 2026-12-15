@@ -45,6 +45,16 @@ export const oficinaConfig: MapConfig = {
       key: "sillaVieja",
       image: "assets/tiled/tiles/interior/sillaVieja.png",
     },
+    {
+      tiledName: "retrato",
+      key: "retrato",
+      image: "assets/tiled/tiles/interior/portaretratos_tileset.png",
+    },
+    {
+      tiledName: "cajafuerte",
+      key: "cajafuerte",
+      image: "assets/tiled/tiles/interior/caja_fuerte.png",
+    },
   ],
 
   layers: [

@@ -10,6 +10,8 @@ const IMAGENES_INSPECCION: Record<string, string> = {
 
   documento_cronograma_personal:
     "assets/tiled/tiles/interior/documento_2_cronograma_personal.png",
+
+  retrato_inspeccion: "assets/tiled/tiles/interior/retrato_inspeccion.png",
 };
 
 export function getRutaImagenInspeccion(
