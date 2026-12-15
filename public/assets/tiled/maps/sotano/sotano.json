@@ -324,8 +324,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":176.272727272727,
-                 "y":65.8181818181818
+                 "x":176.273,
+                 "y":65.8182
                 }, 
                 {
                  "height":7.66667,
@@ -404,7 +404,7 @@
                  "type":"",
                  "visible":true,
                  "width":34,
-                 "x":158.740863636364,
+                 "x":158.741,
                  "y":59.75
                 }],
          "opacity":1,
@@ -445,6 +445,39 @@
                  "width":3,
                  "x":236.667,
                  "y":77
+                }, 
+                {
+                 "height":4.5,
+                 "id":33,
+                 "name":"PuertaAlLaboratorio",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"goTo",
+                         "type":"string",
+                         "value":"Laboratorio"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"IR AL LABORATORIO"
+                        }, 
+                        {
+                         "name":"requirements_flags",
+                         "type":"string",
+                         "value":"abrir_puerta_lab"
+                        }, 
+                        {
+                         "name":"spawn",
+                         "type":"string",
+                         "value":"desdeSotano"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":40.5,
+                 "x":18.25,
+                 "y":63.25
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -469,6 +502,19 @@
                  "width":0,
                  "x":228.667,
                  "y":95
+                }, 
+                {
+                 "height":0,
+                 "id":32,
+                 "name":"desdeLaboratorio",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":37,
+                 "y":73.5
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -496,7 +542,7 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":38.2272727272727,
+                 "x":38.2273,
                  "y":60
                 }],
          "opacity":1,
@@ -506,7 +552,7 @@
          "y":0
         }],
  "nextlayerid":12,
- "nextobjectid":31,
+ "nextobjectid":34,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

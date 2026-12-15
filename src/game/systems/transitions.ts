@@ -1,7 +1,35 @@
 import { Scene, Input } from "phaser";
+import { hasFlag } from "../data/bucleState";
 import { ObjetoTransicion, ZonaTransicion } from "../types/transition";
 import { getProperty } from "./tiled";
 import { updateTransitionPrompt } from "./ui";
+
+function obtenerFlagsRequeridas(
+  objeto: Phaser.Types.Tilemaps.TiledObject,
+): string[] | undefined {
+  const valor = getProperty(objeto, "requirements_flags");
+
+  if (typeof valor !== "string") {
+    return undefined;
+  }
+
+  const flags = valor
+    .split("|")
+    .map((texto) => texto.trim())
+    .filter((texto) => texto.length > 0);
+
+  return flags.length > 0 ? flags : undefined;
+}
+
+function cumpleRequisitos(transicion: ObjetoTransicion): boolean {
+  const flags = transicion.transicion.requirementsFlags;
+
+  if (!flags) {
+    return true;
+  }
+
+  return flags.every((flag) => hasFlag(flag));
+}
 
 export function createTransitionGroup(
   scene: Scene,
@@ -16,6 +44,14 @@ export function createTransitionGroup(
   }
 
   capa.objects.forEach((obj) => {
+    const goTo = getProperty(obj, "goTo") as string | undefined;
+
+    if (!goTo) {
+      console.warn(`Transición "${obj.name}" sin goTo`);
+
+      return;
+    }
+
     const zona = scene.add.rectangle(
       obj.x! + obj.width! / 2,
       obj.y! + obj.height! / 2,
@@ -28,9 +64,10 @@ export function createTransitionGroup(
     scene.physics.add.existing(zona, true);
 
     const datos: ZonaTransicion = {
-      goTo: getProperty(obj, "goTo") as string,
+      goTo,
       spawn: getProperty(obj, "spawn") as string,
       prompt: getProperty(obj, "prompt") as string | undefined,
+      requirementsFlags: obtenerFlagsRequeridas(obj),
     };
 
     (
@@ -64,6 +101,11 @@ export function updateTransitions(
     if (!sigueDentro) {
       transicionActual = null;
     }
+  }
+
+  // Una transición con requisitos sin cumplir no se ofrece ni se activa.
+  if (transicionActual && !cumpleRequisitos(transicionActual)) {
+    transicionActual = null;
   }
 
   updateTransitionPrompt(
