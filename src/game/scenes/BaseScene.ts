@@ -256,8 +256,16 @@ export abstract class BaseScene extends Scene {
     // confrontación con el topo. La escena queda pausada y bloqueada.
     const alReanudar = (
       _sistema: Scenes.Systems,
-      data?: { confrontacion?: boolean },
+      data?: {
+        confrontacion?: boolean | string;
+        restaurarJugador?: boolean;
+      },
     ) => {
+      if (data?.restaurarJugador) {
+        this.jugador.setVisible(true);
+        this.jugador.play("detective_idle", true);
+      }
+
       if (data?.confrontacion && !getTiempoAgotado()) {
         // La escena se pausa: ocultamos prompts para que no queden
         // flotando sobre la confrontación.
@@ -265,7 +273,13 @@ export abstract class BaseScene extends Scene {
         this.textoF.setVisible(false);
         this.dialogo.container.setVisible(false);
 
-        abrirConfrontacion(this, this.jugador);
+        abrirConfrontacion(
+          this,
+          this.jugador,
+          typeof data.confrontacion === "string"
+            ? data.confrontacion
+            : undefined,
+        );
       }
     };
 

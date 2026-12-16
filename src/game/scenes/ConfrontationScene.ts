@@ -4,65 +4,47 @@ import { addFlag } from "../data/bucleState";
 import {
   CONFRONTATION_SCENE_KEY,
   DatosEscenaConfrontacion,
+  HablanteConfrontacion,
+  VarianteConfrontacion,
 } from "../types/confrontation";
+import {
+  aplicarResultadoConfrontacion,
+  elegirVarianteConfrontacion,
+} from "../systems/confrontation";
 import {
   DialogueBox,
   ESTILO_DIALOGO_JUGADOR,
+  ESTILO_DIALOGO_PENSAMIENTO,
   ESTILO_DIALOGO_TOPO,
   EstiloDialogo,
   aplicarEstiloDialogo,
   createDialogueBox,
 } from "../systems/ui";
 
-type Hablante = "topo" | "jugador";
-
-interface LineaConfrontacion {
-  hablante: Hablante;
-  nombre: string;
-  texto: string;
-}
-
 type EstadoConfrontacion =
   | "dialogo"
   | "disparo"
   | "muerte"
+  | "fuga"
   | "cerrando";
 
-const LINEAS: LineaConfrontacion[] = [
-  {
-    hablante: "topo",
-    nombre: "DARÍO",
-    texto:
-      "Gracias por desbloquearme la computadora, vuelvo a tener acceso.",
-  },
-  {
-    hablante: "jugador",
-    nombre: "VOS",
-    texto: "¿Qué está pasando?",
-  },
-  {
-    hablante: "topo",
-    nombre: "DARÍO",
-    texto:
-      "Cinco años cuidando esta casa. ¿De verdad pensaste que no iba a notar que revolvías mis legajos?",
-  },
-  {
-    hablante: "jugador",
-    nombre: "VOS",
-    texto: "Vos... ¿sos Darío? Mi abuelo confiaba en vos.",
-  },
-  {
-    hablante: "topo",
-    nombre: "DARÍO",
-    texto:
-      "Tu abuelo ya no recuerda ni su propio nombre. Y vos no vas a salir de acá.",
-  },
-];
+const NOMBRES: Record<HablanteConfrontacion, string> = {
+  topo: "DARÍO",
+  jugador: "VOS",
+  pensamiento: "PENSAMIENTO",
+};
+
+const ESTILOS: Record<HablanteConfrontacion, EstiloDialogo> = {
+  topo: ESTILO_DIALOGO_TOPO,
+  jugador: ESTILO_DIALOGO_JUGADOR,
+  pensamiento: ESTILO_DIALOGO_PENSAMIENTO,
+};
 
 const SEPARACION_TOPO = 64;
 
 export class ConfrontationScene extends Scene {
   private datos!: DatosEscenaConfrontacion;
+  private variante?: VarianteConfrontacion;
 
   private estado: EstadoConfrontacion = "dialogo";
   private indice = 0;
@@ -77,6 +59,7 @@ export class ConfrontationScene extends Scene {
 
   init(data: DatosEscenaConfrontacion) {
     this.datos = data;
+    this.variante = elegirVarianteConfrontacion(data.varianteId);
     this.estado = "dialogo";
     this.indice = 0;
   }
@@ -117,6 +100,15 @@ export class ConfrontationScene extends Scene {
   }
 
   create() {
+    if (!this.variante) {
+      console.warn("ConfrontationScene abrió sin una variante válida.");
+
+      this.scene.resume(this.datos.returnScene, { restaurarJugador: true });
+      this.scene.stop();
+
+      return;
+    }
+
     // La confrontación se dispara una sola vez por partida.
     addFlag("topo_enfrentado");
 
@@ -226,37 +218,52 @@ export class ConfrontationScene extends Scene {
   }
 
   private mostrarLinea(indice: number) {
-    const linea = LINEAS[indice];
+    const linea = this.variante?.lineas[indice];
 
     if (!linea) {
       return;
     }
 
-    const estilo: EstiloDialogo =
-      linea.hablante === "topo"
-        ? ESTILO_DIALOGO_TOPO
-        : ESTILO_DIALOGO_JUGADOR;
+    aplicarEstiloDialogo(this.dialogo, ESTILOS[linea.hablante]);
 
-    aplicarEstiloDialogo(this.dialogo, estilo);
-
-    this.dialogo.nombre.setText(linea.nombre);
+    this.dialogo.nombre.setText(NOMBRES[linea.hablante]);
     this.dialogo.texto.setText(linea.texto);
     this.dialogo.container.setVisible(true);
   }
 
   private avanzar() {
-    if (this.estado !== "dialogo") {
+    if (this.estado !== "dialogo" || !this.variante) {
       return;
     }
 
     this.indice++;
 
-    if (this.indice >= LINEAS.length) {
-      this.iniciarDisparo();
+    if (this.indice >= this.variante.lineas.length) {
+      this.terminarDialogo();
       return;
     }
 
     this.mostrarLinea(this.indice);
+  }
+
+  private terminarDialogo() {
+    if (!this.variante) {
+      return;
+    }
+
+    switch (this.variante.resultado.tipo) {
+      case "derrota":
+        this.iniciarDisparo();
+        break;
+
+      case "topo_escapado":
+        this.iniciarFuga();
+        break;
+
+      case "topo_acorralado":
+        this.iniciarAcorralado();
+        break;
+    }
   }
 
   private iniciarDisparo() {
@@ -284,7 +291,50 @@ export class ConfrontationScene extends Scene {
       this.jugador.play("jugador_muere");
     });
 
-    this.time.delayedCall(2000, () => this.terminarDerrota());
+    this.time.delayedCall(2000, () => this.terminarGameOver());
+  }
+
+  /**
+   * Fuga: el topo se va sin disparar. La partida termina en derrota
+   * porque sin el pendrive no se puede estabilizar el reactor.
+   */
+  private iniciarFuga() {
+    this.estado = "fuga";
+    this.dialogo.container.setVisible(false);
+
+    this.tweens.add({
+      targets: this.topo,
+      x: this.topo.x - 220,
+      alpha: 0,
+      duration: 600,
+      ease: "Quad.easeIn",
+      onComplete: () => this.terminarGameOver(),
+    });
+  }
+
+  /**
+   * Victoria: el arma se trabó, el topo queda acorralado y el jugador
+   * recupera el control en la escena de origen.
+   *
+   * La animación del clic todavía no está implementada; la variante la
+   * resuelve por diálogo hasta que exista el recurso.
+   */
+  private iniciarAcorralado() {
+    if (!this.variante || this.estado === "cerrando") {
+      return;
+    }
+
+    this.estado = "cerrando";
+    this.dialogo.container.setVisible(false);
+
+    aplicarResultadoConfrontacion(this.variante.resultado);
+
+    this.cameras.main.fadeOut(400, 0, 0, 0);
+
+    this.time.delayedCall(460, () => {
+      this.scene.resume(this.datos.returnScene, { restaurarJugador: true });
+      this.scene.stop();
+    });
   }
 
   private destelloDisparo() {
@@ -310,12 +360,14 @@ export class ConfrontationScene extends Scene {
     });
   }
 
-  private terminarDerrota() {
+  private terminarGameOver() {
     if (this.estado === "cerrando") {
       return;
     }
 
     this.estado = "cerrando";
+
+    const final = this.variante?.resultado.gameOver;
 
     this.cameras.main.fadeOut(500, 0, 0, 0);
 
@@ -323,9 +375,9 @@ export class ConfrontationScene extends Scene {
       this.scene.stop(this.datos.returnScene);
 
       this.scene.start("GameOver", {
-        titulo: "HAS MUERTO",
-        subtitulo: "Darío Kessler no dejó cabos sueltos.",
-        color: "#160000",
+        titulo: final?.titulo ?? "HAS MUERTO",
+        subtitulo: final?.subtitulo ?? "Darío Kessler no dejó cabos sueltos.",
+        color: final?.color ?? "#160000",
       });
     });
   }

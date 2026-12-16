@@ -38,7 +38,10 @@ La chimenea es el ejemplo central. El código **1930** está en la computadora, 
 - La computadora necesita **energía** y **contraseña**.
 - La contraseña está en el espejo empañado del baño: **4729**.
 - El topo **nunca entrega el pendrive**. Lo conserva hasta la confrontación.
-- El jugador se queda con el pendrive **después de la confrontación**, cuando el arma del topo falla y él queda acorralado.
+- El jugador se queda con el pendrive **después de la confrontación**, cuando el arma del topo falla y él queda acorralado. Esto solo ocurre si el arma está completamente descargada.
+- El arma del topo se descarga en dos pasos: quitar el cargador y sacar la bala de la recámara. Si falta uno de los dos, el topo conserva un disparo (o puede recargar) y la confrontación termina en derrota.
+- La confrontación tiene varias variantes de derrota y un solo camino de victoria. El topo es más rápido que el protagonista en un enfrentamiento directo.
+- El jugador no conserva objetos entre partidas: lo que aprende es qué combinación de medidas tomar antes de la confrontación.
 - El pendrive es de Benítez y contiene los comandos del reactor.
 - No se copian comandos al escritorio. El pendrive se usa en ese momento, desde la computadora.
 - La terminal es una **simulación**, no un shell real.
@@ -64,11 +67,12 @@ La chimenea es el ejemplo central. El código **1930** está en la computadora, 
    - corta la luz en el tablero de la cocina;
    - usa el pasadizo secreto para llegar a la oficina sin cruzarse con el topo;
    - alimenta la caja fuerte con 12V y la abre;
-   - saca las balas del arma del topo y la deja como estaba.
+   - saca el cargador y la bala de la recámara del arma del topo, y la deja como estaba.
 5. **Computadora.** Con la luz restaurada, la computadora enciende. El jugador ingresa **4729** y desbloquea la máquina. Puede leer las carpetas, pero todavía no tiene el pendrive: el icono USB no aparece. En `CONFIDENCIAL` encuentra los planos con el acceso oculto y el protocolo de emergencia con el código **1930** de la caja de la chimenea.
-6. **Confrontación.** Al salir de la computadora, el topo lo espera apuntándole con el arma.
-   - Si el arma fue descargada, el disparo falla. El topo queda acorralado y el jugador le quita el pendrive.
-   - Si el arma sigue cargada, el topo mata al protagonista. Final de derrota.
+6. **Confrontación.** Al salir de la computadora, el topo lo espera apuntándole con el arma. El resultado depende de lo que el jugador haya preparado:
+   - Si el arma conserva el cargador o la bala de la recámara, el topo dispara y mata al protagonista.
+   - Si el arma está completamente descargada, el disparo falla. El topo queda acorralado y el jugador le quita el pendrive.
+   - Las demás variantes de confrontación se detallan en **Confrontaciones con el topo**.
 7. **Vuelta a la computadora.** Con el topo acorralado y el pendrive en mano, el jugador vuelve a la computadora. Ahora aparece el USB con las notas de Benítez.
 8. **Final.** El jugador abre la terminal, copia/pega los scripts del reactor y estabiliza el reactor. El caso se cierra con el topo acorralado y las evidencias visibles.
 
@@ -79,6 +83,32 @@ La caja de la chimenea no se puede abrir después de leer la computadora en la m
 - Antes del minuto 1: revisar la chimenea descubre la caja y abre el candado de 4 dígitos.
 - Código correcto: llave del pasadizo y copia de los planos.
 - Desde el minuto 1: la chimenea está encendida y solo muestra “Está muy caliente, no puedo acercarme...”.
+
+## Confrontaciones con el topo
+
+La confrontación no es una sola escena: es un conjunto de situaciones que dependen de la preparación del jugador. La mayoría termina en muerte o en fuga; solo una permite acorralar al topo y continuar.
+
+La confrontación ocurre **una sola vez por partida**. Puede llegar desde una transición o desde una interacción; el recorrido exacto se define en cada escena.
+
+### Variantes de derrota
+
+- **Enfrentamiento directo con un arma propia.** El jugador consigue una pistola y decide confrontar al topo. El topo es más rápido y lo mata. Pensamiento del jugador: “Él es más rápido. No debí confrontarlo sin antes tomar otras medidas.”
+- **El topo sin su arma.** Aunque el topo no tenga el arma a mano, conoce la casa y el laboratorio; igual logra matar al protagonista. No alcanza con esconder o retirar el arma.
+- **Descarga parcial.** Si el jugador quitó solo el cargador o solo la bala de la recámara, el topo conserva un disparo (o puede recargar) y mata al protagonista.
+- **Fuga del topo.** El topo escapa; el juego termina en pantalla de derrota. Sin el pendrive ni los comandos, el jugador no puede frenar la explosión del reactor.
+- **Confrontación sin preparación.** El topo espera con el arma cargada y dispara.
+
+### Único camino viable
+
+1. Abrir la caja fuerte de la oficina.
+2. Quitarle el cargador al arma del topo.
+3. Sacar la bala de la recámara.
+4. Dejar el arma como estaba.
+5. Desbloquear la computadora y salir.
+
+Con el arma completamente descargada, el topo intenta disparar y solo hace clic. Queda acorralado, el jugador le quita el pendrive y puede volver a la computadora para estabilizar el reactor.
+
+El detalle importante es que **las dos partes del arma cuentan**: cargador y recámara. Una sola de las dos no alcanza. El juego espera que el jugador aprenda esto repitiendo la confrontación.
 
 ## Acciones del jugador y desbloqueos
 
@@ -93,22 +123,27 @@ La caja de la chimenea no se puede abrir después de leer la computadora en la m
 | Encontrar el pasadizo | `caja_metalica_chimenea` | `pasadizoEncontrado` |
 | Recorrer el pasadizo | `pasadizoEncontrado` | Acceso alternativo a la oficina |
 | Abrir la caja fuerte | `corte_luz`, `bateria_12v`, `agarro_cables_perros`, `pinzas`, pista `libro_oficina` | `caja_fuerte_abierta` |
-| Descargar el arma | `caja_fuerte_abierta` | `arma_descargada` |
+| Quitar el cargador del arma | `caja_fuerte_abierta` | Estado parcial: cargador fuera |
+| Sacar la bala de la recámara | `caja_fuerte_abierta` | Estado parcial: recámara vacía |
+| Dejar el arma descargada | Cargador fuera y recámara vacía | `arma_descargada` |
 | Restaurar la luz | Tablero de la cocina | Se quita `corte_luz` |
 | Desbloquear la computadora | Energía y contraseña `4729` | `computadora_desbloqueada` |
 | Salir de la computadora | `computadora_desbloqueada` | Se dispara la confrontación |
-| Sobrevivir al topo | `arma_descargada` | `topo_acorralado`, `pendrive_topo` |
+| Confrontar al topo con un arma propia | Pistola propia | Derrota: el topo es más rápido |
+| Sobrevivir al topo | `arma_descargada` (sin cargador y sin bala en la recámara) | `topo_acorralado`, `pendrive_topo` |
 | Estabilizar el reactor | `pendrive_topo`, terminal abierta | `reactor_estabilizado` y final |
 
 ## Finales
 
-- **Victoria:** el reactor queda estabilizado, el topo está acorralado y las evidencias están a la vista.
-- **Derrota por traición:** el jugador no descargó el arma y el topo lo mata.
+- **Victoria:** el arma del topo está sin cargador y sin bala en la recámara. El disparo falla, el topo queda acorralado, el jugador consigue el pendrive y estabiliza el reactor con las evidencias a la vista.
+- **Derrota por traición:** el jugador no descargó el arma por completo (cargador y recámara) o intentó confrontar al topo de frente. El topo lo mata.
+- **Derrota por fuga:** el topo escapa; el juego termina en pantalla de derrota porque sin el pendrive el reactor no se puede estabilizar.
 - **Derrota por tiempo:** se agotan los 5 minutos globales antes de cerrar el caso.
 
 ## Pendientes marcados con VER
 
 - **Pasadizo secreto:** se habló en otra conversación. Recorrido, entradas y transiciones exactas: **VER**.
+- **Confrontaciones múltiples:** implementar la selección de variantes y la rama de victoria con el arma completamente descargada: **VER**.
 - **Escena Cueva:** se carga cuando esté terminada: **VER**.
 - **Diálogos de las interacciones:** se definen después: **VER**.
 - **Animaciones con el topo:** se definen después: **VER**.

@@ -67,6 +67,7 @@ export interface EstiloDialogo {
   colorNombre: string;
   colorBorde: number;
   colorTexto?: string;
+  fontStyleTexto?: string;
 }
 
 export const ESTILO_DIALOGO_JUGADOR: EstiloDialogo = {
@@ -80,6 +81,13 @@ export const ESTILO_DIALOGO_TOPO: EstiloDialogo = {
   colorTexto: "#ffffff",
 };
 
+export const ESTILO_DIALOGO_PENSAMIENTO: EstiloDialogo = {
+  colorNombre: "#9aa4b2",
+  colorBorde: 0x8a94a6,
+  colorTexto: "#c7d0da",
+  fontStyleTexto: "italic",
+};
+
 export function aplicarEstiloDialogo(
   box: DialogueBox,
   estilo: EstiloDialogo,
@@ -87,6 +95,7 @@ export function aplicarEstiloDialogo(
   box.nombre.setColor(estilo.colorNombre);
   box.fondo.setStrokeStyle(2, estilo.colorBorde, 1);
   box.texto.setColor(estilo.colorTexto ?? "#ffffff");
+  box.texto.setFontStyle(estilo.fontStyleTexto ?? "normal");
 }
 
 export function createDialogueBox(

@@ -191,7 +191,9 @@ El login y la terminal usan inputs DOM. El resto puede dibujarse con Phaser.
 | `pinzas` | Caja de herramientas del garaje. |
 | `pasadizoEncontrado` | Pasadizo secreto descubierto. |
 | `caja_fuerte_abierta` | Caja fuerte abierta con 12V. |
-| `arma_descargada` | El arma del topo no tiene balas. |
+| `cargador_quitado` | El jugador sacó el cargador del arma del topo (estado parcial, propuesto). |
+| `bala_recamara_quitada` | El jugador sacó la bala de la recámara (estado parcial, propuesto). |
+| `arma_descargada` | El arma del topo no tiene cargador ni bala en la recámara. |
 | `computadora_desbloqueada` | Contraseña aceptada. |
 | `caja_metalica_chimenea` | El jugador encontró y abrió la caja metálica de la chimenea. |
 | `topo_enfrentado` | Evita repetir la confrontación. |
@@ -316,14 +318,26 @@ La batería y los cables ya existen como `bateria_12v` y `agarro_cables_perros`.
 
 **Arma del topo**
 
-- Objeto: `Arma_topo`
-- `interactionId`: `arma_topo`
-- `tipo`: `usar`
-- `prompt`: `Revisar arma`
-- `requirements_flags`: `caja_fuerte_abierta`
-- `dialogo`: `El arma del topo. Le saco las balas y la dejo como estaba.`
-- `effects_flags`: `arma_descargada`
-- `once`: `true`
+La descarga es de dos pasos y hoy sigue como una sola interacción. Propuesta pendiente de implementar en Tiled:
+
+- Objeto `Arma_topo_cargador`
+  - `interactionId`: `arma_topo_cargador`
+  - `tipo`: `usar`
+  - `prompt`: `Quitar cargador`
+  - `requirements_flags`: `caja_fuerte_abierta`
+  - `dialogo`: `Le saco el cargador y lo guardo.`
+  - `effects_flags`: `cargador_quitado`
+  - `once`: `true`
+- Objeto `Arma_topo_recamara`
+  - `interactionId`: `arma_topo_recamara`
+  - `tipo`: `usar`
+  - `prompt`: `Sacar bala de la recámara`
+  - `requirements_flags`: `caja_fuerte_abierta`
+  - `dialogo`: `Queda una bala en la recámara. También la saco.`
+  - `effects_flags`: `bala_recamara_quitada`
+  - `once`: `true`
+- Regla automática: `cargador_quitado` + `bala_recamara_quitada` → `arma_descargada`.
+- Solo `arma_descargada` habilita la victoria en la confrontación.
 
 **Caja fuerte visual**
 
@@ -346,20 +360,56 @@ La batería y los cables ya existen como `bateria_12v` y `agarro_cables_perros`.
 
 ## Confrontación
 
-`ConfrontationScene` es una escena superpuesta, no un NPC con IA.
+`ConfrontationScene` es una escena superpuesta, no un NPC con IA. Lo que se dice y lo que ocurre vive en un catálogo de datos; la escena solo lo reproduce.
 
-- Se abre al cerrar `ComputerScene`, si `computadora_desbloqueada` está activa y `topo_enfrentado` no. No se abre si el tiempo global ya se agotó.
+- Catálogo: `src/game/data/confrontations/`.
+- Tipos: `src/game/types/confrontation.ts`.
+- Selector y apertura: `src/game/systems/confrontation.ts`.
+- Trigger actual: al cerrar `ComputerScene`, si `computadora_desbloqueada` está activa y el tiempo global no se agotó.
+- El disparador puede ser una **transición** o una **interacción**. Al reanudar la escena se acepta `{ confrontacion: true }` (elige por estado) o `{ confrontacion: "<id>" }` (fuerza una variante). La conexión desde Tiled queda pendiente.
+- La confrontación se dispara **una sola vez por partida** (`topo_enfrentado`).
 - La escena jugable queda pausada y su jugador se oculta; la confrontación dibuja una copia animada en la misma posición. También se ocultan los prompts para que no queden flotando sobre la escena.
-- La cámara y el zoom se copian de la escena jugable para que el laboratorio siga de fondo.
-- Marca `topo_enfrentado` al empezar.
+- La cámara y el zoom se copian de la escena jugable para que el escenario siga de fondo.
 - El topo (Darío Kessler) aparece **instantáneamente**, sin fundido, siempre a la izquierda del jugador, como si ya estuviera esperando. El jugador queda de frente.
-- Diálogo con estilos distintos: el topo usa borde y nombre rojos; el jugador conserva el cian habitual. Nombres: `DARÍO` y `VOS`.
-- Al terminar el diálogo, el topo dispara (`topo_dispara`, frames 7–11 de `npc/Shot.png`) y el jugador recibe el impacto (`jugador_herido`) y cae hacia la izquierda (`jugador_muere`, `jugador/Dead.png`), sobre el espacio libre del laboratorio.
-- La rama implementada es la derrota: fundido a negro y `GameOver` con `{ titulo, subtitulo, color }`.
+- Diálogo con estilos por hablante: topo rojo (`DARÍO`), jugador cian (`VOS`), pensamiento gris/itálico (`PENSAMIENTO`).
+- Al terminar el diálogo, el `resultado.tipo` de la variante decide la secuencia:
+  - `derrota`: el topo dispara (`topo_dispara`), el jugador recibe el impacto (`jugador_herido`) y cae hacia la izquierda (`jugador_muere`), sobre el espacio libre. Fundido a negro y `GameOver`.
+  - `topo_escapado`: el topo huye y se muestra `GameOver` de derrota.
+  - `topo_acorralado`: se aplican flags/items y se vuelve a la escena de origen con `restaurarJugador`.
+- La animación de la secuencia es compartida; si una variante necesita una animación propia, se agrega un campo al tipo antes de improvisarla en la escena.
+
+### Catálogo de variantes
+
+Cada variante declara:
+
+- `id` y `prioridad`;
+- `requisitos`: `flags`, `absentFlags` e `items`;
+- `lineas`: hablante (`topo`, `jugador`, `pensamiento`) y texto;
+- `resultado`: `tipo`, flags/items que deja y datos de `GameOver`.
+
+Reglas de selección:
+
+- Sin `varianteId`, gana la variante de mayor prioridad que cumpla los requisitos del estado actual.
+- `sin_preparacion` (prioridad 0, sin requisitos) es el respaldo.
+- Con `varianteId`, se usa esa variante y se **ignoran sus requisitos**: el disparador ya decidió la situación.
+
+Variantes:
+
+| Variante | Requisitos | Resultado | Implementación |
+|---|---|---|---|
+| `sin_preparacion` | Ninguno (respaldo) | Derrota: el topo dispara | Implementada |
+| `pistola_propia` | Pistola propia | Derrota: el topo es más rápido | Pendiente |
+| `topo_sin_arma` | El arma del topo no está disponible | Derrota: el topo igual mata | Pendiente |
+| `descarga_parcial` | `cargador_quitado` o `bala_recamara_quitada`, sin `arma_descargada` | Derrota: conserva un disparo | Pendiente |
+| `fuga` | Condición de escape | `GameOver` de derrota: sin pendrive no se frena el reactor | Pendiente |
+| `arma_descargada` | `arma_descargada` (cargador y recámara vacíos) | Clic, `topo_acorralado`, `pendrive_topo`, vuelta al laboratorio | Pendiente; flujo base listo |
 
 Pendiente:
 
-- Rama de victoria con `arma_descargada`: el arma hace clic, el topo queda acorralado, se activa `topo_acorralado`, el jugador obtiene `pendrive_topo` y se vuelve al laboratorio. La escena tendrá que volver a mostrar al jugador de la escena base.
+- Agregar las variantes de derrota y fuga al catálogo.
+- Completar la victoria con `arma_descargada`: animación del clic y consecuencias en el laboratorio.
+- Conectar el disparador desde Tiled (transición o interacción) cuando se defina el recorrido.
+- Ajustar prioridades cuando convivan varias variantes.
 
 ## Final
 
@@ -387,12 +437,12 @@ Pendiente:
 2. La computadora no abre con `corte_luz`.
 3. El espejo revela `4729` con agua caliente.
 4. La caja fuerte no abre sin batería, cables, pinzas, luz cortada y libro.
-5. El arma se descarga y queda `arma_descargada`.
+5. El arma se descarga en dos pasos: cargador y bala de la recámara. Con uno solo, la confrontación sigue siendo derrota.
 6. Con la luz restaurada, la computadora abre y acepta `4729`.
 7. Sin `pendrive_topo`, no aparece el USB.
 8. Al salir de la computadora se dispara la confrontación.
-9. Con `arma_descargada`, el topo queda acorralado y se obtiene `pendrive_topo`.
-10. Sin `arma_descargada`, se pierde.
+9. Con `arma_descargada` (cargador y recámara vacíos), el topo queda acorralado y se obtiene `pendrive_topo`.
+10. Sin `arma_descargada`, se pierde. Probar también las variantes de pistola propia, topo sin arma y fuga.
 11. Con el pendrive, aparece el USB y las notas.
 12. Los comandos se pueden copiar/pegar en la terminal.
 13. `./estabilizar.sh` cierra la partida.
