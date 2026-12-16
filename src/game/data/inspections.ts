@@ -11,6 +11,12 @@ const IMAGENES_INSPECCION: Record<string, string> = {
   documento_cronograma_personal:
     "assets/tiled/tiles/interior/documento_2_cronograma_personal.png",
 
+  documento_informe_medico:
+    "assets/tiled/tiles/interior/documento_3_informe_medico.png",
+
+  documento_notas_rutina:
+    "assets/tiled/tiles/interior/documento_4_notas_rutina.png",
+
   retrato_inspeccion: "assets/tiled/tiles/interior/retrato_inspeccion.png",
 };
 

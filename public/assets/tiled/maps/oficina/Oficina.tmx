@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="112">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="10" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="119">
  <editorsettings>
   <export target="Oficina.json" format="json"/>
  </editorsettings>
@@ -35,11 +35,14 @@
  <tileset firstgid="3325" name="cueva" tilewidth="16" tileheight="16" tilecount="2560" columns="64">
   <image source="../../tiles/cueva/mainlevbuild.png" width="1024" height="640"/>
  </tileset>
- <tileset firstgid="5885" name="retrato" tilewidth="8" tileheight="8" tilecount="96" columns="6">
+ <tileset firstgid="5885" name="retrato" tilewidth="8" tileheight="8" tilecount="6" columns="6">
   <image source="../../tiles/interior/portaretratos_tileset.png" width="48" height="8"/>
  </tileset>
- <tileset firstgid="5981" name="retrato" tilewidth="8" tileheight="8" tilecount="6" columns="6">
+ <tileset firstgid="5891" name="retrato" tilewidth="8" tileheight="8" tilecount="6" columns="6">
   <image source="../../tiles/interior/portaretratos_tileset.png" width="48" height="8"/>
+ </tileset>
+ <tileset firstgid="5897" name="Papeles" tilewidth="16" tileheight="16" tilecount="16" columns="16">
+  <image source="../../tiles/interior/papeles_tileset_16.png" width="256" height="16"/>
  </tileset>
  <layer id="1" name="Piso" width="16" height="10">
   <data encoding="csv">
@@ -109,9 +112,11 @@
   <object id="61" gid="3321" x="160" y="64" width="16" height="48"/>
   <object id="81" gid="3322" x="47.3333" y="113.667" width="20" height="34"/>
   <object id="96" name="mueble_corrido_borrar_solo sacar el Gid" gid="3272" x="20.25" y="111.583" width="48" height="48"/>
-  <object id="109" name="retrato" gid="5982" x="79" y="88.5" width="8" height="8"/>
+  <object id="109" name="retrato" gid="5892" x="84.125" y="88.75" width="8" height="8"/>
   <object id="110" name="Caja_fuerte_cerrada" gid="3323" x="88.4783" y="55.6522" width="20" height="7"/>
   <object id="111" name="Caja_fuerte_abierta_borrar y dejar la otra, sacar de aca el gid" gid="3324" x="146.5" y="81.5" width="20" height="7"/>
+  <object id="115" name="informe_medico" gid="5901" x="81.375" y="115.625" width="16" height="16"/>
+  <object id="116" name="notas_manuscritas" gid="5907" x="113.818" y="35.6364" width="16" height="16"/>
  </objectgroup>
  <objectgroup id="6" name="Colisiones">
   <object id="1" x="0.808421" y="0.538947" width="256" height="51.4695"/>
@@ -135,22 +140,12 @@
   </object>
  </objectgroup>
  <objectgroup id="9" name="Interactivos">
-  <object id="41" name="Retrato" x="72.25" y="82.25" width="6.25" height="6.5">
+  <object id="41" name="Retrato" x="71.625" y="84" width="6.25" height="6.5">
    <properties>
     <property name="inspectionImage" value="retrato_inspeccion"/>
     <property name="interactionId" value="retrato_oficina"/>
     <property name="prompt" value="Ver"/>
     <property name="tipo" value="inspeccionar"/>
-   </properties>
-  </object>
-  <object id="42" name="Libro" x="138.472" y="45.835" width="2" height="6.75">
-   <properties>
-    <property name="dialogo" value="Un libro muy pesado | Un momento... | ...una nota entre las páginas |Parece importante."/>
-    <property name="effects_clues" value="libro_oficina"/>
-    <property name="effects_flags" value="puerta_abierta"/>
-    <property name="interactionId" value="libro_oficina"/>
-    <property name="prompt" value="Tomar libro"/>
-    <property name="tipo" value="recoger"/>
    </properties>
   </object>
   <object id="43" name="Caja fuerte" x="89.25" y="49" width="10.25" height="6.75">
@@ -161,6 +156,22 @@
     <property name="interactionId" value="caja_fuerte"/>
     <property name="requirements_clues" value="libro_oficina"/>
     <property name="tipo" value="usar"/>
+   </properties>
+  </object>
+  <object id="114" name="informe_medico" x="85.75" y="104.75" width="8.875" height="6.875">
+   <properties>
+    <property name="inspectionImage" value="documento_informe_medico"/>
+    <property name="interactionId" value="informe_medico"/>
+    <property name="prompt" value="Ver"/>
+    <property name="tipo" value="inspeccionar"/>
+   </properties>
+  </object>
+  <object id="118" name="notas_manuscritas" x="116" y="22.5455" width="12.1818" height="31.8182">
+   <properties>
+    <property name="inspectionImage" value="documento_notas_rutina"/>
+    <property name="interactionId" value="notas_manuscritas"/>
+    <property name="prompt" value="Ver"/>
+    <property name="tipo" value="inspeccionar"/>
    </properties>
   </object>
  </objectgroup>

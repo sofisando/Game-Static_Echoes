@@ -55,6 +55,16 @@ export const oficinaConfig: MapConfig = {
       key: "cajafuerte",
       image: "assets/tiled/tiles/interior/caja_fuerte.png",
     },
+    {
+      tiledName: "cueva",
+      key: "cueva",
+      image: "assets/tiled/tiles/cueva/mainlevbuild.png",
+    },
+    {
+      tiledName: "Papeles",
+      key: "Papeles",
+      image: "assets/tiled/tiles/interior/papeles_tileset_16.png",
+    },
   ],
 
   layers: [
@@ -68,7 +78,7 @@ export const oficinaConfig: MapConfig = {
     },
     {
       name: "Puerta",
-      tilesets: ["Puerta"],
+      tilesets: ["Puerta", "cueva"],
     },
     {
       name: "Muebles",
