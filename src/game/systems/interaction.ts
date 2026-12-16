@@ -160,6 +160,10 @@ export function createInteractionGroup(
         | string
         | undefined,
 
+      lockCode: obtenerPropiedad(objeto.properties, "lockCode") as
+        | string
+        | undefined,
+
       requirements: obtenerRequisitos(objeto.properties),
 
       effects: obtenerEfectos(objeto.properties),
@@ -296,11 +300,12 @@ export function getInteractionPrompt(interactivo: ObjetoInteractivo): string {
   return (activo && datos.promptActive) || datos.prompt || "ACCION";
 }
 
-export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
-  const datos = interaction.interactivo;
-
-  if (datos.effects) {
-    const { items, clues, flags, toggleFlags } = datos.effects;
+export function applyInteractionEffectsData(
+  interactionId: string,
+  effects?: EfectosInteraccion,
+): void {
+  if (effects) {
+    const { items, clues, flags, toggleFlags } = effects;
 
     items?.forEach((item) => {
       addItem(item);
@@ -320,5 +325,11 @@ export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
   }
 
   // Registrar que la interacción fue completada.
-  addInteraction(datos.interactionId);
+  addInteraction(interactionId);
+}
+
+export function applyInteractionEffects(interaction: ObjetoInteractivo): void {
+  const datos = interaction.interactivo;
+
+  applyInteractionEffectsData(datos.interactionId, datos.effects);
 }

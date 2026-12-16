@@ -564,7 +564,7 @@
                         {
                          "name":"dialogo",
                          "type":"string",
-                         "value":"Parece que aqu\u00ed hay algo..."
+                         "value":"El pasadizo es ac\u00e1"
                         }, 
                         {
                          "name":"effects_flags",
@@ -683,17 +683,27 @@
                         {
                          "name":"dialogo",
                          "type":"string",
-                         "value":"Veo algo brillar dentro de la chimenea...|\u00a1Una llave!"
+                         "value":"Hay una caja met\u00e1lica con un candado en la cara interna de la chimenea."
+                        }, 
+                        {
+                         "name":"dialogoLocked",
+                         "type":"string",
+                         "value":"Est\u00e1 muy caliente, no puedo acercarme..."
                         }, 
                         {
                          "name":"effects_flags",
                          "type":"string",
-                         "value":"Llave_escondida_chimenea"
+                         "value":"Llave_escondida_chimenea|Planos_confidenciales|caja_chimenea_abierta"
                         }, 
                         {
                          "name":"interactionId",
                          "type":"string",
                          "value":"Llave_escondida_chimenea"
+                        }, 
+                        {
+                         "name":"lockCode",
+                         "type":"string",
+                         "value":"1930"
                         }, 
                         {
                          "name":"once",
@@ -713,7 +723,7 @@
                         {
                          "name":"tipo",
                          "type":"string",
-                         "value":"recoger"
+                         "value":"inspeccionar"
                         }],
                  "rotation":0,
                  "type":"",
@@ -1526,7 +1536,7 @@
          "margin":0,
          "name":"termometro",
          "spacing":0,
-         "tilecount":16,
+         "tilecount":2,
          "tileheight":20,
          "tilewidth":16
         }],

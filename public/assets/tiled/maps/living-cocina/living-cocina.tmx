@@ -58,7 +58,7 @@
  <tileset firstgid="3988" name="Ventanas" tilewidth="55" tileheight="33" tilecount="2" columns="2">
   <image source="../../tiles/interior/ventana_tileset.png" width="110" height="33"/>
  </tileset>
- <tileset firstgid="3990" name="termometro" tilewidth="16" tileheight="20" tilecount="16" columns="2">
+ <tileset firstgid="3990" name="termometro" tilewidth="16" tileheight="20" tilecount="2" columns="2">
   <grid orientation="orthogonal" width="16" height="16"/>
   <image source="../../tiles/interior/termometros.png" width="32" height="32"/>
  </tileset>
@@ -203,7 +203,7 @@
  <objectgroup id="10" name="Interactivos">
   <object id="160" x="417.333" y="137.333" width="6" height="5.66667">
    <properties>
-    <property name="dialogo" value="Parece que aquí hay algo..."/>
+    <property name="dialogo" value="El pasadizo es acá"/>
     <property name="effects_flags" value="pasadizoEncontrado"/>
     <property name="interactionId" value="silla2"/>
     <property name="once" type="bool" value="true"/>
@@ -231,13 +231,15 @@
   </object>
   <object id="178" name="Llave_escondida_chimenea" x="284.75" y="46.75" width="5.75" height="10">
    <properties>
-    <property name="dialogo" value="Veo algo brillar dentro de la chimenea...|¡Una llave!"/>
-    <property name="effects_flags" value="Llave_escondida_chimenea"/>
+    <property name="dialogo" value="Hay una caja metálica con un candado en la cara interna de la chimenea."/>
+    <property name="dialogoLocked" value="Está muy caliente, no puedo acercarme..."/>
+    <property name="effects_flags" value="Llave_escondida_chimenea|Planos_confidenciales|caja_chimenea_abierta"/>
     <property name="interactionId" value="Llave_escondida_chimenea"/>
+    <property name="lockCode" value="1930"/>
     <property name="once" type="bool" value="true"/>
     <property name="prompt" value="Revisar chimenea"/>
     <property name="requirements_absent_flags" value="chimenea_encendida"/>
-    <property name="tipo" value="recoger"/>
+    <property name="tipo" value="inspeccionar"/>
    </properties>
   </object>
  </objectgroup>

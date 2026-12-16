@@ -35,6 +35,8 @@ export interface DatosInteractivo {
 
   computerId?: string;
 
+  lockCode?: string;
+
   requirements?: RequisitosInteraccion;
 
   effects?: EfectosInteraccion;

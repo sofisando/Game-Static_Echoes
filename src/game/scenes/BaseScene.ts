@@ -41,6 +41,7 @@ import {
 import { DialogueManager, createDialogueManager } from "../systems/dialogue";
 import { abrirInspeccion } from "../systems/inspection";
 import { abrirComputadora } from "../systems/computer";
+import { abrirCandado } from "../systems/lock";
 
 import { updateDynamicObjects } from "../systems/dynamicObjects";
 import { updateAutomaticFlags } from "../systems/automaticFlags";
@@ -265,13 +266,24 @@ export abstract class BaseScene extends Scene {
     this.dialogo = createDialogueBox(this);
 
     const completarInteraccion = (interactivo: ObjetoInteractivo) => {
+      const { inspectionImage, computerId, lockCode } = interactivo.interactivo;
+
+      if (lockCode) {
+        abrirCandado(
+          this,
+          lockCode,
+          interactivo.interactivo.interactionId,
+          interactivo.interactivo.effects,
+        );
+
+        return;
+      }
+
       applyInteractionEffects(interactivo);
 
       updateAutomaticFlags(map);
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
-
-      const { inspectionImage, computerId } = interactivo.interactivo;
 
       if (computerId) {
         abrirComputadora(this, computerId);

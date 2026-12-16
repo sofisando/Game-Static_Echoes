@@ -44,15 +44,18 @@ No conviene extender `InspectionScene` porque la inspección estática funciona 
 - `src/game/systems/computer.ts`
 - `src/game/systems/terminal.ts`
 - `src/game/scenes/ComputerScene.ts`
+- `src/game/scenes/LockScene.ts`
+- `src/game/systems/lock.ts`
+- `src/game/types/lock.ts`
 - `src/game/scenes/ConfrontationScene.ts`
 - `src/game/systems/confrontation.ts`
 - `src/game/types/confrontation.ts` (si hace falta tipar datos)
 
 ### Modificados
 
-- `src/game/types/interactive.ts`: agregar `computerId?: string`.
-- `src/game/systems/interaction.ts`: parsear `computerId`.
-- `src/game/scenes/BaseScene.ts`: abrir la computadora y manejar `RESUME`.
+- `src/game/types/interactive.ts`: agregar `computerId?: string` y `lockCode?: string`.
+- `src/game/systems/interaction.ts`: parsear `computerId` y `lockCode`.
+- `src/game/scenes/BaseScene.ts`: abrir la computadora, el candado y manejar `RESUME`.
 - `src/game/main.ts`: registrar las escenas nuevas y `dom: { createContainer: true }`.
 - `src/game/scenes/GameOver.ts`: aceptar datos de victoria/derrota.
 - `docs/historia.md`, `docs/implementacion.md` y, al implementar, `docs/CURRENT_TASK.md`.
@@ -190,8 +193,7 @@ El login y la terminal usan inputs DOM. El resto puede dibujarse con Phaser.
 | `caja_fuerte_abierta` | Caja fuerte abierta con 12V. |
 | `arma_descargada` | El arma del topo no tiene balas. |
 | `computadora_desbloqueada` | Contraseña aceptada. |
-| `caja_chimenea_conocida` | El jugador leyó `CONFIDENCIAL/emergencia.txt`. |
-| `caja_chimenea_abierta` | El jugador abrió el candado de la chimenea. |
+| `caja_metalica_chimenea` | El jugador encontró y abrió la caja metálica de la chimenea. |
 | `topo_enfrentado` | Evita repetir la confrontación. |
 | `topo_acorralado` | El arma falló y el topo quedó acorralado. |
 | `pendrive_topo` | El jugador tiene el pendrive con las notas. |
@@ -215,13 +217,29 @@ La computadora del laboratorio ya está implementada en Tiled y en `ComputerScen
 - `requirements_absent_flags`: `corte_luz`
 - `dialogoLocked`: `La computadora no enciende. No hay energía.`
 
-### Living-Cocina — Chimenea (pendiente)
+### Living-Cocina — Chimenea
 
-La especificación completa de la caja metálica, el candado `1930` y el
-diálogo bloqueado cuando la chimenea está encendida está en
-`docs/pendientes.md`. El objeto actual del mapa es
-`Llave_escondida_chimenea`, con `requirements_absent_flags:
-chimenea_encendida`; se reemplaza al implementar la nueva interacción.
+La caja metálica de la chimenea está implementada con `LockScene`.
+
+**Objeto:** `caja_metalica_chimenea`
+
+- `interactionId`: `caja_metalica_chimenea`
+- `tipo`: `inspeccionar`
+- `prompt`: `Revisar chimenea`
+- `dialogo`: `Hay una caja metálica con un candado en la cara interna de la chimenea.`
+- `dialogoLocked`: `Está muy caliente, no puedo acercarme...`
+- `lockCode`: `1930`
+- `requirements_absent_flags`: `chimenea_encendida`
+- `effects_flags`: `caja_metalica_chimenea|Planos_confidenciales`
+- `once`: `true`
+
+El objeto `pasadizo_secreto` requiere `requirements_flags:
+caja_metalica_chimenea`. Al abrir la caja, el jugador obtiene la llave del
+pasadizo y una copia de los planos.
+
+Sin condición de conocimiento: antes del minuto 1 abre el candado; desde el
+minuto 1 solo muestra el diálogo bloqueado. La especificación narrativa y el
+detalle de la idea de juego están en `docs/historia.md` y `docs/pendientes.md`.
 
 **Topo en el laboratorio — VER**
 
