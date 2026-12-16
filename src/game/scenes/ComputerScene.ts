@@ -335,8 +335,7 @@ export class ComputerScene extends Scene {
     }> = [
       { id: "confidencial", etiqueta: "CONFIDENCIAL", x: 150, y: 180 },
       { id: "reactor", etiqueta: "REACTOR", x: 290, y: 180 },
-      { id: "personal", etiqueta: "PERSONAL", x: 430, y: 180 },
-      { id: "incapacitados", etiqueta: "PERSONAL INCAPACITADO", x: 150, y: 280 },
+      { id: "personal", etiqueta: "PERSONAL", x: 150, y: 280 },
     ];
 
     for (const icono of iconos) {

@@ -12,20 +12,19 @@ export const computadoraLaboratorio: ComputadoraConfig = {
       archivos: [
         {
           id: "planos",
-          nombre: "planos.png",
+          nombre: "planos_confidenciales.png",
           imagen: "assets/tiled/tiles/mapa/planos confidencial - TheOnlyOne.png",
-          contenido: `PLANOS DEL ESTABLECIMIENTO
---------------------------
+          contenido: `PLANOS CONFIDENCIALES
+---------------------
 
-Planta baja, primer piso y subsuelo.
-Incluye el tendido del reactor y la chimenea.
+Acceso oculto.
+Conexión con la oficina.
 
 Uso interno. Prohibida su copia.`,
         },
         {
           id: "emergencia",
           nombre: "emergencia.txt",
-          effectsFlags: ["caja_chimenea_conocida"],
           contenido: `PROTOCOLO DE EMERGENCIA
 -----------------------
 
@@ -68,18 +67,8 @@ Se requiere intervención manual.`,
 3. Ejecutar el script de estabilización.
 4. Monitorear el resultado.
 
-Comandos:
-
-cd reactor
-cat estado.log
-./estabilizar.sh
-./monitorear.sh`,
-          comandos: [
-            "cd reactor",
-            "cat estado.log",
-            "./estabilizar.sh",
-            "./monitorear.sh",
-          ],
+Los comandos exactos están en el pendrive
+de mantenimiento.`,
         },
       ],
     },
@@ -88,110 +77,106 @@ cat estado.log
       nombre: "PERSONAL",
       archivos: [
         {
-          id: "legajo_valls",
-          nombre: "legajo_valls.txt",
-          imagen: "assets/tiled/tiles/interior/retrato_inspeccion.png",
-          contenido: `EXPEDIENTE 01 — ERNESTO VALLS
-Propietario del establecimiento
-
-Foto: retrato del despacho.
+          id: "legajo_benitez",
+          nombre: "legajo_benitez.txt",
+          imagen:
+            "assets/tiled/tiles/interior/retrato_abuelo_benitez_Horacio_Ernesto.png",
+          contenido: `EXPEDIENTE 01 — BENÍTEZ, HORACIO ERNESTO
+64 años
+Mantenimiento del reactor y de la casa — turno diurno
 
 Resumen
-Fundó la casa en 1930. Vive en el ala este.
-Diagnóstico reservado: deterioro cognitivo leve.
-Requiere supervisión durante la noche.
-
-Otras personas
-El técnico Elías Molina controla su medicación.
-Darío Kessler figura como su cuidador nocturno.`,
+Trabaja en la organización desde hace más de veinte años.
+Se ocupa del mantenimiento del reactor y de la casa durante el día.
+Diagnóstico reservado: Alzheimer en etapa inicial.
+Deterioro cognitivo leve, con compromiso de la memoria reciente.
+Mantiene su autonomía y sus rutinas con recordatorios escritos.
+Guarda sus notas y los comandos de la terminal en un pendrive.`,
         },
         {
-          id: "legajo_tecnico",
-          nombre: "legajo_tecnico.txt",
+          id: "legajo_molina",
+          nombre: "legajo_molina.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_tecnico.png",
           contenido: `EXPEDIENTE 02 — ELÍAS MOLINA
 Técnico de mantenimiento
 
-Foto: no disponible.
-
 Resumen
-Responsable del reactor y del tendido eléctrico.
-Se ausentó sin aviso hace dos semanas.
-Dejó sus notas y scripts en un pendrive.
-
-Observaciones
-La computadora conserva su cuenta y su contraseña.
-Nadie firmó su salida.`,
+Ingresó hace ocho años.
+Responsable del tendido eléctrico y del mantenimiento del reactor.
+Trabaja en el turno diurno junto a Benítez.
+Realiza las revisiones periódicas de los sistemas.`,
         },
-      ],
-    },
-    {
-      id: "incapacitados",
-      nombre: "PERSONAL INCAPACITADO",
-      archivos: [
         {
-          id: "legajo_dario",
-          nombre: "legajo_dario.txt",
-          imagen: "assets/computer/dario.png",
+          id: "legajo_kessler",
+          nombre: "legajo_kessler.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_topo.png",
           contenido: `EXPEDIENTE 03 — DARÍO KESSLER
 Operador del reactor / cuidador nocturno
 
-Foto: archivo interno.
-
 Resumen
-Ingresó hace tres años. Sin antecedentes.
-Baja médica declarada: estrés y agotamiento.
-Fue apartado del área técnica tras el incidente del 12/03.
-Conserva el acceso al laboratorio por su rol de cuidador.
-
-Otras personas
-Ernesto Valls depende de él en el turno noche.
-El técnico Elías Molina nunca firmó la baja.`,
+Ingresó hace tres años.
+Fue expulsado del área del reactor e incapacitado para
+las tareas correspondientes por malas prácticas e incidentes.
+Informes de agresividad y condición médica compleja.
+Registro de acceso no autorizado a las 02:47.`,
         },
         {
-          id: "incidente_reactor",
-          nombre: "incidente_12-03.txt",
-          contenido: `INCIDENTE DEL 12/03
--------------------
+          id: "legajo_quiroga",
+          nombre: "legajo_quiroga.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_doctora.png",
+          contenido: `EXPEDIENTE 04 — DRA. MARIANA QUIROGA
+Médica de la organización
 
-Acceso registrado: 02:47 — Darío Kessler.
-Sin autorización para operar el reactor.
+Resumen
+Ingresó hace doce años.
+Responsable del seguimiento de la salud del personal.
+Realiza los controles periódicos y los informes médicos reservados.`,
+        },
+        {
+          id: "legajo_marta",
+          nombre: "legajo_marta.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_abuela.png",
+          contenido: `EXPEDIENTE 05 — MARTA BENÍTEZ
+Ama de llaves
 
-Se encontraron manipuladas la válvula principal
-y la secuencia de enfriamiento.
-El registro del panel fue borrado en parte.
+Resumen
+Ingresó hace quince años.
+Responsable del orden y la limpieza de la casa.
+Organiza las compras y las comidas del personal.`,
+        },
+        {
+          id: "legajo_lucia",
+          nombre: "legajo_lucia.txt",
+          imagen: "assets/tiled/tiles/interior/retrato_joven.png",
+          contenido: `EXPEDIENTE 06 — LUCÍA FERREYRA
+Asistente administrativa
 
-Pruebas
-- Firma de acceso en la puerta del reactor.
-- Herramienta con su identificación junto a la válvula.
-- Mensaje en el panel: "no dejes rastro".
-
-Conclusión: responsable del sabotaje.
-Expulsado del área técnica.`,
+Resumen
+Ingresó hace dos años.
+Se ocupa de los registros, los turnos y la documentación interna.`,
         },
       ],
     },
   ],
 
   archivoPendrive: {
-    id: "notas_topo",
-    nombre: "notas_topo.txt",
-    contenido: `NOTAS DEL TÉCNICO
------------------
+    id: "notas_benitez",
+    nombre: "notas_ernesto.txt",
+    contenido: `NOTAS DE ERNESTO
+----------------
+Comandos para la terminal del reactor.
 
-El reactor se estabiliza desde la terminal.
-No hay interfaz gráfica para eso.
-
-Secuencia:
+Si no me acuerdo, revisar acá.
 
 cd reactor
 cat estado.log
 ./estabilizar.sh
 ./monitorear.sh
 
-Si el reactor ya está estable,
-el script de estabilización no hace nada.
+El reactor se estabiliza desde la terminal.
+No hay interfaz gráfica para eso.
 
-No cierres la terminal hasta ver
+No cerrar la terminal hasta ver
 el resultado de ./monitorear.sh.`,
     comandos: [
       "cd reactor",
@@ -204,7 +189,7 @@ el resultado de ./monitorear.sh.`,
   comandos: [
     {
       comando: "ls",
-      salida: ["confidencial/  reactor/  personal/  incapacitados/"],
+      salida: ["confidencial/  reactor/  personal/"],
     },
     {
       comando: "cd reactor",
