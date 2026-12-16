@@ -259,6 +259,12 @@ export abstract class BaseScene extends Scene {
       data?: { confrontacion?: boolean },
     ) => {
       if (data?.confrontacion && !getTiempoAgotado()) {
+        // La escena se pausa: ocultamos prompts para que no queden
+        // flotando sobre la confrontación.
+        this.textoE.setVisible(false);
+        this.textoF.setVisible(false);
+        this.dialogo.container.setVisible(false);
+
         abrirConfrontacion(this, this.jugador);
       }
     };

@@ -4,10 +4,11 @@
 
 - `ConfrontationScene` implementada como escena superpuesta, registrada al final en `main.ts`.
 - Se dispara al cerrar `ComputerScene` si `computadora_desbloqueada` está activa y `topo_enfrentado` no. `ComputerScene.cerrar()` pasa `{ confrontacion }` al reanudar la escena jugable; `BaseScene` escucha `RESUME` y abre la confrontación.
-- La escena jugable queda pausada y su jugador se oculta. La confrontación copia cámara y zoom, oscurece el laboratorio y dibuja al topo y al jugador en la misma posición.
-- El topo (Darío Kessler) aparece apuntando con `npc/Shot.png` (frame 7). Diálogo con nombres `DARÍO` (borde y nombre rojos) y `VOS` (cian habitual).
+- La escena jugable queda pausada y su jugador se oculta. La confrontación copia cámara y zoom, oscurece el laboratorio y dibuja al topo y al jugador en la misma posición. También se ocultan los prompts de interacción.
+- El topo (Darío Kessler) aparece fijo, sin fundido y siempre a la izquierda del jugador, apuntando con `npc/Shot.png` (frame 7). El jugador queda de frente.
+- Diálogo con nombres `DARÍO` (borde y nombre rojos) y `VOS` (cian habitual).
 - Líneas implementadas: la frase de acceso de Darío, `¿Qué está pasando?` del jugador y tres líneas más para dar contexto.
-- Al terminar el diálogo se reproduce `topo_dispara` y el jugador pasa por `jugador_herido` y `jugador_muere`.
+- Al terminar el diálogo se reproduce `topo_dispara` y el jugador pasa por `jugador_herido` y `jugador_muere`, cayendo hacia la izquierda sobre el espacio libre.
 - La derrota hace fundido a negro y abre `GameOver` con título `HAS MUERTO` y subtítulo.
 - `GameOver` acepta `{ titulo, subtitulo, color }`; clic o `Enter` vuelve al menú.
 - La confrontación no se abre si el reloj global ya se agotó; en ese caso se mantiene la derrota por tiempo.
@@ -46,8 +47,9 @@ Completar la rama de victoria de la confrontación (`arma_descargada`) y despué
 - `npx tsc --noEmit`: OK.
 - Prueba funcional headless con CDP: abrir la computadora en `Laboratorio`, ingresar `4729`, cerrarla y recorrer la confrontación completa.
   - La escena jugable queda pausada y `topo_enfrentado` se activa.
-  - El topo apunta al jugador con el frame 7 y el diálogo alterna rojo/cian.
-  - El disparo reproduce `topo_dispara`; el jugador recibe el impacto y cae.
+  - Con el jugador en la posición real frente al escritorio, el topo aparece fijo a su izquierda (x=127 contra x=191), sin fundido y con alpha 1 desde el primer frame.
+  - Los prompts de interacción quedan ocultos durante la confrontación.
+  - El diálogo alterna rojo/cian y el disparo reproduce `topo_dispara`; el jugador cae hacia la izquierda (`player_dead`, frame 4), sin superponerse con el topo ni con la silla.
   - La secuencia termina en `GameOver` (`HAS MUERTO`) y `Laboratorio` queda detenida.
 - Capturas revisadas en `/tmp/opencode/conf/`.
 - `npm run build`: pendiente de reejecutar.

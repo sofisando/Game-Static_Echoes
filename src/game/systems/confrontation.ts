@@ -25,7 +25,6 @@ export function abrirConfrontacion(
     returnScene: scene.scene.key,
     jugadorX: jugador.x,
     jugadorY: jugador.y,
-    jugadorFlipX: jugador.flipX,
   };
 
   // El jugador de la escena pausada queda oculto: la confrontación dibuja

@@ -4,5 +4,4 @@ export interface DatosEscenaConfrontacion {
   returnScene: string;
   jugadorX: number;
   jugadorY: number;
-  jugadorFlipX: boolean;
 }

@@ -23,7 +23,6 @@ interface LineaConfrontacion {
 }
 
 type EstadoConfrontacion =
-  | "entrada"
   | "dialogo"
   | "disparo"
   | "muerte"
@@ -60,13 +59,12 @@ const LINEAS: LineaConfrontacion[] = [
   },
 ];
 
-const SEPARACION_TOPO = 56;
-const RETARDO_ENTRADA = 280;
+const SEPARACION_TOPO = 64;
 
 export class ConfrontationScene extends Scene {
   private datos!: DatosEscenaConfrontacion;
 
-  private estado: EstadoConfrontacion = "entrada";
+  private estado: EstadoConfrontacion = "dialogo";
   private indice = 0;
 
   private dialogo!: DialogueBox;
@@ -79,7 +77,7 @@ export class ConfrontationScene extends Scene {
 
   init(data: DatosEscenaConfrontacion) {
     this.datos = data;
-    this.estado = "entrada";
+    this.estado = "dialogo";
     this.indice = 0;
   }
 
@@ -128,17 +126,9 @@ export class ConfrontationScene extends Scene {
 
     this.dialogo = createDialogueBox(this);
 
-    this.estado = "entrada";
-
-    this.tweens.add({
-      targets: this.topo,
-      alpha: 1,
-      duration: RETARDO_ENTRADA,
-      onComplete: () => {
-        this.estado = "dialogo";
-        this.mostrarLinea(0);
-      },
-    });
+    // El topo ya estaba esperando: no hay fundido de entrada.
+    this.estado = "dialogo";
+    this.mostrarLinea(0);
 
     if (this.input.keyboard) {
       this.input.keyboard.on("keydown-E", () => this.avanzar());
@@ -215,27 +205,23 @@ export class ConfrontationScene extends Scene {
     const x = this.datos.jugadorX;
     const y = this.datos.jugadorY;
 
-    // El jugador mira hacia donde estaba caminando. El topo aparece de ese
-    // lado para quedar de frente, apuntándole con el arma.
-    const topoALaIzquierda = this.datos.jugadorFlipX;
-
-    const topoX = topoALaIzquierda
-      ? x - SEPARACION_TOPO
-      : x + SEPARACION_TOPO;
+    // El topo aparece siempre a la izquierda, como si acabara de entrar por
+    // la puerta. El jugador queda de frente y la caída también va hacia la
+    // izquierda, al espacio libre del laboratorio.
+    const topoX = x - SEPARACION_TOPO;
 
     this.jugador = this.add
       .sprite(x, y, "player_idle", 0)
       .setScale(0.7)
       .setOrigin(0.5, 0.82)
-      .setFlipX(topoALaIzquierda)
+      .setFlipX(true)
       .setDepth(y);
 
     this.topo = this.add
       .sprite(topoX, y, "topo_shot", 7)
       .setScale(0.7)
       .setOrigin(0.5, 0.82)
-      .setFlipX(!topoALaIzquierda)
-      .setAlpha(0)
+      .setFlipX(false)
       .setDepth(y + 1);
   }
 

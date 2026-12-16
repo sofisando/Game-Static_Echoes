@@ -349,12 +349,12 @@ La batería y los cables ya existen como `bateria_12v` y `agarro_cables_perros`.
 `ConfrontationScene` es una escena superpuesta, no un NPC con IA.
 
 - Se abre al cerrar `ComputerScene`, si `computadora_desbloqueada` está activa y `topo_enfrentado` no. No se abre si el tiempo global ya se agotó.
-- La escena jugable queda pausada y su jugador se oculta; la confrontación dibuja una copia animada en la misma posición.
+- La escena jugable queda pausada y su jugador se oculta; la confrontación dibuja una copia animada en la misma posición. También se ocultan los prompts para que no queden flotando sobre la escena.
 - La cámara y el zoom se copian de la escena jugable para que el laboratorio siga de fondo.
 - Marca `topo_enfrentado` al empezar.
-- Muestra al topo (Darío Kessler) apuntando al jugador, con un fundido breve.
+- El topo (Darío Kessler) aparece **instantáneamente**, sin fundido, siempre a la izquierda del jugador, como si ya estuviera esperando. El jugador queda de frente.
 - Diálogo con estilos distintos: el topo usa borde y nombre rojos; el jugador conserva el cian habitual. Nombres: `DARÍO` y `VOS`.
-- Al terminar el diálogo, el topo dispara (`topo_dispara`, frames 7–11 de `npc/Shot.png`) y el jugador recibe el impacto (`jugador_herido`) y cae (`jugador_muere`, `jugador/Dead.png`).
+- Al terminar el diálogo, el topo dispara (`topo_dispara`, frames 7–11 de `npc/Shot.png`) y el jugador recibe el impacto (`jugador_herido`) y cae hacia la izquierda (`jugador_muere`, `jugador/Dead.png`), sobre el espacio libre del laboratorio.
 - La rama implementada es la derrota: fundido a negro y `GameOver` con `{ titulo, subtitulo, color }`.
 
 Pendiente:
