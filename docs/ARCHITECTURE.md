@@ -11,7 +11,8 @@
 ## Escenas
 - Jugables (heredan `BaseScene`): Oficina, Pasillo, Baño, LivingCocina, Garaje, Sotano.
 - Flujo: Boot, Preloader, MainMenu, GameOver.
-- `InspectionScene`: superposición para inspeccionar imágenes; se lanza por encima de una escena jugable pausada.
+- `InspectionScene`, `ComputerScene`, `LockScene` y `ConfrontationScene`: superposiciones que se lanzan por encima de una escena jugable pausada.
+- `ConfrontationScene` se dispara al cerrar la computadora si `computadora_desbloqueada` está activa y `topo_enfrentado` no.
 - Cada escena jugable solo asocia una key con su `MapConfig`.
 - `cueva` existe como mapa/assets pero no está registrada como escena.
 
@@ -27,6 +28,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/interaction.ts` | Construye interactivos desde Tiled, detecta el más cercano, valida requisitos y aplica efectos. |
 | `systems/dialogue.ts` | Máquina de estados del diálogo; opcional por interacción. |
 | `systems/inspection.ts` | Abre la escena de inspección sobre la escena actual y la pausa; al cerrar se reanuda sin reiniciar. |
+| `systems/confrontation.ts` | Abre la confrontación con el topo sobre la escena actual, que queda pausada y con el jugador bloqueado. |
 | `systems/dynamicObjects.ts` | Actualiza frame, posición y visibilidad de objetos según flags. |
 | `systems/transitions.ts` | Zonas de cambio de escena. |
 | `systems/ui.ts` | Prompts de interacción/transición y caja de diálogo. |

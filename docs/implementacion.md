@@ -348,21 +348,18 @@ La batería y los cables ya existen como `bateria_12v` y `agarro_cables_perros`.
 
 `ConfrontationScene` es una escena superpuesta, no un NPC con IA.
 
-- Se abre al reanudar la escena jugable, si `computadora_desbloqueada` está activa y `topo_enfrentado` no.
+- Se abre al cerrar `ComputerScene`, si `computadora_desbloqueada` está activa y `topo_enfrentado` no. No se abre si el tiempo global ya se agotó.
+- La escena jugable queda pausada y su jugador se oculta; la confrontación dibuja una copia animada en la misma posición.
+- La cámara y el zoom se copian de la escena jugable para que el laboratorio siga de fondo.
 - Marca `topo_enfrentado` al empezar.
-- Muestra al topo apuntando.
-- Si `arma_descargada`:
-  - el arma hace clic;
-  - el topo queda acorralado;
-  - se activa `topo_acorralado`;
-  - el jugador obtiene `pendrive_topo`;
-  - se vuelve al laboratorio.
-- Si no:
-  - el topo dispara;
-  - el jugador muere;
-  - se inicia el final de derrota.
+- Muestra al topo (Darío Kessler) apuntando al jugador, con un fundido breve.
+- Diálogo con estilos distintos: el topo usa borde y nombre rojos; el jugador conserva el cian habitual. Nombres: `DARÍO` y `VOS`.
+- Al terminar el diálogo, el topo dispara (`topo_dispara`, frames 7–11 de `npc/Shot.png`) y el jugador recibe el impacto (`jugador_herido`) y cae (`jugador_muere`, `jugador/Dead.png`).
+- La rama implementada es la derrota: fundido a negro y `GameOver` con `{ titulo, subtitulo, color }`.
 
-Los diálogos y las animaciones exactas se definen después: **VER**.
+Pendiente:
+
+- Rama de victoria con `arma_descargada`: el arma hace clic, el topo queda acorralado, se activa `topo_acorralado`, el jugador obtiene `pendrive_topo` y se vuelve al laboratorio. La escena tendrá que volver a mostrar al jugador de la escena base.
 
 ## Final
 
@@ -372,7 +369,7 @@ Los diálogos y las animaciones exactas se definen después: **VER**.
 - Al activar `reactor_estabilizado`, se muestra el cierre y se va al final de victoria.
 - Si se agota el tiempo global, se pierde.
 
-`GameOver` puede extenderse para aceptar `{ titulo, subtitulo, color }` y mostrar victoria o derrota sin crear otra escena.
+`GameOver` acepta `{ titulo, subtitulo, color }` para mostrar victoria o derrota sin crear otra escena. La derrota por traición ya lo usa; al hacer clic o `Enter` vuelve al `MainMenu`.
 
 ## Pendientes marcados con VER
 

@@ -158,7 +158,7 @@ export class ComputerScene extends Scene {
     actualizarReloj();
 
     if (getTiempoAgotado()) {
-      this.cerrar();
+      this.cerrar(true);
     }
   }
 
@@ -1104,7 +1104,7 @@ export class ComputerScene extends Scene {
     this.textareaArchivo = undefined;
   }
 
-  private cerrar(): void {
+  private cerrar(sinConfrontacion = false): void {
     if (this.cerrando) {
       return;
     }
@@ -1113,7 +1113,12 @@ export class ComputerScene extends Scene {
 
     this.destruirDom();
 
-    this.scene.resume(this.datos.returnScene);
+    const confrontacion =
+      !sinConfrontacion &&
+      hasFlag("computadora_desbloqueada") &&
+      !hasFlag("topo_enfrentado");
+
+    this.scene.resume(this.datos.returnScene, { confrontacion });
     this.scene.stop();
   }
 }

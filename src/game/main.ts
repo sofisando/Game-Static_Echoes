@@ -12,6 +12,7 @@ import { Sotano } from "./scenes/Sotano";
 import { InspectionScene } from "./scenes/InspectionScene";
 import { ComputerScene } from "./scenes/ComputerScene";
 import { LockScene } from "./scenes/LockScene";
+import { ConfrontationScene } from "./scenes/ConfrontationScene";
 import { Laboratorio } from "./scenes/Laboratorio";
 
 //  Find out more information about the Game Config at:
@@ -55,6 +56,7 @@ const config: Phaser.Types.Core.GameConfig = {
     InspectionScene,
     ComputerScene,
     LockScene,
+    ConfrontationScene,
   ],
 };
 

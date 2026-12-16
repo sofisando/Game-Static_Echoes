@@ -42,6 +42,7 @@ import { DialogueManager, createDialogueManager } from "../systems/dialogue";
 import { abrirInspeccion } from "../systems/inspection";
 import { abrirComputadora } from "../systems/computer";
 import { abrirCandado } from "../systems/lock";
+import { abrirConfrontacion } from "../systems/confrontation";
 
 import { updateDynamicObjects } from "../systems/dynamicObjects";
 import { updateAutomaticFlags } from "../systems/automaticFlags";
@@ -250,6 +251,23 @@ export abstract class BaseScene extends Scene {
           up: { isDown: false },
           down: { isDown: false },
         } as Phaser.Types.Input.Keyboard.CursorKeys);
+
+    // La computadora avisa al cerrarse si corresponde disparar la
+    // confrontación con el topo. La escena queda pausada y bloqueada.
+    const alReanudar = (
+      _sistema: Scenes.Systems,
+      data?: { confrontacion?: boolean },
+    ) => {
+      if (data?.confrontacion && !getTiempoAgotado()) {
+        abrirConfrontacion(this, this.jugador);
+      }
+    };
+
+    this.events.on(Scenes.Events.RESUME, alReanudar);
+
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.events.off(Scenes.Events.RESUME, alReanudar);
+    });
 
     // =========================
     // TRANSICIONES

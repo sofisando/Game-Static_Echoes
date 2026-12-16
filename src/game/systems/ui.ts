@@ -58,8 +58,35 @@ export function updateInteractivePrompt(
 
 export interface DialogueBox {
   container: Phaser.GameObjects.Container;
+  fondo: Phaser.GameObjects.Rectangle;
   nombre: Phaser.GameObjects.Text;
   texto: Phaser.GameObjects.Text;
+}
+
+export interface EstiloDialogo {
+  colorNombre: string;
+  colorBorde: number;
+  colorTexto?: string;
+}
+
+export const ESTILO_DIALOGO_JUGADOR: EstiloDialogo = {
+  colorNombre: "#00ffcc",
+  colorBorde: 0x00ffcc,
+};
+
+export const ESTILO_DIALOGO_TOPO: EstiloDialogo = {
+  colorNombre: "#ff6b6b",
+  colorBorde: 0xff4d4d,
+  colorTexto: "#ffffff",
+};
+
+export function aplicarEstiloDialogo(
+  box: DialogueBox,
+  estilo: EstiloDialogo,
+) {
+  box.nombre.setColor(estilo.colorNombre);
+  box.fondo.setStrokeStyle(2, estilo.colorBorde, 1);
+  box.texto.setColor(estilo.colorTexto ?? "#ffffff");
 }
 
 export function createDialogueBox(
@@ -219,6 +246,7 @@ export function createDialogueBox(
 
   return {
     container,
+    fondo,
     nombre,
     texto,
   };
