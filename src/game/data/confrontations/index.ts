@@ -39,6 +39,11 @@ export const VARIANTES_CONFRONTACION: VarianteConfrontacion[] = [
         texto:
           "Tu abuelo ya no recuerda ni su propio nombre. Y vos no vas a salir de acá.",
       },
+      {
+        hablante: "pensamiento",
+        texto:
+          "No debí enfrentarlo si su arma está cargada. Tendría que haber encontrado la forma de descargarla.",
+      },
     ],
     resultado: {
       tipo: "derrota",

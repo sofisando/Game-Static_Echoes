@@ -4,7 +4,6 @@ import { addFlag } from "../data/bucleState";
 import {
   CONFRONTATION_SCENE_KEY,
   DatosEscenaConfrontacion,
-  HablanteConfrontacion,
   VarianteConfrontacion,
 } from "../types/confrontation";
 import {
@@ -13,11 +12,7 @@ import {
 } from "../systems/confrontation";
 import {
   DialogueBox,
-  ESTILO_DIALOGO_JUGADOR,
-  ESTILO_DIALOGO_PENSAMIENTO,
-  ESTILO_DIALOGO_TOPO,
-  EstiloDialogo,
-  aplicarEstiloDialogo,
+  aplicarHablanteDialogo,
   createDialogueBox,
 } from "../systems/ui";
 
@@ -27,18 +22,6 @@ type EstadoConfrontacion =
   | "muerte"
   | "fuga"
   | "cerrando";
-
-const NOMBRES: Record<HablanteConfrontacion, string> = {
-  topo: "DARÍO",
-  jugador: "VOS",
-  pensamiento: "PENSAMIENTO",
-};
-
-const ESTILOS: Record<HablanteConfrontacion, EstiloDialogo> = {
-  topo: ESTILO_DIALOGO_TOPO,
-  jugador: ESTILO_DIALOGO_JUGADOR,
-  pensamiento: ESTILO_DIALOGO_PENSAMIENTO,
-};
 
 const SEPARACION_TOPO = 64;
 
@@ -224,9 +207,7 @@ export class ConfrontationScene extends Scene {
       return;
     }
 
-    aplicarEstiloDialogo(this.dialogo, ESTILOS[linea.hablante]);
-
-    this.dialogo.nombre.setText(NOMBRES[linea.hablante]);
+    aplicarHablanteDialogo(this.dialogo, linea.hablante);
     this.dialogo.texto.setText(linea.texto);
     this.dialogo.container.setVisible(true);
   }

@@ -18,7 +18,7 @@
 
 ## BaseScene
 Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, interactivos, jugador, cámara, UI, input y loop de update.
-- F: transición. E: interacción / avanzar diálogo. El jugador se congela mientras hay diálogo.
+- F: transición. E: interacción / avanzar diálogo (de interacción o disparado automáticamente). El jugador se congela mientras hay diálogo.
 - Al completar una interacción: se aplican efectos y se actualizan los objetos dinámicos. Si la interacción declara `inspectionImage`, también se abre `InspectionScene`.
 
 ## Sistemas
@@ -27,6 +27,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/tilemap.ts` | Carga de mapa/tilesets, capas, objetos de Tiled y colisiones. |
 | `systems/interaction.ts` | Construye interactivos desde Tiled, detecta el más cercano, valida requisitos y aplica efectos. |
 | `systems/dialogue.ts` | Máquina de estados del diálogo; opcional por interacción. |
+| `systems/triggeredDialogues.ts` | Diálogos automáticos de contexto disparados por flags/interacciones; se muestran una vez por partida. |
 | `systems/inspection.ts` | Abre la escena de inspección sobre la escena actual y la pausa; al cerrar se reanuda sin reiniciar. |
 | `systems/confrontation.ts` | Abre la confrontación con el topo sobre la escena actual, que queda pausada y con el jugador bloqueado. |
 | `systems/dynamicObjects.ts` | Actualiza frame, posición y visibilidad de objetos según flags. |
@@ -43,7 +44,8 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/corteLuz.ts` | Overlay de oscuridad sobre el mundo cuando la flag `corte_luz` está activa; se aplica a todas las escenas jugables. |
 
 ## Estado y datos
-- `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.
+- `data/bucleState.ts`: sets en memoria de clues, flags e interactions.
+- `data/triggeredDialogues.ts`: catálogo de diálogos automáticos (flags, flags ausentes, interacciones, escenas y líneas por hablante).
 - `data/timedEvents.ts`: reglas temporales globales (chimenea, caldera, termómetro, espejo del baño).
 - `data/inspections.ts`: registro de imágenes inspeccionables (clave → ruta del asset).
 - No hay persistencia: el estado se pierde al recargar.
@@ -64,8 +66,8 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 ### Interactivos
 - `interactionId`, `tipo` (`inspeccionar`, `recoger`, `usar`, `activar`), `prompt`, `promptActive`, `dialogo`, `dialogoActive`, `dialogoFlag`, `dialogoLocked`, `once`.
 - `inspectionImage` (opcional): clave registrada en `data/inspections.ts`. Al completar la interacción se abre esa imagen en `InspectionScene`.
-- Requisitos: `requirements_items`, `requirements_clues`, `requirements_flags`, `requirements_absent_flags`.
-- Efectos: `effects_items`, `effects_clues`, `effects_flags`, `effects_toggle_flags`.
+- Requisitos: `requirements_clues`, `requirements_flags`, `requirements_absent_flags`.
+- Efectos: `effects_clues`, `effects_flags`, `effects_toggle_flags`.
 
 ### Muebles dinámicos
 - `dynamicId`, `stateFlag`, `falseGid`, `trueGid`, `falseX`, `trueX`, `desaparece`.
@@ -90,6 +92,12 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
   - `sticky`: una vez aplicada, la flag no se quita aunque los requisitos dejen de cumplirse (se usa para el espejo empañado).
   - Si los requisitos dejan de cumplirse antes o después del delay, se cancela la cuenta y se quita la flag derivada (salvo reglas `sticky` ya aplicadas).
 - Cuando una regla temporal cambia una flag, la escena actual reevalúa `Automaticos` y actualiza sus objetos dinámicos.
+
+## Diálogos disparados
+- Catálogo en `data/triggeredDialogues.ts`; se evalúan en `BaseScene` para todas las escenas jugables cuando no hay otro diálogo activo.
+- Condiciones: `flags`, `absentFlags`, `interacciones` (IDs completados) y `escenas` opcional.
+- Se muestran una sola vez por partida: se marca el ID con prefijo `dialogo_disparado:` en el set `interactions`.
+- Reutilizan la `DialogueBox` y los estilos por hablante de `systems/ui.ts`; `HablanteDialogo`/`LineaDialogo` son compartidos con el catálogo de confrontaciones.
 
 ## Decisiones clave
 - **Profundidad:** capas en orden de config; la object layer `Muebles` se ubica respecto de la tile layer más cercana; y-sort con `getSortY`; el jugador comparte layer con `Muebles`.

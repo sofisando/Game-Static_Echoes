@@ -1,4 +1,8 @@
-import { DialogueBox } from "./ui";
+import {
+  DialogueBox,
+  ESTILO_DIALOGO_JUGADOR,
+  aplicarEstiloDialogo,
+} from "./ui";
 import { getInteractionDialogue } from "./interaction";
 import { ObjetoInteractivo } from "../types/interactive";
 
@@ -45,6 +49,7 @@ export function createDialogueManager(
     estado.lineas = lineas;
     estado.indice = 0;
 
+    aplicarEstiloDialogo(box, ESTILO_DIALOGO_JUGADOR);
     box.nombre.setText(interactivo.name || "");
 
     mostrarLinea();

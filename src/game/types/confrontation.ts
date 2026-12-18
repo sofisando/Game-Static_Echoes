@@ -1,11 +1,6 @@
+import { LineaDialogo } from "./dialogue";
+
 export const CONFRONTATION_SCENE_KEY = "ConfrontationScene";
-
-export type HablanteConfrontacion = "topo" | "jugador" | "pensamiento";
-
-export interface LineaConfrontacion {
-  hablante: HablanteConfrontacion;
-  texto: string;
-}
 
 export type ResultadoConfrontacion =
   | "derrota"
@@ -15,7 +10,6 @@ export type ResultadoConfrontacion =
 export interface RequisitosConfrontacion {
   flags?: string[];
   absentFlags?: string[];
-  items?: string[];
 }
 
 export interface DatosFinalConfrontacion {
@@ -28,8 +22,6 @@ export interface ResultadoVarianteConfrontacion {
   tipo: ResultadoConfrontacion;
   /** Flags que se agregan al cerrar la confrontación. */
   flags?: string[];
-  /** Items que se agregan al cerrar la confrontación. */
-  items?: string[];
   /** Pantalla final para derrota o fuga. */
   gameOver?: DatosFinalConfrontacion;
 }
@@ -39,7 +31,7 @@ export interface VarianteConfrontacion {
   /** Mayor prioridad gana cuando varias variantes cumplen requisitos. */
   prioridad: number;
   requisitos?: RequisitosConfrontacion;
-  lineas: LineaConfrontacion[];
+  lineas: LineaDialogo[];
   resultado: ResultadoVarianteConfrontacion;
 }
 

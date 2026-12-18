@@ -44,7 +44,7 @@ También resuelve:
 - jugador de frente y caída hacia la izquierda;
 - diálogo con estilos por hablante;
 - derrota y fuga → `GameOver`;
-- acorralado → flags/items, vuelta a la escena base y `restaurarJugador`;
+- acorralado → flags, vuelta a la escena base y `restaurarJugador`;
 - una sola confrontación por partida (`topo_enfrentado`).
 
 La secuencia de animación es compartida y la elige `resultado.tipo`. Si una variante necesita una animación propia, primero se agrega un campo al tipo; no improvisar dentro de la escena.
@@ -54,9 +54,9 @@ La secuencia de animación es compartida y la elige `resultado.tipo`. Si una var
 Cada entrada del catálogo declara:
 
 - `id` y `prioridad`;
-- `requisitos`: `flags`, `absentFlags`, `items`;
+- `requisitos`: `flags`, `absentFlags`;
 - `lineas`: `hablante` (`topo`, `jugador`, `pensamiento`) y `texto`; el nombre se deriva del hablante;
-- `resultado`: `tipo` (`derrota`, `topo_acorralado`, `topo_escapado`), `flags`, `items` y `gameOver` (`titulo`, `subtitulo`, `color`).
+- `resultado`: `tipo` (`derrota`, `topo_acorralado`, `topo_escapado`), `flags` y `gameOver` (`titulo`, `subtitulo`, `color`).
 
 Selección:
 
@@ -81,7 +81,7 @@ Disparador:
 5. Definir el resultado y sus consecuencias:
    - derrota: `GameOver`;
    - fuga: `GameOver` de derrota, sin `pendrive_topo`;
-   - acorralado: flags/items (`topo_acorralado`, `pendrive_topo`) y vuelta a la escena base.
+   - acorralado: flags (`topo_acorralado`, `pendrive_topo`) y vuelta a la escena base.
 6. Agregar la variante con una prioridad coherente; `sin_preparacion` queda siempre como respaldo.
 7. Conectar el disparador con `true` o con el id de la variante.
 8. Asegurar que las variantes existentes sigan funcionando.
@@ -109,12 +109,12 @@ Disparador:
 1. `npx tsc --noEmit`.
 2. Prueba headless con CDP:
    - verificar que el selector devuelva la variante esperada;
-   - preparar flags/items de la variante;
+   - preparar flags de la variante;
    - abrir la confrontación;
    - verificar escena base pausada y prompts ocultos;
    - recorrer el diálogo;
    - verificar animaciones;
-   - verificar flags/items/final;
+   - verificar flags/final;
    - revisar captura de la composición.
 3. Medir temperatura antes y después; cerrar Chrome al terminar.
 
@@ -122,5 +122,5 @@ Disparador:
 
 - La variante se elige por estado, no por hardcode.
 - No se rompen las variantes anteriores.
-- El resultado deja flags/items coherentes con `docs/historia.md`.
+- El resultado deja flags coherentes con `docs/historia.md`.
 - La documentación queda actualizada.

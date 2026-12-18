@@ -5,14 +5,12 @@ export type TipoInteractivo =
   | "activar";
 
 export interface RequisitosInteraccion {
-  items?: string[];
   clues?: string[];
   flags?: string[];
   absentFlags?: string[];
 }
 
 export interface EfectosInteraccion {
-  items?: string[];
   clues?: string[];
   flags?: string[];
   toggleFlags?: string[];

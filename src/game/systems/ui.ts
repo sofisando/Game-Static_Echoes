@@ -1,5 +1,6 @@
 import { ObjetoTransicion } from "../types/transition";
 import { ObjetoInteractivo } from "../types/interactive";
+import { HablanteDialogo } from "../types/dialogue";
 import { getInteractionPrompt } from "./interaction";
 
 export function createInteractionPrompt(scene: Phaser.Scene) {
@@ -87,6 +88,26 @@ export const ESTILO_DIALOGO_PENSAMIENTO: EstiloDialogo = {
   colorTexto: "#c7d0da",
   fontStyleTexto: "italic",
 };
+
+export const NOMBRES_HABLANTE: Record<HablanteDialogo, string> = {
+  topo: "DARÍO",
+  jugador: "VOS",
+  pensamiento: "PENSAMIENTO",
+};
+
+export const ESTILOS_HABLANTE: Record<HablanteDialogo, EstiloDialogo> = {
+  topo: ESTILO_DIALOGO_TOPO,
+  jugador: ESTILO_DIALOGO_JUGADOR,
+  pensamiento: ESTILO_DIALOGO_PENSAMIENTO,
+};
+
+export function aplicarHablanteDialogo(
+  box: DialogueBox,
+  hablante: HablanteDialogo,
+) {
+  aplicarEstiloDialogo(box, ESTILOS_HABLANTE[hablante]);
+  box.nombre.setText(NOMBRES_HABLANTE[hablante]);
+}
 
 export function aplicarEstiloDialogo(
   box: DialogueBox,

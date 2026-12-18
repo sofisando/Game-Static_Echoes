@@ -1,6 +1,6 @@
 import { Scene } from "phaser";
 
-import { addFlag, addItem, hasFlag, hasItem } from "../data/bucleState";
+import { addFlag, hasFlag } from "../data/bucleState";
 import { VARIANTES_CONFRONTACION } from "../data/confrontations";
 import {
   CONFRONTATION_SCENE_KEY,
@@ -22,10 +22,6 @@ export function cumpleRequisitosConfrontacion(
   }
 
   if (requisitos.absentFlags?.some((flag) => hasFlag(flag))) {
-    return false;
-  }
-
-  if (requisitos.items?.some((item) => !hasItem(item))) {
     return false;
   }
 
@@ -62,12 +58,11 @@ export function elegirVarianteConfrontacion(
   return candidatas[0];
 }
 
-/** Aplica flags e items que deja una variante al cerrarse. */
+/** Aplica las flags que deja una variante al cerrarse. */
 export function aplicarResultadoConfrontacion(
   resultado: ResultadoVarianteConfrontacion,
 ): void {
   resultado.flags?.forEach(addFlag);
-  resultado.items?.forEach(addItem);
 }
 
 /**

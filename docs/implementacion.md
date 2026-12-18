@@ -375,7 +375,7 @@ La descarga es de dos pasos y hoy sigue como una sola interacción. Propuesta pe
 - Al terminar el diálogo, el `resultado.tipo` de la variante decide la secuencia:
   - `derrota`: el topo dispara (`topo_dispara`), el jugador recibe el impacto (`jugador_herido`) y cae hacia la izquierda (`jugador_muere`), sobre el espacio libre. Fundido a negro y `GameOver`.
   - `topo_escapado`: el topo huye y se muestra `GameOver` de derrota.
-  - `topo_acorralado`: se aplican flags/items y se vuelve a la escena de origen con `restaurarJugador`.
+  - `topo_acorralado`: se aplican flags y se vuelve a la escena de origen con `restaurarJugador`.
 - La animación de la secuencia es compartida; si una variante necesita una animación propia, se agrega un campo al tipo antes de improvisarla en la escena.
 
 ### Catálogo de variantes
@@ -383,9 +383,9 @@ La descarga es de dos pasos y hoy sigue como una sola interacción. Propuesta pe
 Cada variante declara:
 
 - `id` y `prioridad`;
-- `requisitos`: `flags`, `absentFlags` e `items`;
+- `requisitos`: `flags` y `absentFlags`;
 - `lineas`: hablante (`topo`, `jugador`, `pensamiento`) y texto;
-- `resultado`: `tipo`, flags/items que deja y datos de `GameOver`.
+- `resultado`: `tipo`, flags que deja y datos de `GameOver`.
 
 Reglas de selección:
 

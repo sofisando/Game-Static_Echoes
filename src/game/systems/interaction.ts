@@ -9,11 +9,9 @@ import {
 import {
   addClue,
   addFlag,
-  addItem,
   addInteraction,
   hasClue,
   hasFlag,
-  hasItem,
   hasInteracted,
   toggleFlag,
 } from "../data/bucleState";
@@ -51,8 +49,6 @@ function obtenerArrayPropiedad(
 function obtenerRequisitos(
   propiedades: Types.Tilemaps.TiledObject["properties"],
 ): RequisitosInteraccion | undefined {
-  const items = obtenerArrayPropiedad(propiedades, "requirements_items");
-
   const clues = obtenerArrayPropiedad(propiedades, "requirements_clues");
 
   const flags = obtenerArrayPropiedad(propiedades, "requirements_flags");
@@ -62,12 +58,11 @@ function obtenerRequisitos(
     "requirements_absent_flags",
   );
 
-  if (!items && !clues && !flags && !absentFlags) {
+  if (!clues && !flags && !absentFlags) {
     return undefined;
   }
 
   return {
-    items,
     clues,
     flags,
     absentFlags,
@@ -76,8 +71,6 @@ function obtenerRequisitos(
 function obtenerEfectos(
   propiedades: Types.Tilemaps.TiledObject["properties"],
 ): EfectosInteraccion | undefined {
-  const items = obtenerArrayPropiedad(propiedades, "effects_items");
-
   const clues = obtenerArrayPropiedad(propiedades, "effects_clues");
 
   const flags = obtenerArrayPropiedad(propiedades, "effects_flags");
@@ -87,12 +80,11 @@ function obtenerEfectos(
     "effects_toggle_flags",
   );
 
-  if (!items && !clues && !flags && !toggleFlags) {
+  if (!clues && !flags && !toggleFlags) {
     return undefined;
   }
 
   return {
-    items,
     clues,
     flags,
     toggleFlags,
@@ -235,12 +227,6 @@ export function updateInteractions(
 export function canInteract(requirements?: RequisitosInteraccion): boolean {
   if (!requirements) return true;
 
-  if (requirements.items) {
-    for (const item of requirements.items) {
-      if (!hasItem(item)) return false;
-    }
-  }
-
   if (requirements.clues) {
     for (const clue of requirements.clues) {
       if (!hasClue(clue)) return false;
@@ -305,11 +291,7 @@ export function applyInteractionEffectsData(
   effects?: EfectosInteraccion,
 ): void {
   if (effects) {
-    const { items, clues, flags, toggleFlags } = effects;
-
-    items?.forEach((item) => {
-      addItem(item);
-    });
+    const { clues, flags, toggleFlags } = effects;
 
     clues?.forEach((clue) => {
       addClue(clue);

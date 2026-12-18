@@ -96,7 +96,7 @@ La confrontación ocurre **una sola vez por partida**. Puede llegar desde una tr
 - **El topo sin su arma.** Aunque el topo no tenga el arma a mano, conoce la casa y el laboratorio; igual logra matar al protagonista. No alcanza con esconder o retirar el arma.
 - **Descarga parcial.** Si el jugador quitó solo el cargador o solo la bala de la recámara, el topo conserva un disparo (o puede recargar) y mata al protagonista.
 - **Fuga del topo.** El topo escapa; el juego termina en pantalla de derrota. Sin el pendrive ni los comandos, el jugador no puede frenar la explosión del reactor.
-- **Confrontación sin preparación.** El topo espera con el arma cargada y dispara.
+- **Confrontación sin preparación.** El topo espera con el arma cargada y dispara. Antes de morir, el jugador piensa: “No debí enfrentarlo si su arma está cargada. Tendría que haber encontrado la forma de descargarla.”
 
 ### Único camino viable
 

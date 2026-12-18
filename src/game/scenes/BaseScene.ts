@@ -39,6 +39,10 @@ import {
   updateInteractions,
 } from "../systems/interaction";
 import { DialogueManager, createDialogueManager } from "../systems/dialogue";
+import {
+  TriggeredDialogueManager,
+  createTriggeredDialogueManager,
+} from "../systems/triggeredDialogues";
 import { abrirInspeccion } from "../systems/inspection";
 import { abrirComputadora } from "../systems/computer";
 import { abrirCandado } from "../systems/lock";
@@ -81,6 +85,7 @@ export abstract class BaseScene extends Scene {
 
   protected dialogo!: DialogueBox;
   protected dialogue!: DialogueManager;
+  protected dialogoDisparado!: TriggeredDialogueManager;
 
   protected interactivos!: Phaser.Physics.Arcade.StaticGroup;
   protected interactivoActual: ObjetoInteractivo | null = null;
@@ -341,6 +346,7 @@ export abstract class BaseScene extends Scene {
     };
 
     this.dialogue = createDialogueManager(this.dialogo, completarInteraccion);
+    this.dialogoDisparado = createTriggeredDialogueManager(this.dialogo);
 
     this.manejarInteraccion = () => {
       if (this.tiempoAgotado) {
@@ -349,6 +355,11 @@ export abstract class BaseScene extends Scene {
 
       if (this.dialogue.isActive()) {
         this.dialogue.advance();
+        return;
+      }
+
+      if (this.dialogoDisparado.isActive()) {
+        this.dialogoDisparado.avanzar();
         return;
       }
 
@@ -379,6 +390,14 @@ export abstract class BaseScene extends Scene {
       this.teclaE = this.input.keyboard.addKey(Input.Keyboard.KeyCodes.E);
       this.teclaE.on("down", this.manejarInteraccion);
     }
+  }
+
+  /**
+   * Indica si hay cualquier diálogo en curso: el de una interacción o uno
+   * disparado automáticamente por flags/eventos.
+   */
+  private hayDialogoActivo(): boolean {
+    return this.dialogue.isActive() || this.dialogoDisparado.isActive();
   }
 
   /**
@@ -457,6 +476,10 @@ export abstract class BaseScene extends Scene {
     }
 
     if (!this.dialogue.isActive()) {
+      this.dialogoDisparado.actualizar(this.scene.key);
+    }
+
+    if (!this.hayDialogoActivo()) {
       updatePlayer(this.jugador, this.cursores, this.controlesMoviles?.movement);
     }
 
@@ -471,7 +494,7 @@ export abstract class BaseScene extends Scene {
       this.controlesMoviles?.consumeTransition() ?? false,
     );
 
-    if (this.dialogue.isActive()) {
+    if (this.hayDialogoActivo()) {
       this.textoE.setVisible(false);
     } else {
       this.interactivoActual = updateInteractions(
