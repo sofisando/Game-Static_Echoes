@@ -168,6 +168,35 @@
                  "width":32,
                  "x":7.75,
                  "y":50.75
+                }, 
+                {
+                 "gid":231,
+                 "height":16,
+                 "id":41,
+                 "name":"caja_herramientas",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"desaparece",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"caja_herramientas"
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"agarro_caja_herramientas"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":69,
+                 "y":45.25
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -299,6 +328,44 @@
                  "width":23.75,
                  "x":11,
                  "y":46.5
+                }, 
+                {
+                 "height":13.75,
+                 "id":42,
+                 "name":"caja_herramientas",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"effects_flags",
+                         "type":"string",
+                         "value":"agarro_caja_herramientas"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"caja_herramientas"
+                        }, 
+                        {
+                         "name":"once",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Tomar caja de herramientas"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"recoger"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":9.5,
+                 "x":68.5,
+                 "y":29.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -342,7 +409,7 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":40,
+ "nextobjectid":44,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -417,6 +484,19 @@
          "tilecount":1,
          "tileheight":9,
          "tilewidth":32
+        }, 
+        {
+         "columns":6,
+         "firstgid":229,
+         "image":"..\/..\/tiles\/interior\/caja_herramientas_tileset.png",
+         "imageheight":16,
+         "imagewidth":96,
+         "margin":0,
+         "name":"caja_herramientas",
+         "spacing":0,
+         "tilecount":6,
+         "tileheight":16,
+         "tilewidth":16
         }],
  "tilewidth":16,
  "type":"map",

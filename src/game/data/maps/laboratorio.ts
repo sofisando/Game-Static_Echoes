@@ -15,6 +15,11 @@ export const laboratorioConfig: MapConfig = {
       tiledName: "reactor",
       key: "Reactor",
       image: "assets/tiled/tiles/laboratorio/reactor_tileset.png",
+    },
+    {
+      tiledName: "Camara_termica",
+      key: "camara_termica",
+      image: "assets/tiled/tiles/interior/camara_termica_tileset.png",
     }
   ],
 

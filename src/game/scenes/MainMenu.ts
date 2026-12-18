@@ -27,7 +27,7 @@ export class MainMenu extends Scene
         this.input.once('pointerdown', () => {
 
             iniciarPartida();
-            this.scene.start('Laboratorio'); //inicio del juego
+            this.scene.start('Living-Cocina'); //inicio del juego
 
         });
     }

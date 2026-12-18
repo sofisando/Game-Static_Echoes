@@ -99,6 +99,35 @@
                  "width":120,
                  "x":298.5,
                  "y":136
+                }, 
+                {
+                 "gid":931,
+                 "height":8,
+                 "id":24,
+                 "name":"camara_termica",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"desaparece",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"camara_termica"
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"agarro_camara_termica"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":66.3030666666667,
+                 "y":119.151333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -142,14 +171,19 @@
                  "opacity":1,
                  "properties":[
                         {
+                         "name":"computerId",
+                         "type":"string",
+                         "value":"laboratorio"
+                        }, 
+                        {
+                         "name":"dialogoLocked",
+                         "type":"string",
+                         "value":"La computadora no enciende. No hay energ\u00eda."
+                        }, 
+                        {
                          "name":"interactionId",
                          "type":"string",
                          "value":"computadora_lab"
-                        }, 
-                        {
-                         "name":"tipo",
-                         "type":"string",
-                         "value":"usar"
                         }, 
                         {
                          "name":"prompt",
@@ -157,19 +191,14 @@
                          "value":"USAR COMPUTADORA"
                         }, 
                         {
-                         "name":"computerId",
-                         "type":"string",
-                         "value":"laboratorio"
-                        }, 
-                        {
                          "name":"requirements_absent_flags",
                          "type":"string",
                          "value":"corte_luz"
                         }, 
                         {
-                         "name":"dialogoLocked",
+                         "name":"tipo",
                          "type":"string",
-                         "value":"La computadora no enciende. No hay energ\u00eda."
+                         "value":"usar"
                         }],
                  "rotation":0,
                  "type":"",
@@ -177,6 +206,44 @@
                  "width":82,
                  "x":150,
                  "y":36
+                }, 
+                {
+                 "height":10.5455,
+                 "id":27,
+                 "name":"camara_termica",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"effects_flags",
+                         "type":"string",
+                         "value":"agarro_camara_termica"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"camara_termica"
+                        }, 
+                        {
+                         "name":"once",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Tomar c\u00e1mara t\u00e9rmica"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"recoger"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":17.8182,
+                 "x":65.3333333333333,
+                 "y":111.060633333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -237,8 +304,8 @@
                  "type":"",
                  "visible":true,
                  "width":40,
-                 "x":44,
-                 "y":97.5
+                 "x":43.3333333333333,
+                 "y":97.1666666666667
                 }, 
                 {
                  "height":16,
@@ -368,7 +435,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":24,
+ "nextobjectid":28,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -405,6 +472,19 @@
          "tilecount":6,
          "tileheight":120,
          "tilewidth":120
+        }, 
+        {
+         "columns":7,
+         "firstgid":931,
+         "image":"..\/..\/tiles\/interior\/camara_termica_tileset.png",
+         "imageheight":8,
+         "imagewidth":112,
+         "margin":0,
+         "name":"Camara_termica",
+         "spacing":0,
+         "tilecount":7,
+         "tileheight":8,
+         "tilewidth":16
         }],
  "tilewidth":16,
  "type":"map",

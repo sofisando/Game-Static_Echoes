@@ -101,6 +101,11 @@ export const livingCocinaConfig: MapConfig = {
       key: "termometro",
       image: "assets/tiled/tiles/interior/termometros.png",
     },
+    {
+      tiledName: "Tablero_electrico",
+      key: "tablero_electrico",
+      image: "assets/tiled/tiles/interior/tablero_electrico_tileset.png",
+    },
   ],
 
   layers: [

@@ -21,6 +21,11 @@ export const garajeConfig: MapConfig = {
       key: "cables_perros",
       image: "assets/tiled/tiles/car/cables_perros.png",
     },
+    {
+      tiledName: "caja_herramientas",
+      key: "caja_herramientas",
+      image: "assets/tiled/tiles/interior/caja_herramientas_tileset.png",
+    },
   ],
 
   layers: [

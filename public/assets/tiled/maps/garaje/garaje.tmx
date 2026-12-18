@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="13" height="7" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="40">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="13" height="7" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="44">
  <editorsettings>
   <export target="garaje.json" format="json"/>
  </editorsettings>
@@ -17,6 +17,9 @@
  <tileset firstgid="228" name="cables_perros" tilewidth="32" tileheight="9" tilecount="1" columns="1">
   <grid orientation="orthogonal" width="32" height="32"/>
   <image source="../../tiles/car/cables_perros.png" width="32" height="9"/>
+ </tileset>
+ <tileset firstgid="229" name="caja_herramientas" tilewidth="16" tileheight="16" tilecount="6" columns="6">
+  <image source="../../tiles/interior/caja_herramientas_tileset.png" width="96" height="16"/>
  </tileset>
  <layer id="1" name="Piso" width="13" height="7">
   <data encoding="csv">
@@ -70,6 +73,13 @@
     <property name="stateFlag" value="agarro_cables_perros"/>
    </properties>
   </object>
+  <object id="41" name="caja_herramientas" gid="231" x="69" y="45.25" width="16" height="16">
+   <properties>
+    <property name="desaparece" type="bool" value="true"/>
+    <property name="dynamicId" value="caja_herramientas"/>
+    <property name="stateFlag" value="agarro_caja_herramientas"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="6" name="Interactivos">
   <object id="22" x="74" y="26.5" width="49.75" height="53.75">
@@ -98,6 +108,15 @@
     <property name="effects_flags" value="agarro_cables_perros"/>
     <property name="interactionId" value="Cables_perros"/>
     <property name="once" type="bool" value="true"/>
+    <property name="tipo" value="recoger"/>
+   </properties>
+  </object>
+  <object id="42" name="caja_herramientas" x="68.5" y="29.75" width="9.5" height="13.75">
+   <properties>
+    <property name="effects_flags" value="agarro_caja_herramientas"/>
+    <property name="interactionId" value="caja_herramientas"/>
+    <property name="once" type="bool" value="true"/>
+    <property name="prompt" value="Tomar caja de herramientas"/>
     <property name="tipo" value="recoger"/>
    </properties>
   </object>

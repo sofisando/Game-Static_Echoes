@@ -543,6 +543,40 @@
                  "width":16,
                  "x":93.75,
                  "y":46.75
+                }, 
+                {
+                 "gid":3992,
+                 "height":16,
+                 "id":188,
+                 "name":"Tablero_electrico",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dynamicId",
+                         "type":"string",
+                         "value":"tablero_electrico"
+                        }, 
+                        {
+                         "name":"falseGid",
+                         "type":"int",
+                         "value":3992
+                        }, 
+                        {
+                         "name":"stateFlag",
+                         "type":"string",
+                         "value":"corte_luz"
+                        }, 
+                        {
+                         "name":"trueGid",
+                         "type":"int",
+                         "value":3995
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":392.75,
+                 "y":51.75
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -731,6 +765,44 @@
                  "width":5.75,
                  "x":284.75,
                  "y":46.75
+                }, 
+                {
+                 "height":14.75,
+                 "id":190,
+                 "name":"Tablero_electrico",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"effects_toggle_flags",
+                         "type":"string",
+                         "value":"corte_luz"
+                        }, 
+                        {
+                         "name":"interactionId",
+                         "type":"string",
+                         "value":"tablero_electrico"
+                        }, 
+                        {
+                         "name":"prompt",
+                         "type":"string",
+                         "value":"Bajar térmicas"
+                        }, 
+                        {
+                         "name":"promptActive",
+                         "type":"string",
+                         "value":"Subir térmicas"
+                        }, 
+                        {
+                         "name":"tipo",
+                         "type":"string",
+                         "value":"activar"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14.25,
+                 "x":393.25,
+                 "y":37.25
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1270,7 +1342,7 @@
          "y":0
         }],
  "nextlayerid":13,
- "nextobjectid":188,
+ "nextobjectid":191,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -1538,6 +1610,19 @@
          "spacing":0,
          "tilecount":2,
          "tileheight":20,
+         "tilewidth":16
+        }, 
+        {
+         "columns":4,
+         "firstgid":3992,
+         "image":"..\/..\/tiles\/interior\/tablero_electrico_tileset.png",
+         "imageheight":16,
+         "imagewidth":64,
+         "margin":0,
+         "name":"Tablero_electrico",
+         "spacing":0,
+         "tilecount":4,
+         "tileheight":16,
          "tilewidth":16
         }],
  "tilewidth":16,
