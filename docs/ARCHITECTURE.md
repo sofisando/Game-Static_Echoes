@@ -40,6 +40,7 @@ Responsable de: cargar mapa y tilesets, crear capas, colisiones, transiciones, i
 | `systems/gameSession.ts` | Inicio/reinicio de partida: estado, reloj y reglas temporales. |
 | `systems/timedEvents.ts` | Reglas temporales globales (absolutas y con delay). |
 | `systems/timerHud.ts` | Contador en pantalla y overlay de fin de tiempo. |
+| `systems/corteLuz.ts` | Overlay de oscuridad sobre el mundo cuando la flag `corte_luz` está activa; se aplica a todas las escenas jugables. |
 
 ## Estado y datos
 - `data/bucleState.ts`: sets en memoria de clues, flags, items e interactions.

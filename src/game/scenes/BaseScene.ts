@@ -65,6 +65,7 @@ import {
   TimerHud,
   TimeUpOverlay,
 } from "../systems/timerHud";
+import { createCorteLuzOverlay, CorteLuzOverlay } from "../systems/corteLuz";
 
 export abstract class BaseScene extends Scene {
   protected jugador!: Phaser.Physics.Arcade.Sprite;
@@ -97,6 +98,7 @@ export abstract class BaseScene extends Scene {
   private mapa!: Phaser.Tilemaps.Tilemap;
   private hudTiempo!: TimerHud;
   private overlayTiempo!: TimeUpOverlay;
+  private overlayCorteLuz!: CorteLuzOverlay;
   private tiempoAgotado = false;
 
   constructor(sceneKey: string, mapConfig: MapConfig) {
@@ -219,6 +221,9 @@ export abstract class BaseScene extends Scene {
 
     cameraConfig(this, this.jugador, map);
 
+    this.overlayCorteLuz = createCorteLuzOverlay(this);
+    this.overlayCorteLuz.actualizar();
+
     this.hudTiempo = createTimerHud(this);
     this.hudTiempo.actualizar(getTiempoRestanteMs());
 
@@ -322,6 +327,8 @@ export abstract class BaseScene extends Scene {
       updateAutomaticFlags(map);
 
       updateDynamicObjects(this, map, this.mapConfig, this.objetosDinamicos);
+
+      this.overlayCorteLuz.actualizar();
 
       if (computerId) {
         abrirComputadora(this, computerId);
@@ -474,5 +481,7 @@ export abstract class BaseScene extends Scene {
 
       updateInteractivePrompt(this.textoE, this.interactivoActual);
     }
+
+    this.overlayCorteLuz.actualizar();
   }
 }

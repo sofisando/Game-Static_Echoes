@@ -23,6 +23,14 @@ Agregar interacciones para los muebles nuevos colocados en Tiled: recoger la cá
 - **Configuración de mapas**
   - Se registraron los tilesets `caja_herramientas`, `Camara_termica` y `Tablero_electrico` en `garaje.ts`, `laboratorio.ts` y `living-cocina.ts`, con sus imágenes correspondientes.
 
+## Oscurecimiento por corte de luz
+
+- `src/game/systems/corteLuz.ts` crea un overlay semitransparente gris/oscuro sobre el mundo cuando la flag `corte_luz` está activa.
+- Se integra en `BaseScene`, por lo que aplica a todas las escenas jugables (Living-Cocina, Pasillo, Baño, Oficina, Garaje, Sótano y Laboratorio).
+- Queda por encima de tiles, objetos y jugador, pero por debajo de prompts, diálogos, HUD y controles táctiles para mantener la interfaz legible.
+- Se actualiza al crear la escena, al completar interacciones y en cada `update()`, por lo que también responde a cambios de flag por eventos temporales.
+- Al togglear el tablero eléctrico se muestra u oculta inmediatamente.
+
 ## Archivos modificados
 
 - `public/assets/tiled/maps/laboratorio/Laboratorio.json` y `.tmx`
@@ -31,6 +39,8 @@ Agregar interacciones para los muebles nuevos colocados en Tiled: recoger la cá
 - `src/game/data/maps/laboratorio.ts`
 - `src/game/data/maps/garaje.ts`
 - `src/game/data/maps/living-cocina.ts`
+- `src/game/systems/corteLuz.ts`
+- `src/game/scenes/BaseScene.ts`
 - `public/assets/tiled/tiles/interior/camara_termica_tileset.png`
 - `public/assets/tiled/tiles/interior/caja_herramientas_tileset.png`
 - `public/assets/tiled/tiles/interior/tablero_electrico_tileset.png`
@@ -41,4 +51,4 @@ Agregar interacciones para los muebles nuevos colocados en Tiled: recoger la cá
 - Tilesets nuevos presentes en los `MapConfig` y sus imágenes existen.
 - Objeto `189` eliminado de ambos formatos.
 - No se ejecutaron `tsc`, build ni prueba en navegador (trabajo liviano por temperatura, ~52 °C).
-- Pendiente: prueba funcional manual en navegador con recarga forzada (Ctrl+Shift+R) para validar recogidas, desaparición de objetos y cambio visual del tablero.
+- Pendiente: prueba funcional manual en navegador con recarga forzada (Ctrl+Shift+R) para validar recogidas, desaparición de objetos, cambio visual del tablero y oscurecimiento/restauración de todas las escenas jugables.
